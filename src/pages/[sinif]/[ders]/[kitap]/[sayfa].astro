@@ -1,7 +1,6 @@
 ---
 import Taban from '../../../../layouts/Taban.astro';
 import Kirinti from '../../../../components/Kirinti.astro';
-import Reklam from '../../../../components/Reklam.astro';
 import SayiDogrusu from '../../../../components/SayiDogrusu.astro';
 import KitapKenar from '../../../../components/KitapKenar.astro';
 import { tumCevapSayfalari, sayfaAraligi, kitapYolu, sayfaYolu, SITE_ADI, type SayfaKonumu } from '../../../../data/katalog';
@@ -66,11 +65,9 @@ const sema = {
       </aside>
     )}
 
-    <Reklam yer="ust" />
 
     {sayfa.etkinlikler.map((e, ei) => (
       <>
-        {ei === 2 && <Reklam yer="orta" />}
         <section class="etkinlik">
           <span class="etkinlik-bas">{e.tur}</span>
           <h2>{e.baslik}</h2>
@@ -99,7 +96,6 @@ const sema = {
       Hatalı bir cevap mı gördün? <a href={`/iletisim/?konu=${encodeURIComponent(h1)}`}>Bize yaz</a>, en kısa sürede düzeltip
       <a href="/duzeltmeler/">düzeltme kaydına</a> ekleyelim.
     </p>
-    <Reklam yer="alt" />
     <p class="kirinti">Kitabın resmî PDF'i: <a href={kitap.resmiSayfa} rel="noopener">{ders.ad} {sinif.ad} {kitap.ad} (tymm.meb.gov.tr)</a></p>
   </article>
   <KitapKenar slot="kenar" sinif={sinif} ders={ders} kitap={kitap} aktif={sayfa.slug} />

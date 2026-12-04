@@ -133,8 +133,6 @@ a.dugme.ikincil { background: var(--ana-acik); color: var(--ana); }
 
 .sss details { border-bottom: 1px solid var(--cizgi); padding: 10px 2px; }
 .sss summary { cursor: pointer; font-weight: 700; }
-.reklam { margin: 18px 0; min-height: 280px; display: flex; align-items: center; justify-content: center; }
-.reklam.yer-tutucu { border: 1px dashed #c3cad5; border-radius: 8px; color: #9aa3b0; font-size: .8rem; }
 .uyari { background: var(--sari-acik); border-radius: 10px; padding: 10px 14px; font-size: .9rem; }
 
 footer.alt { background: var(--ana-koyu); border-top: 4px solid var(--vurgu); color: #c9d3e6; padding: 26px 0 30px; font-size: .88rem; }
@@ -159,5 +157,5 @@ footer.alt p { margin: 10px 0; }
   .hero .bulucu form button, .hero form button { grid-column: 1 / -1; }
   .logo-alan p { font-size: .78rem; }
 }
-@media print { .ust-serit, nav.ana-menu, .siniflar-serit, aside.kenar, footer.alt, .reklam, .gezinti { display: none; } }
+@media print { .ust-serit, nav.ana-menu, .siniflar-serit, aside.kenar, footer.alt, .gezinti { display: none; } }
 button.dugme:hover, a.dugme:hover { background: var(--vurgu-koyu); }

@@ -8,9 +8,11 @@ const olcek = (g - sol - sag) / (max - min);
 const x = (v: number) => sol + (v - min) * olcek;
 const cok = (max - min) / adim > 24;
 const centikler: number[] = [];
-for (let v = Math.ceil(min / adim) * adim; v <= max; v += adim) centikler.push(v);
+for (let i = Math.ceil(min / adim); i * adim <= max + 1e-9; i++) centikler.push(Number((i * adim).toFixed(4)));
 const isaretli = new Set(isaretler.map((i) => i.deger));
-const yaz = (v: number) => (v < 0 ? `−${-v}` : v > 0 ? `+${v}` : '0');
+const etiketsizIsaret = isaretler.filter((i) => !centikler.includes(i.deger));
+const sayi = (v: number) => Number(v.toFixed(2)).toLocaleString('tr-TR');
+const yaz = (v: number) => (v < 0 ? `−${sayi(-v)}` : v > 0 ? `+${sayi(v)}` : '0');
 const etiketler = isaretler.filter((i) => i.etiket);
 const aciklamaMetni = 'Sayı doğrusu: ' + isaretler.map((i) => (i.etiket ? `${i.etiket} ${yaz(i.deger)}` : yaz(i.deger))).join(', ');
 ---

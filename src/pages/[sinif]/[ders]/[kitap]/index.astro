@@ -1,7 +1,6 @@
 ---
 import Taban from '../../../../layouts/Taban.astro';
 import Kirinti from '../../../../components/Kirinti.astro';
-import Reklam from '../../../../components/Reklam.astro';
 import KitapKenar from '../../../../components/KitapKenar.astro';
 import { siniflar, sayfaAraligi, sayfaYolu, kitapYolu } from '../../../../data/katalog';
 import type { Sinif, Ders, Kitap } from '../../../../data/types';
@@ -30,7 +29,6 @@ const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} cevapları $
       Aradığın sayfanın bağlantısına tıklayarak o sayfadaki tüm soruların cevaplarına ve kısa açıklamalarına ulaşabilirsin.
       Hatalı gördüğün bir cevap olursa bize yazman yeterli.
     </p>
-    <Reklam yer="ust" />
     {kitap.temalar.map((t) => (
       <section>
         <h2>{t.no}. Tema: {t.ad}</h2>

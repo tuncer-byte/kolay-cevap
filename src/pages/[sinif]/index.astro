@@ -1,7 +1,6 @@
 ---
 import Taban from '../../layouts/Taban.astro';
 import Kirinti from '../../components/Kirinti.astro';
-import Reklam from '../../components/Reklam.astro';
 import { aktifSiniflar, kitapYolu, kitapSayfalari } from '../../data/katalog';
 import type { Sinif } from '../../data/types';
 
@@ -21,7 +20,6 @@ const yakinda = ['Türkçe', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce', '
       {yil} eğitim öğretim yılında {sinif.ad.toLowerCase()} öğrencileri için ders ve çalışma kitabı cevaplarını tek sayfada topladık.
       Her kitabın cevapları sayfa sayfa hazırlandı ve her cevabın altında kısa bir açıklama var. Aşağıdan istediğin kitabın bağlantısına tıkla.
     </p>
-    <Reklam yer="ust" />
     {sinif.dersler.map((d) => (
       <section>
         <h2>{sinif.ad} {d.ad} Kitap Cevapları</h2>
