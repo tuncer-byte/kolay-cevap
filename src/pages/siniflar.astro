@@ -1,0 +1,15 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Kirinti from '../components/Kirinti.astro';
+import { siniflar } from '../data/katalog';
+---
+<Taban baslik="1-8. Sınıf Ders Kitabı Cevapları" aciklama="1, 2, 3, 4, 5, 6, 7 ve 8. sınıf ders kitabı cevapları. Sınıfını seç, dersini ve sayfanı bul.">
+  <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: 'Tüm sınıflar', url: '/siniflar/' }]} />
+  <h1>1-8. Sınıf Ders Kitabı Cevapları</h1>
+  <p class="giris">İlkokul ve ortaokul ders kitaplarının cevaplarını sınıf sınıf ekliyoruz. Hazır olan sınıflar bağlantılıdır.</p>
+  <div class="izgara">
+    {siniflar.map((s) => s.dersler.length
+      ? <a href={`/${s.slug}/`}>{s.ad}<small>{s.dersler.map((d) => d.ad).join(', ')}</small></a>
+      : <div>{s.ad}<small>Yakında</small></div>)}
+  </div>
+</Taban>

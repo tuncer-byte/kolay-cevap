@@ -1,0 +1,16 @@
+---
+/** Görünür içerik haritası + BreadcrumbList şeması. */
+interface Props { yollar: { ad: string; url: string }[] }
+const { yollar } = Astro.props;
+const sema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: yollar.map((y, i) => ({ '@type': 'ListItem', position: i + 1, name: y.ad, item: new URL(y.url, Astro.site).href })),
+};
+---
+<nav class="kirinti" aria-label="Konumunuz">
+  <ol>
+    {yollar.map((y, i) => (i === yollar.length - 1 ? <li aria-current="page">{y.ad}</li> : <li><a href={y.url}>{y.ad}</a></li>))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(sema)} />

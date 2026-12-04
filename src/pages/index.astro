@@ -1,0 +1,62 @@
+---
+import Taban from '../layouts/Taban.astro';
+import { siniflar, sayfaBulucuVerisi, tumCevapSayfalari, sayfaYolu, sayfaAraligi, SITE_ADI, SITE_SLOGAN } from '../data/katalog';
+const veri = sayfaBulucuVerisi();
+const son = tumCevapSayfalari().slice(-5).reverse();
+---
+<Taban baslik={`${SITE_ADI}: Ders Kitabı Cevapları 1-8. Sınıf (Sayfa Sayfa, Açıklamalı)`} aciklama="1-8. sınıf MEB ders kitabı cevapları sayfa numarasıyla. Her cevabın altında kısa açıklama; önce kendin çöz, sonra kontrol et.">
+  <h1>Ders kitabı cevapları, sayfa numarasıyla</h1>
+  <p class="giris">{SITE_SLOGAN}. Sınıfını, dersini ve kitabındaki sayfa numarasını seç; doğrudan o sayfanın cevaplarına git.</p>
+
+  <section class="bulucu" aria-labelledby="bulucu-baslik">
+    <h2 id="bulucu-baslik" style="margin-top:0">Sayfa bulucu</h2>
+    <form id="bulucu">
+      <label>Sınıf<select name="sinif" id="b-sinif"></select></label>
+      <label>Ders<select name="ders" id="b-ders"></select></label>
+      <label>Kitap<select name="kitap" id="b-kitap"></select></label>
+      <label>Sayfa no<input id="b-sayfa" type="number" inputmode="numeric" min="1" placeholder="ör. 17" required /></label>
+      <button class="dugme dolu" type="submit">Cevaba git</button>
+    </form>
+    <p class="hata" id="b-hata" role="status"></p>
+  </section>
+
+  <h2>Sınıflar</h2>
+  <div class="izgara">
+    {siniflar.map((s) => s.dersler.length
+      ? <a href={`/${s.slug}/`}>{s.ad}<small>{s.dersler.map((d) => d.ad).join(', ')}</small></a>
+      : <div>{s.ad}<small>Yakında</small></div>)}
+  </div>
+
+  <h2>Son eklenen cevaplar</h2>
+  <ul class="liste">
+    {son.map((k) => (
+      <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}><span>{k.sinif.ad} {k.ders.ad}: {k.sayfa.konu}</span><span class="sag">Sayfa {sayfaAraligi(k.sayfa)}</span></a></li>
+    ))}
+  </ul>
+
+  <h2>Neden {SITE_ADI}?</h2>
+  <ul>
+    <li><strong>Sayfa numarasıyla bul:</strong> Kitabındaki sayfayı yaz, cevaba git.</li>
+    <li><strong>Sadece cevap değil, neden:</strong> Her cevabın altında kısa bir açıklama var.</li>
+    <li><strong>Önce dene, sonra bak:</strong> Cevaplar kapalı gelir, istediğinde açarsın.</li>
+    <li><strong>Açık düzeltme kaydı:</strong> Hata bildirimlerini inceleyip düzeltmeleri herkese açık yayımlıyoruz.</li>
+  </ul>
+</Taban>
+
+<script define:vars={{ veri }}>
+  const $ = (id) => document.getElementById(id);
+  const sSel = $('b-sinif'), dSel = $('b-ders'), kSel = $('b-kitap');
+  const doldur = (sel, liste, ad) => { sel.innerHTML = liste.map((x, i) => `<option value="${i}">${x[ad]}</option>`).join(''); };
+  const sinif = () => veri[sSel.value], ders = () => sinif().dersler[dSel.value], kitap = () => ders().kitaplar[kSel.value];
+  doldur(sSel, veri, 'sinif');
+  const dersYenile = () => { doldur(dSel, sinif().dersler, 'ad'); kitapYenile(); };
+  const kitapYenile = () => doldur(kSel, ders().kitaplar, 'ad');
+  sSel.addEventListener('change', dersYenile); dSel.addEventListener('change', kitapYenile);
+  dersYenile();
+  $('bulucu').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = Number($('b-sayfa').value), k = kitap();
+    if (k.harita[n]) location.href = k.harita[n];
+    else $('b-hata').innerHTML = `Sayfa ${n} için cevaplar henüz eklenmedi. <a href="${k.hub}">Hazır sayfaları gör</a>.`;
+  });
+</script>

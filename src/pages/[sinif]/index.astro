@@ -1,0 +1,22 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Kirinti from '../../components/Kirinti.astro';
+import { aktifSiniflar } from '../../data/katalog';
+import type { Sinif } from '../../data/types';
+
+export function getStaticPaths() {
+  return aktifSiniflar().map((sinif) => ({ params: { sinif: sinif.slug }, props: { sinif } }));
+}
+const { sinif } = Astro.props as { sinif: Sinif };
+const yil = sinif.dersler[0]?.kitaplar[0]?.egitimYili ?? '';
+const h1 = `${sinif.ad} Ders Kitabı Cevapları`;
+---
+<Taban baslik={`${h1} ${yil}`} aciklama={`${sinif.ad} ders kitabı ve çalışma kitabı cevapları ${yil}. ${sinif.dersler.map((d) => d.ad).join(', ')} kitaplarının sayfa sayfa açıklamalı cevapları.`}>
+  <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }]} />
+  <h1>{h1}</h1>
+  <p class="giris">{sinif.ad} için hazırladığımız ders kitabı cevapları aşağıda. Bir ders seç, ardından kitabını ve sayfanı bul.</p>
+  <div class="izgara">
+    {sinif.dersler.map((d) => <a href={`/${sinif.slug}/${d.slug}/`}>{d.ad}<small>{d.kitaplar.length} kitap</small></a>)}
+  </div>
+  <p class="kirinti" style="margin-top:16px">Diğer dersler (Türkçe, Fen Bilimleri, Sosyal Bilgiler, İngilizce) yakında ekleniyor.</p>
+</Taban>

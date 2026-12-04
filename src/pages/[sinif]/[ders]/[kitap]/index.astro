@@ -1,0 +1,74 @@
+---
+import Taban from '../../../../layouts/Taban.astro';
+import Kirinti from '../../../../components/Kirinti.astro';
+import Reklam from '../../../../components/Reklam.astro';
+import { siniflar, sayfaAraligi, sayfaYolu, kitapYolu } from '../../../../data/katalog';
+import type { Sinif, Ders, Kitap } from '../../../../data/types';
+
+export function getStaticPaths() {
+  return siniflar.flatMap((sinif) =>
+    sinif.dersler.flatMap((ders) =>
+      ders.kitaplar.map((kitap) => ({ params: { sinif: sinif.slug, ders: ders.slug, kitap: kitap.slug }, props: { sinif, ders, kitap } })),
+    ),
+  );
+}
+const { sinif, ders, kitap } = Astro.props as { sinif: Sinif; ders: Ders; kitap: Kitap };
+const kitapNo = kitap.ad.match(/(\d)\. Kitap/)?.[1];
+const kitapTuru = kitap.tur === 'ders' ? 'Ders Kitabı' : 'Çalışma Kitabı';
+const h1 = `${sinif.ad} ${ders.ad} ${kitapTuru} Cevapları${kitapNo ? ` ${kitapNo}. Kitap` : ''}`;
+const baslik = `${h1} ${kitap.egitimYili} (${kitap.yayinevi})`;
+const tumSayfalar = kitap.temalar.flatMap((t) => t.sayfalar.flatMap((s) => s.sayfalar));
+const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} ${kitapNo ? kitapNo + '. kitap ' : ''}cevapları (${kitap.yayinevi} ${kitap.egitimYili}). Sayfa numarasına göre tüm cevaplar ve açıklamalı çözümler.`;
+---
+<Taban baslik={baslik} aciklama={aciklama}>
+  <Kirinti yollar={[
+    { ad: 'Ana sayfa', url: '/' },
+    { ad: sinif.ad, url: `/${sinif.slug}/` },
+    { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` },
+    { ad: kitap.ad, url: kitapYolu(sinif, ders, kitap) },
+  ]} />
+  <h1>{h1}</h1>
+  <div class="etiketler"><span class="etiket">{kitap.yayinevi} · {kitap.egitimYili}</span></div>
+  <p class="giris">
+    {sinif.ad} {ders.ad.toLowerCase()} {kitapTuru.toLowerCase()} {kitapNo && `${kitapNo}. kitap`} cevaplarını sayfa numarasına göre aşağıda bulabilirsin.
+    Her sorunun altında cevabın yanında kısa bir "neden" açıklaması var; önce kendin çöz, sonra kontrol et.
+  </p>
+
+  <div class="bulucu">
+    <form id="kitap-bulucu">
+      <label>Kitaptaki sayfa numarası
+        <input type="number" inputmode="numeric" min="1" name="sayfa" placeholder={`ör. ${tumSayfalar[0] ?? 14}`} required />
+      </label>
+      <button class="dugme dolu" type="submit">Cevaba git</button>
+    </form>
+    <p class="hata" id="kitap-bulucu-hata" role="status"></p>
+  </div>
+
+  {kitap.temalar.map((t) => (
+    <section>
+      <h2>{t.no}. Tema: {t.ad}</h2>
+      <ul class="liste">
+        {t.sayfalar.map((s) => (
+          <li><a href={sayfaYolu(sinif, ders, kitap, s)}><span>{s.konu}</span><span class="sag">Sayfa {sayfaAraligi(s)}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <Reklam yer="alt" />
+  <p class="uyari" style="margin-top:20px">
+    Cevapları kitabın <strong>{kitap.egitimYili}</strong> baskısına göre hazırlıyoruz. Yeni sayfalar düzenli olarak ekleniyor.
+    Kitabın resmî PDF'i: <a href={kitap.resmiSayfa} rel="noopener">tymm.meb.gov.tr</a>
+  </p>
+</Taban>
+
+<script define:vars={{ harita: Object.fromEntries(kitap.temalar.flatMap((t) => t.sayfalar.flatMap((s) => s.sayfalar.map((n) => [n, sayfaYolu(sinif, ders, kitap, s) + (s.etkinlikler.some((e) => e.sayfa === n) ? '#sayfa-' + n : '')])))) }}>
+  const form = document.getElementById('kitap-bulucu');
+  const hata = document.getElementById('kitap-bulucu-hata');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = Number(new FormData(form).get('sayfa'));
+    if (harita[n]) location.href = harita[n];
+    else hata.textContent = `Sayfa ${n} için cevaplar henüz eklenmedi. Hazır sayfalar aşağıda listeleniyor.`;
+  });
+</script>

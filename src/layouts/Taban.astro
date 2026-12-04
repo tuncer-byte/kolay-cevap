@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { SITE_ADI, aktifSiniflar } from '../data/katalog';
+
+interface Props {
+  baslik: string;
+  aciklama: string;
+  /** Sayfaya özel JSON-LD nesneleri. */
+  sema?: object[];
+  noindex?: boolean;
+  ogTur?: 'website' | 'article';
+}
+const { baslik, aciklama, sema = [], noindex = false, ogTur = 'website' } = Astro.props;
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
+const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT; // ör. ca-pub-1234567890123456
+const yil = new Date().getFullYear();
+const siteSema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_ADI,
+  url: new URL('/', Astro.site).href,
+  inLanguage: 'tr-TR',
+};
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={aciklama} />
+    <link rel="canonical" href={kanonik} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <meta property="og:type" content={ogTur} />
+    <meta property="og:site_name" content={SITE_ADI} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={tamBaslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={kanonik} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify([siteSema, ...sema])} />
+    {adsenseId && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossorigin="anonymous" />
+    )}
+  </head>
+  <body>
+    <header class="ust">
+      <div class="kap">
+        <a class="logo" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />{SITE_ADI}</a>
+        <nav class="ust-menu" aria-label="Ana menü">
+          {aktifSiniflar().map((s) => <a href={`/${s.slug}/`}>{s.ad}</a>)}
+          <a class="ikincil" href="/siniflar/">Tüm sınıflar</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="kap">
+        <slot />
+      </div>
+    </main>
+    <footer class="alt">
+      <div class="kap">
+        <nav aria-label="Alt menü">
+          <a href="/hakkimizda/">Hakkımızda</a>
+          <a href="/duzeltmeler/">Düzeltme kaydı</a>
+          <a href="/iletisim/">İletişim</a>
+          <a href="/gizlilik/">Gizlilik ve çerezler</a>
+        </nav>
+        <p>
+          {SITE_ADI}, Millî Eğitim Bakanlığı ile bağlantılı değildir. Kitapların kendisini yayımlamıyoruz; sitedeki cevaplar ve
+          açıklamalar ekibimiz tarafından yazılmıştır. Ders kitaplarının resmî PDF'lerine
+          <a href="https://tymm.meb.gov.tr/ders-kitaplari" rel="noopener">tymm.meb.gov.tr</a> adresinden ulaşabilirsiniz.
+        </p>
+        <p>© {yil} {SITE_ADI}</p>
+      </div>
+    </footer>
+  </body>
+</html>

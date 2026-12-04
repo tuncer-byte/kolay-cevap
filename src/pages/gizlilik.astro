@@ -1,0 +1,16 @@
+---
+import Taban from '../layouts/Taban.astro';
+import { SITE_ADI } from '../data/katalog';
+---
+<Taban baslik="Gizlilik ve çerez politikası" aciklama={`${SITE_ADI} gizlilik, KVKK aydınlatma ve çerez politikası.`}>
+  <h1>Gizlilik ve çerez politikası</h1>
+  <p class="uyari">Taslak metin: yayına almadan önce bir hukukçuya kontrol ettirilmelidir.</p>
+  <h2>Topladığımız veriler</h2>
+  <p>{SITE_ADI}'da üyelik, yorum veya form yoktur; senden ad, e-posta ya da okul bilgisi istemiyoruz. Bize e-postayla yazarsan yalnızca o yazışmayı cevaplamak için kullanırız.</p>
+  <h2>Çerezler ve reklamlar</h2>
+  <p>Site, giderlerini karşılamak için Google AdSense reklamları gösterebilir. Google ve iş ortakları, reklam göstermek ve ölçmek için çerez kullanabilir. Bunu <a href="https://policies.google.com/technologies/ads?hl=tr" rel="noopener">Google'ın reklam politikasından</a> inceleyebilir, kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" rel="noopener">Reklam Ayarları</a> sayfasından kapatabilirsin.</p>
+  <h2>Çocukların gizliliği</h2>
+  <p>13 yaşından küçük kullanıcılardan bilerek kişisel veri toplamıyoruz.</p>
+  <h2>İletişim</h2>
+  <p>Gizlilikle ilgili sorular için <a href="/iletisim/">iletişim sayfasını</a> kullanabilirsin.</p>
+</Taban>

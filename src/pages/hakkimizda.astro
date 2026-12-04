@@ -1,0 +1,18 @@
+---
+import Taban from '../layouts/Taban.astro';
+import { SITE_ADI } from '../data/katalog';
+---
+<Taban baslik="Hakkımızda" aciklama={`${SITE_ADI} nedir, cevapları nasıl hazırlıyoruz ve nasıl kontrol ediyoruz?`}>
+  <h1>Hakkımızda</h1>
+  <p>{SITE_ADI}, 1-8. sınıf öğrencilerinin ve velilerin ders kitabındaki sorulara sayfa numarasıyla hızlıca ulaşması için hazırlanan bağımsız bir eğitim sitesidir.</p>
+  <h2>Cevapları nasıl hazırlıyoruz?</h2>
+  <ul>
+    <li>Her soruyu kitabın güncel baskısından çözüyor, cevabı ve kısa bir "neden" açıklamasını kendimiz yazıyoruz.</li>
+    <li>Kitabın sayfalarını, görsellerini veya metnini yayımlamıyoruz; soruları kısa özetlerle anıyoruz.</li>
+    <li>Açık uçlu sorularda tek doğru cevap olmadığını belirtip örnek cevap veriyoruz.</li>
+    <li>Her sayfa yayımlandıktan sonra branş öğretmeni kontrolünden geçer; kontrol tamamlanan sayfalarda öğretmenin adı ve tarih görünür.</li>
+  </ul>
+  <h2>Amacımız</h2>
+  <p>Ödevi kopyalatmak değil, takıldığın yerde doğru yolu göstermek. Bu yüzden cevaplar kapalı gelir: önce kendin dene, sonra kontrol et.</p>
+  <p class="uyari">{SITE_ADI}, Millî Eğitim Bakanlığı ile bağlantılı değildir. Ders kitaplarının telif hakları sahiplerine aittir.</p>
+</Taban>

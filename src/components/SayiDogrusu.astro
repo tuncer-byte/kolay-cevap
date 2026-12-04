@@ -1,0 +1,34 @@
+---
+import type { SayiDogrusu } from '../data/types';
+interface Props { cizim: SayiDogrusu }
+const { cizim } = Astro.props;
+const { min, max, adim = 1, isaretler } = cizim;
+const g = 640, sol = 24, sag = 24, y = 58;
+const olcek = (g - sol - sag) / (max - min);
+const x = (v: number) => sol + (v - min) * olcek;
+const cok = (max - min) / adim > 24;
+const centikler: number[] = [];
+for (let v = Math.ceil(min / adim) * adim; v <= max; v += adim) centikler.push(v);
+const isaretli = new Set(isaretler.map((i) => i.deger));
+const yaz = (v: number) => (v < 0 ? `−${-v}` : v > 0 ? `+${v}` : '0');
+const etiketler = isaretler.filter((i) => i.etiket);
+const aciklamaMetni = 'Sayı doğrusu: ' + isaretler.map((i) => (i.etiket ? `${i.etiket} ${yaz(i.deger)}` : yaz(i.deger))).join(', ');
+---
+<div class="cizim">
+  <svg viewBox={`0 0 ${g} 100`} role="img" aria-label={aciklamaMetni}>
+    <line x1="6" y1={y} x2={g - 6} y2={y} stroke="#475569" stroke-width="1.5" />
+    <path d={`M6 ${y} l8 -5 v10 z M${g - 6} ${y} l-8 -5 v10 z`} fill="#475569" />
+    {centikler.map((v) => (
+      <g>
+        <line x1={x(v)} y1={y - 5} x2={x(v)} y2={y + 5} stroke="#94a3b8" stroke-width="1" />
+        {(!cok || isaretli.has(v) || v % 5 === 0) && (
+          <text x={x(v)} y={y + 22} text-anchor="middle" font-size="12" fill={isaretli.has(v) ? '#1b2330' : '#94a3b8'} font-weight={isaretli.has(v) ? 700 : 400}>{yaz(v)}</text>
+        )}
+      </g>
+    ))}
+    {isaretler.map((i) => <circle cx={x(i.deger)} cy={y} r="5.5" fill="#dc2626" />)}
+    {etiketler.map((i, k) => (
+      <text x={x(i.deger)} y={k % 2 === 0 ? y - 14 : y - 30} text-anchor="middle" font-size="12" fill="#1d4ed8" font-weight="600">{i.etiket}</text>
+    ))}
+  </svg>
+</div>

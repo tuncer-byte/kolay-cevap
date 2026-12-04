@@ -1,0 +1,28 @@
+---
+import Taban from '../../../layouts/Taban.astro';
+import Kirinti from '../../../components/Kirinti.astro';
+import { siniflar, kitapYolu, kitapSayfalari } from '../../../data/katalog';
+import type { Sinif, Ders } from '../../../data/types';
+
+export function getStaticPaths() {
+  return siniflar.flatMap((sinif) => sinif.dersler.map((ders) => ({ params: { sinif: sinif.slug, ders: ders.slug }, props: { sinif, ders } })));
+}
+const { sinif, ders } = Astro.props as { sinif: Sinif; ders: Ders };
+const h1 = `${sinif.ad} ${ders.ad} Ders Kitabı Cevapları`;
+const yil = ders.kitaplar[0]?.egitimYili ?? '';
+const aciklama = `${sinif.ad} ${ders.ad.toLowerCase()} ders kitabı ve çalışma kitabı cevapları ${yil}. Kitabını seç, sayfa numarasıyla cevaba ulaş; her cevap açıklamalı.`;
+---
+<Taban baslik={`${h1} ${yil}`} aciklama={aciklama}>
+  <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }, { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` }]} />
+  <h1>{h1}</h1>
+  <p class="giris">
+    {sinif.ad} {ders.ad.toLowerCase()} kitabının cevapları kitap ve sayfa numarasına göre ayrılmıştır. Ders kitabı ile çalışma kitabını ayrı
+    listeliyoruz, böylece aradığın sayfayı karıştırmadan bulursun.
+  </p>
+  <ul class="liste">
+    {ders.kitaplar.map((k) => {
+      const n = kitapSayfalari(k).length;
+      return <li><a href={kitapYolu(sinif, ders, k)}><span>{ders.ad} {k.ad} ({k.yayinevi})</span><span class="sag">{n} cevap sayfası</span></a></li>;
+    })}
+  </ul>
+</Taban>
