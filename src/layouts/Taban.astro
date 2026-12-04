@@ -37,8 +37,11 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     <meta name="description" content={aciklama} />
     <link rel="canonical" href={kanonik} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#14275a" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1B4A90" />
+    <meta property="og:image" content={new URL('/icon-512.png', Astro.site).href} />
     <meta property="og:type" content={ogTur} />
     <meta property="og:site_name" content={SITE_ADI} />
     <meta property="og:locale" content="tr_TR" />
@@ -61,7 +64,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
       </div>
     </div>
     <header class="logo-alan">
-      <a class="logo" href="/"><img src="/favicon.svg" alt="" width="40" height="40" />Sayfa<span>Cevap</span></a>
+      <a class="logo" href="/"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="421" height="120" /></a>
       <p>Ders kitabı cevapları, sayfa sayfa ve açıklamalı</p>
     </header>
     <nav class="ana-menu" aria-label="Ana menü">
