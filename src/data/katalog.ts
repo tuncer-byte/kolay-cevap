@@ -54,7 +54,7 @@ export function sayfaBulucuVerisi() {
       kitaplar: ders.kitaplar.map((kitap) => {
         const harita: Record<number, string> = {};
         for (const { sayfa } of kitapSayfalari(kitap))
-          for (const n of sayfa.sayfalar) harita[n] = sayfaYolu(sinif, ders, kitap, sayfa) + (sayfa.etkinlikler.some((e) => e.sayfa === n) ? `#sayfa-${n}` : '');
+          for (const n of sayfa.sayfalar) harita[n] = sayfaYolu(sinif, ders, kitap, sayfa);
         return { ad: kitap.ad, hub: kitapYolu(sinif, ders, kitap), harita };
       }),
     })),

@@ -3,6 +3,7 @@ import Taban from '../layouts/Taban.astro';
 import { SITE_ADI } from '../data/katalog';
 ---
 <Taban baslik="Gizlilik ve çerez politikası" aciklama={`${SITE_ADI} gizlilik, KVKK aydınlatma ve çerez politikası.`}>
+  <article class="icerik">
   <h1>Gizlilik ve çerez politikası</h1>
   <p class="uyari">Taslak metin: yayına almadan önce bir hukukçuya kontrol ettirilmelidir.</p>
   <h2>Topladığımız veriler</h2>
@@ -13,4 +14,5 @@ import { SITE_ADI } from '../data/katalog';
   <p>13 yaşından küçük kullanıcılardan bilerek kişisel veri toplamıyoruz.</p>
   <h2>İletişim</h2>
   <p>Gizlilikle ilgili sorular için <a href="/iletisim/">iletişim sayfasını</a> kullanabilirsin.</p>
+</article>
 </Taban>

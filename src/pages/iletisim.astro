@@ -3,10 +3,12 @@ import Taban from '../layouts/Taban.astro';
 const eposta = import.meta.env.PUBLIC_ILETISIM_EPOSTA || 'iletisim@ornek-alan-adi.com';
 ---
 <Taban baslik="İletişim ve hata bildirimi" aciklama="Bir cevapta hata mı buldunuz? Bize bildirin.">
+  <article class="icerik">
   <h1>İletişim ve hata bildirimi</h1>
   <p>Bir cevapta hata bulduysan ya da kitabının farklı bir baskısında sayfa numaraları uyuşmuyorsa bize yaz. Hangi sınıf, ders, kitap ve sayfa olduğunu belirtirsen hemen bakarız.</p>
-  <p><a class="dugme dolu" id="posta" href={`mailto:${eposta}`}>E-posta gönder</a></p>
+  <p><a class="dugme" id="posta" href={`mailto:${eposta}`}>E-posta gönder</a></p>
   <p class="kirinti">Lütfen ad-soyad, okul veya telefon gibi kişisel bilgilerini paylaşma. 13 yaşından küçüksen bildirimi bir velinle birlikte gönder.</p>
+</article>
 </Taban>
 <script define:vars={{ eposta }}>
   const konu = new URLSearchParams(location.search).get('konu');

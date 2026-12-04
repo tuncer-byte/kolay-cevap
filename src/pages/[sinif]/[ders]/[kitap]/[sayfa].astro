@@ -3,6 +3,7 @@ import Taban from '../../../../layouts/Taban.astro';
 import Kirinti from '../../../../components/Kirinti.astro';
 import Reklam from '../../../../components/Reklam.astro';
 import SayiDogrusu from '../../../../components/SayiDogrusu.astro';
+import KitapKenar from '../../../../components/KitapKenar.astro';
 import { tumCevapSayfalari, sayfaAraligi, kitapYolu, sayfaYolu, SITE_ADI, type SayfaKonumu } from '../../../../data/katalog';
 
 export function getStaticPaths() {
@@ -13,17 +14,16 @@ export function getStaticPaths() {
 }
 
 const { sinif, ders, kitap, tema, sayfa, onceki, sonraki } = Astro.props as SayfaKonumu;
-const aralik = sayfaAraligi(sayfa);
+const no = sayfaAraligi(sayfa);
 const kitapNo = kitap.ad.match(/(\d)\. Kitap/)?.[1];
 const kitapTuru = kitap.tur === 'ders' ? 'Ders Kitabı' : 'Çalışma Kitabı';
-const baslik = `${sinif.ad} ${ders.ad} ${kitapTuru} Sayfa ${aralik} Cevapları ${kitap.egitimYili}${kitapNo ? ` (${kitapNo}. Kitap)` : ''}`;
-const h1 = `${sinif.ad} ${ders.ad} ${kitapTuru} Sayfa ${aralik} Cevapları`;
+const kitapEki = `${kitap.yayinevi}${kitapNo ? ` (${kitapNo}. Kitap)` : ''}`;
+const h1 = `${sinif.ad} ${ders.ad} ${kitapTuru} Cevapları ${kitapEki} Sayfa ${no}`;
+const baslik = `${sinif.ad} ${ders.ad} ${kitapTuru} Sayfa ${no} Cevapları ${kitap.egitimYili}${kitapNo ? ` (${kitapNo}. Kitap)` : ''}`;
 const soruSayisi = sayfa.etkinlikler.reduce((t, e) => t + e.sorular.length, 0);
-const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} ${kitapNo ? kitapNo + '. kitap ' : ''}sayfa ${aralik} cevapları (${kitap.yayinevi}, ${kitap.egitimYili}): ${sayfa.konu}. ${soruSayisi} sorunun cevabı ve adım adım açıklaması.`;
-const temaSayfalari = tema.sayfalar;
+const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} sayfa ${no} cevapları (${kitapEki}, ${kitap.egitimYili}): ${sayfa.konu}. ${soruSayisi} sorunun cevabı ve açıklaması.`;
 const url = sayfaYolu(sinif, ders, kitap, sayfa);
 const tarihTR = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-
 const sema = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
@@ -39,118 +39,68 @@ const sema = {
   publisher: { '@type': 'Organization', name: SITE_ADI },
   ...(sayfa.kontrol ? { reviewedBy: { '@type': 'Person', name: sayfa.kontrol.ogretmen, jobTitle: `${sayfa.kontrol.brans} öğretmeni` } } : {}),
 };
-const sayfaId = (n: number) => `sayfa-${n}`;
-const ilkKez = new Set<number>();
 ---
-<Taban baslik={baslik} aciklama={aciklama} sema={[sema]} ogTur="article">
-  <Kirinti
-    yollar={[
-      { ad: 'Ana sayfa', url: '/' },
-      { ad: sinif.ad, url: `/${sinif.slug}/` },
-      { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` },
-      { ad: kitap.ad, url: kitapYolu(sinif, ders, kitap) },
-      { ad: `Sayfa ${aralik}`, url },
-    ]}
-  />
-  <h1>{h1}</h1>
-  <div class="etiketler">
-    <span class="etiket">{tema.no}. Tema: {tema.ad}</span>
-    <span class="etiket">{kitap.yayinevi} · {kitap.egitimYili}</span>
-    {sayfa.kontrol
-      ? <span class="etiket yesil">✓ {sayfa.kontrol.ogretmen} ({sayfa.kontrol.brans} öğretmeni) kontrol etti</span>
-      : <span class="etiket sari">Öğretmen kontrolü sürüyor</span>}
-    <span class="etiket">Güncelleme: {tarihTR(sayfa.guncelleme)}</span>
-  </div>
-  <p class="giris">{sayfa.giris}</p>
+<Taban baslik={baslik} aciklama={aciklama} sema={[sema]} ogTur="article" menu="kitap" aktifSinif={sinif.no}>
+  <article class="icerik">
+    <h1>{h1}</h1>
+    <Kirinti yollar={[
+      { ad: 'Ana Sayfa', url: '/' },
+      { ad: `${sinif.ad} Cevapları`, url: `/${sinif.slug}/` },
+      { ad: `${ders.ad} ${kitap.ad}`, url: kitapYolu(sinif, ders, kitap) },
+      { ad: `Sayfa ${no}`, url },
+    ]} />
+    <div class="etiketler" style="margin-top:10px">
+      <span class="etiket">{tema.no}. Tema: {tema.ad}</span>
+      <span class="etiket">{kitap.egitimYili}</span>
+      {sayfa.kontrol
+        ? <span class="etiket yesil">✓ {sayfa.kontrol.ogretmen} ({sayfa.kontrol.brans} öğretmeni) kontrol etti</span>
+        : <span class="etiket sari">Öğretmen kontrolü sürüyor</span>}
+      <span class="etiket">Güncelleme: {tarihTR(sayfa.guncelleme)}</span>
+    </div>
+    <p class="giris">{sayfa.giris}</p>
 
-  {sayfa.sayfalar.length > 1 && (
-    <nav class="sayfa-atla" aria-label="Sayfaya git">
-      {sayfa.sayfalar.filter((n) => sayfa.etkinlikler.some((e) => e.sayfa === n)).map((n) => <a href={`#${sayfaId(n)}`}>Sayfa {n}</a>)}
-    </nav>
-  )}
+    {sayfa.konuOzeti && (
+      <aside class="ozet">
+        <strong>Konu özeti</strong>
+        <ul>{sayfa.konuOzeti.map((m) => <li>{m}</li>)}</ul>
+      </aside>
+    )}
 
-  {sayfa.konuOzeti && (
-    <aside class="ozet">
-      <strong>Kısa konu özeti</strong>
-      <ul>{sayfa.konuOzeti.map((m) => <li>{m}</li>)}</ul>
-    </aside>
-  )}
+    <Reklam yer="ust" />
 
-  <Reklam yer="ust" />
-
-  <div class="arac-cubugu">
-    <span class="kirinti">Önce kendin dene, sonra cevaba bak.</span>
-    <button class="dugme" type="button" id="hepsini-ac" aria-pressed="false">Tüm cevapları göster</button>
-  </div>
-
-  {sayfa.etkinlikler.map((e, ei) => {
-    const yeniSayfa = !ilkKez.has(e.sayfa);
-    ilkKez.add(e.sayfa);
-    return (
+    {sayfa.etkinlikler.map((e, ei) => (
       <>
         {ei === 2 && <Reklam yer="orta" />}
-        <section class="etkinlik" id={yeniSayfa ? sayfaId(e.sayfa) : undefined}>
-          <div class="etkinlik-bas">
-            <span class="tur">{e.tur}</span>
-            <span class="kirinti">Sayfa {e.sayfa}</span>
-          </div>
+        <section class="etkinlik">
+          <span class="etkinlik-bas">{e.tur}</span>
           <h2>{e.baslik}</h2>
           {e.sorular.map((s) => (
             <div class="soru">
-              <p class="soru-metin">
-                {s.no !== '-' && <span class="soru-no">{s.no})</span>}
-                {s.soru}
-              </p>
-              <details class="cevap">
-                <summary>Cevabı göster</summary>
-                <div class="cevap-govde">
-                  <div set:html={s.cevap} />
-                  {s.cizim && <SayiDogrusu cizim={s.cizim} />}
-                  {s.aciklama && (
-                    <div class="aciklama"><b class="baslik">Neden? </b><span set:html={s.aciklama} /></div>
-                  )}
-                  {s.ornekCevap && <div class="not">Bu soru açık uçludur; burada örnek bir cevap verilmiştir. Kendi örneklerin de doğru olabilir.</div>}
-                </div>
-              </details>
+              <p class="soru-metin"><b>Soru{s.no !== '-' ? ` ${s.no})` : ':'}</b> {s.soru}</p>
+              <div class="cevap-govde">
+                <b class="cevap-etiket">Cevap:</b>
+                <div set:html={s.cevap} />
+                {s.cizim && <SayiDogrusu cizim={s.cizim} />}
+                {s.aciklama && <div class="aciklama"><b>Neden? </b><span set:html={s.aciklama} /></div>}
+                {s.ornekCevap && <div class="not">Açık uçlu soru: burada örnek bir cevap verilmiştir, kendi örneklerin de doğru olabilir.</div>}
+              </div>
             </div>
           ))}
         </section>
       </>
-    );
-  })}
-
-  <p class="uyari" style="margin-top:22px">
-    Bir cevapta hata mı buldun? <a href={`/iletisim/?konu=${encodeURIComponent(h1)}`}>Bize bildir</a>; düzeltmeleri
-    <a href="/duzeltmeler/">düzeltme kaydında</a> herkese açık olarak yayımlıyoruz.
-  </p>
-
-  <nav class="gezinti" aria-label="Önceki ve sonraki sayfa">
-    {onceki && <a href={sayfaYolu(sinif, ders, kitap, onceki)}><small>‹ Önceki</small>Sayfa {sayfaAraligi(onceki)}: {onceki.konu}</a>}
-    {sonraki && <a class="sonraki" href={sayfaYolu(sinif, ders, kitap, sonraki)}><small>Sonraki ›</small>Sayfa {sayfaAraligi(sonraki)}: {sonraki.konu}</a>}
-  </nav>
-
-  <Reklam yer="alt" />
-
-  <h2>{tema.no}. Tema cevapları</h2>
-  <ul class="liste">
-    {temaSayfalari.map((s) => (
-      <li><a href={sayfaYolu(sinif, ders, kitap, s)} aria-current={s.slug === sayfa.slug ? 'page' : undefined}>
-        <span>{s.konu}</span><span class="sag">Sayfa {sayfaAraligi(s)}</span>
-      </a></li>
     ))}
-  </ul>
-  <p class="kirinti" style="margin-top:14px">
-    Kitabın resmî PDF'i: <a href={kitap.resmiSayfa} rel="noopener">{ders.ad} {sinif.ad} {kitap.ad} (tymm.meb.gov.tr)</a>
-  </p>
-</Taban>
 
-<script>
-  const btn = document.getElementById('hepsini-ac');
-  const tum = () => Array.from(document.querySelectorAll<HTMLDetailsElement>('details.cevap'));
-  btn?.addEventListener('click', () => {
-    const ac = btn.getAttribute('aria-pressed') !== 'true';
-    tum().forEach((d) => (d.open = ac));
-    btn.setAttribute('aria-pressed', String(ac));
-    btn.textContent = ac ? 'Tüm cevapları gizle' : 'Tüm cevapları göster';
-  });
-</script>
+    <nav class="gezinti" aria-label="Önceki ve sonraki sayfa">
+      {onceki && <a href={sayfaYolu(sinif, ders, kitap, onceki)}><small>‹ Önceki sayfa</small>Sayfa {sayfaAraligi(onceki)}</a>}
+      {sonraki && <a class="sonraki" href={sayfaYolu(sinif, ders, kitap, sonraki)}><small>Sonraki sayfa ›</small>Sayfa {sayfaAraligi(sonraki)}</a>}
+    </nav>
+
+    <p class="uyari" style="margin-top:18px">
+      Hatalı bir cevap mı gördün? <a href={`/iletisim/?konu=${encodeURIComponent(h1)}`}>Bize yaz</a>, en kısa sürede düzeltip
+      <a href="/duzeltmeler/">düzeltme kaydına</a> ekleyelim.
+    </p>
+    <Reklam yer="alt" />
+    <p class="kirinti">Kitabın resmî PDF'i: <a href={kitap.resmiSayfa} rel="noopener">{ders.ad} {sinif.ad} {kitap.ad} (tymm.meb.gov.tr)</a></p>
+  </article>
+  <KitapKenar slot="kenar" sinif={sinif} ders={ders} kitap={kitap} aktif={sayfa.slug} />
+</Taban>
