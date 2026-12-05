@@ -20,6 +20,7 @@ import { ingilizce8Calisma } from './8-sinif/ingilizce-cydem-calisma-kitabi';
 import { almanca8Ders } from './8-sinif/almanca-cydem-ders-kitabi';
 import { almanca8Calisma } from './8-sinif/almanca-cydem-calisma-kitabi';
 import { fen6Kitap1 } from './6-sinif/fen-bilimleri-ders-kitabi-1';
+import { fen6Kitap2 } from './6-sinif/fen-bilimleri-ders-kitabi-2';
 import mebKitaplarJson from './meb-kitaplar.json';
 
 export const SITE_ADI = 'Kolay Cevap';
@@ -32,7 +33,7 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
   ad: `${no}. Sınıf`,
   dersler: no === 6
     ? [
-        { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fen6Kitap1] },
+        { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fen6Kitap1, fen6Kitap2] },
       ]
     : no === 7
     ? [
