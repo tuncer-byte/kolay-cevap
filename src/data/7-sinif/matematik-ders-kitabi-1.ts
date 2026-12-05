@@ -8,6 +8,8 @@ import { sayfalar118_127 } from './m7k1-s118-127';
 import { sayfalar128_135 } from './m7k1-s128-135';
 import { sayfalar136_147 } from './m7k1-s136-147';
 import { sayfalar148_158 } from './m7k1-s148-158';
+import { sayfalar160_172 } from './m7k1-s160-172';
+import { sayfalar173_189 } from './m7k1-s173-189';
 
 /**
  * 7. Sınıf Matematik Ders Kitabı 1. Kitap (MEB Yayınları, 2026-2027).
@@ -721,6 +723,14 @@ export const matematik7Kitap1: Kitap = {
         ...sayfalar128_135,
         ...sayfalar136_147,
         ...sayfalar148_158
+      ]
+    },
+    {
+      "no": 3,
+      "ad": "İstatistiksel Araştırma Süreci",
+      "sayfalar": [
+        ...sayfalar160_172,
+        ...sayfalar173_189
       ]
     }
   ]
