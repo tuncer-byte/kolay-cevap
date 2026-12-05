@@ -19,7 +19,7 @@
   --vurgu: #e2674a;
   --vurgu-koyu: #c9553a;
   --vurgu-acik: #fdf0ec;
-  --mavi: #356b96;
+  --mavi: #3f7cac;
   --mavi-acik: #eef4fa;
   --yesil: #2f8a5b;
   --yesil-acik: #edf7f1;
@@ -340,10 +340,7 @@ nav.ana-menu a[aria-current="page"] {
 
 /* Ana sayfa: hero */
 .hero {
-  background:
-    radial-gradient(ellipse at 12% 24%, rgba(63, 124, 172, .13), transparent 38%),
-    radial-gradient(ellipse at 91% 78%, rgba(226, 103, 74, .11), transparent 36%),
-    linear-gradient(115deg, #f3f8fc 0%, #fff 52%, #fff8f5 100%);
+  background: linear-gradient(115deg, #fff 0%, #f7f8fb 100%);
   border-bottom: 1px solid var(--cizgi);
 }
 
