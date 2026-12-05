@@ -16,6 +16,25 @@ export interface KareCizim {
   satirlar: string[];
 }
 
+/**
+ * Yansıma dönüşümü çizimi (kendi çizimimiz): ızgara üzerinde şekil, simetri doğrusu ve görüntü.
+ * Koordinatlar ızgara birimi; x sağa, y aşağı artar. Görüntü, doğruya göre otomatik hesaplanır.
+ */
+export interface YansimaCizim {
+  baslik: string;
+  en: number;
+  boy: number;
+  izgara?: 'kare' | 'nokta' | 'yok';
+  /** Simetri doğrusu: iki nokta [x1, y1, x2, y2]. */
+  dogru: [number, number, number, number];
+  /** Verilen şekiller (köşe listeleri). Tek köşe = nokta, iki köşe = doğru parçası. */
+  sekiller: [number, number][][];
+  /** Köşe adları (ör. [['A','B','C']]); görüntüde A' biçiminde yazılır. */
+  etiketler?: string[][];
+  /** false ise yalnızca verilen şekil ve doğru çizilir (ör. simetri doğrusu gösterme). */
+  yansit?: boolean;
+}
+
 export interface Soru {
   /** Kitaptaki soru numarası/harfi, ör. "1a", "ç". */
   no: string;
@@ -29,6 +48,7 @@ export interface Soru {
   ornekCevap?: boolean;
   cizim?: SayiDogrusu;
   kareler?: KareCizim[];
+  yansima?: YansimaCizim[];
 }
 
 export interface Etkinlik {

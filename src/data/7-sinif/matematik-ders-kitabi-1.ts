@@ -11,6 +11,7 @@ import { sayfalar148_158 } from './m7k1-s148-158';
 import { sayfalar160_172 } from './m7k1-s160-172';
 import { sayfalar173_189 } from './m7k1-s173-189';
 import { sayfalar190_200 } from './m7k1-s190-200';
+import { sayfalar202_217 } from './m7k1-s202-217';
 
 /**
  * 7. Sınıf Matematik Ders Kitabı 1. Kitap (MEB Yayınları, 2026-2027).
@@ -733,6 +734,13 @@ export const matematik7Kitap1: Kitap = {
         ...sayfalar160_172,
         ...sayfalar173_189,
         ...sayfalar190_200
+      ]
+    },
+    {
+      "no": 4,
+      "ad": "Dönüşüm",
+      "sayfalar": [
+        ...sayfalar202_217
       ]
     }
   ]
