@@ -2080,3 +2080,6 @@ footer.alt .alt-not a {
   border-color: var(--cizgi-koyu);
   color: var(--murekkep);
 }
+.hizli-bakis p { margin: 6px 0 0; }
+.hizli-bakis ul { margin: 8px 0 0; }
+.hizli-bakis .not { font-size: .85rem; opacity: .8; }
