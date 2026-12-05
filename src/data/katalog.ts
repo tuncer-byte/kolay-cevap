@@ -1,5 +1,6 @@
 import type { Sinif, Ders, Kitap, CevapSayfasi, Tema } from './types';
 import { matematik7Kitap1 } from './7-sinif/matematik-ders-kitabi-1';
+import { fenBilimleri7Kitap1 } from './7-sinif/fen-bilimleri-ders-kitabi-1';
 import mebKitaplarJson from './meb-kitaplar.json';
 
 export const SITE_ADI = 'Kolay Cevap';
@@ -10,7 +11,12 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
   no,
   slug: `${no}-sinif`,
   ad: `${no}. Sınıf`,
-  dersler: no === 7 ? [{ slug: 'matematik', ad: 'Matematik', kitaplar: [matematik7Kitap1] }] : [],
+  dersler: no === 7
+    ? [
+        { slug: 'matematik', ad: 'Matematik', kitaplar: [matematik7Kitap1] },
+        { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fenBilimleri7Kitap1] },
+      ]
+    : [],
 }));
 
 /** Sitede listelenen dersler (içeriği olmayanlar "yakında" görünür). */
