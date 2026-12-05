@@ -19,7 +19,7 @@
   --vurgu: #e2674a;
   --vurgu-koyu: #c9553a;
   --vurgu-acik: #fdf0ec;
-  --mavi: #3f7cac;
+  --mavi: var(--murekkep);
   --mavi-acik: #eef4fa;
   --yesil: #2f8a5b;
   --yesil-acik: #edf7f1;
@@ -150,8 +150,8 @@ h3 {
 }
 
 header.ust {
-  background: #000;
-  border-bottom: 1px solid #252525;
+  background: #fff;
+  border-bottom: 1px solid var(--cizgi);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -174,12 +174,6 @@ header.ust {
   height: auto;
 }
 
-header.ust .logo {
-  padding: 4px 7px;
-  border-radius: 6px;
-  background: #fff;
-}
-
 nav.ana-menu {
   display: flex;
   gap: 6px;
@@ -187,7 +181,7 @@ nav.ana-menu {
 }
 
 nav.ana-menu a {
-  color: #fff;
+  color: var(--murekkep);
   text-decoration: none;
   font-weight: 800;
   font-size: .98rem;
@@ -196,12 +190,12 @@ nav.ana-menu a {
 }
 
 nav.ana-menu a:hover {
-  background: #1b1b1b;
+  background: var(--bg);
 }
 
 nav.ana-menu a[aria-current="page"] {
-  color: #fff;
-  background: #c62828;
+  color: var(--murekkep);
+  background: #eceff4;
 }
 
 .ust-ara {
@@ -264,12 +258,12 @@ nav.ana-menu a[aria-current="page"] {
 }
 
 .sinif-serit a:hover {
-  color: var(--vurgu);
+  color: var(--murekkep);
 }
 
 .sinif-serit a[aria-current="page"] {
-  border-bottom-color: var(--vurgu);
-  color: var(--vurgu);
+  border-bottom-color: var(--murekkep);
+  color: var(--murekkep);
 }
 
 .sinif-serit span {
@@ -877,7 +871,7 @@ a.sinif-kart:hover {
 }
 
 .kitap-govde h3 a:hover {
-  color: var(--vurgu);
+  color: var(--murekkep);
 }
 
 .kitap-sayi {
@@ -1344,7 +1338,7 @@ h2 {
 }
 
 .liste a:hover {
-  color: var(--vurgu);
+  color: var(--murekkep);
 }
 
 .liste .sag {
@@ -1970,7 +1964,7 @@ footer.alt .alt-not a {
 .bolum-bas h2 a:hover,
 .dizin-bolum h2 a:hover,
 .dizin-grup h3 a:hover {
-  color: var(--vurgu);
+  color: var(--murekkep);
 }
 
 .bagla-kucuk {
@@ -2047,7 +2041,7 @@ footer.alt .alt-not a {
 }
 
 .dizin-satir .ana-link:hover {
-  color: var(--vurgu);
+  color: var(--murekkep);
   text-decoration: underline;
 }
 
