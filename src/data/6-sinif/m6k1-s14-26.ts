@@ -1,0 +1,282 @@
+import type { CevapSayfasi } from '../types';
+
+/**
+ * 6. Sınıf Matematik 1. Kitap, 1. Tema: Hazır mıyız, başlayalım, çarpanlar, katlar ve izleme testi (sayfa 14-26).
+ * Sorular kendi cümlelerimizle özetlenmiştir; cevap ve açıklamalar özgündür.
+ */
+const G = '2026-12-06';
+
+export const sayfalar14_26: CevapSayfasi[] = [
+  {
+    slug: 'sayfa-14', sayfalar: [14], guncelleme: G,
+    konu: 'Hazır mıyız? (Çarpan, çarpım ve sayı örüntüleri)',
+    giris: '1. temanın ön değerlendirme sayfası olan 14. sayfada çarpma işleminde çarpan ile çarpım arasındaki ilişkiyi inceliyor, 5 ve 7 ile ilerleyen sayı örüntülerini 10. adıma kadar sürdürüyoruz.',
+    etkinlikler: [{
+      tur: 'Hazır mıyız?', baslik: 'Çarpan, çarpım ve örüntüler', sayfa: 14,
+      sorular: [
+        { no: '1', soru: '7 x 9 = 63 ve 12 x 10 = 120 işlemlerinde 1. çarpan, 2. çarpan ve çarpımı tabloya yazınız; çarpanla çarpım arasındaki ilişkiyi açıklayınız.',
+          cevap: '<ul><li>7 x 9 = 63: 1. çarpan <strong>7</strong>, 2. çarpan <strong>9</strong>, çarpım <strong>63</strong></li><li>12 x 10 = 120: 1. çarpan <strong>12</strong>, 2. çarpan <strong>10</strong>, çarpım <strong>120</strong></li></ul>İlişki: Çarpım, çarpanların her birine kalansız bölünür. 63 ÷ 7 = 9 ve 63 ÷ 9 = 7; 120 ÷ 12 = 10 ve 120 ÷ 10 = 12.',
+          aciklama: 'Çarpılan sayılara çarpan, sonuca çarpım denir. Çarpımı çarpanlardan birine bölersek diğer çarpanı buluruz; bu, ileride öğreneceğimiz "çarpan = bölen" fikrinin temelidir.' },
+        { no: '2', soru: '5, 10, 15, 20, … ve 7, 14, 21, 28, … örüntülerini 10. adıma kadar sürdürünüz; ilk adımdaki sayı ile sonraki adımlar arasındaki ilişkiyi açıklayınız.',
+          cevap: '<ul><li>5, 10, 15, 20, <strong>25, 30, 35, 40, 45, 50</strong></li><li>7, 14, 21, 28, <strong>35, 42, 49, 56, 63, 70</strong></li></ul>Her adımdaki sayı, ilk adımdaki sayının adım numarasıyla çarpımıdır (5 x adım, 7 x adım).',
+          aciklama: 'Örüntülerde her adımda ilk sayı kadar artış olur. Örneğin 7. adım 5 x 7 = 35 ve 7 x 7 = 49 olur. Bu sayılar 5’in ve 7’nin katlarıdır.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-15', sayfalar: [15], guncelleme: G,
+    konu: 'Başlayalım (Alanı verilen bahçeler, adım uzunluğu)',
+    giris: 'Sayfa 15’te 10 ve 11 sayılarını iki doğal sayının çarpımı olarak yazarak bahçelerin olası kenar uzunluklarını buluyor, 60 cm’lik adımlarla yürünen mesafe tablosunu dolduruyoruz.',
+    etkinlikler: [{
+      tur: 'Başlayalım', baslik: 'Bahçe ölçüleri ve adım tablosu', sayfa: 15,
+      sorular: [
+        { no: '1a', soru: 'Alanı 10 m² olan dikdörtgen bahçenin kenar uzunlukları ne olabilir?',
+          cevap: '10 = 1 x 10 = 2 x 5. Kenarlar <strong>1 m ve 10 m</strong> ya da <strong>2 m ve 5 m</strong> olabilir.',
+          aciklama: 'Dikdörtgenin alanı iki kenarın çarpımıdır. Çarpımı 10 olan doğal sayı çiftleri yalnızca (1, 10) ve (2, 5)’tir.' },
+        { no: '1b', soru: 'Alanı 11 m² olan dikdörtgen bahçenin kenar uzunlukları ne olabilir?',
+          cevap: '11 = 1 x 11. Kenarlar yalnızca <strong>1 m ve 11 m</strong> olabilir.',
+          aciklama: '11’i kalansız bölen sayılar yalnızca 1 ve 11’dir. Bu yüzden tek bir dikdörtgen çizilebilir (11 asal sayıdır).' },
+        { no: '2', soru: 'Bir adımı 60 cm olan Necla Hanım’ın 1-7 adımda yürüdüğü mesafeleri tabloya yazınız; adım sayısı ile mesafe arasındaki ilişkiyi ifade ediniz.',
+          cevap: '1 → 60, 2 → 120, 3 → <strong>180</strong>, 4 → <strong>240</strong>, 5 → <strong>300</strong>, 6 → <strong>360</strong>, 7 → <strong>420</strong> cm.<br>Yürünen mesafe = adım sayısı x 60 cm.',
+          aciklama: 'Her adımda 60 cm eklenir; bu nedenle toplam mesafeler 60’ın katlarıdır.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-16', sayfalar: [16], guncelleme: G,
+    konu: 'Çarpanlar: Bilim atölyeleri etkinliği',
+    giris: 'Sayfa 16’daki Etkinlik 1’de alanı 12 m² olan dikdörtgen arsaların doğal sayı kenar uzunluklarını bularak alan ile çarpan arasındaki ilişkiyi keşfediyoruz.',
+    etkinlikler: [{
+      tur: 'Etkinlik 1', baslik: 'Bilim Atölyeleri', sayfa: 16,
+      sorular: [
+        { no: '1', soru: 'Alanı 12 m² olan dikdörtgen bir arsa çiziniz.', ornekCevap: true,
+          cevap: 'Örneğin kenarları <strong>3 m ve 4 m</strong> olan bir dikdörtgen çizilebilir (3 x 4 = 12).',
+          aciklama: 'Kareli kâğıtta 3 kare genişliğinde, 4 kare uzunluğunda bir dikdörtgen çizip içindeki 12 kareyi sayarak alanı kontrol edebilirsiniz.' },
+        { no: '2', soru: 'Arsanın alanı ile kenar uzunlukları arasındaki ilişkiyi açıklayınız; bu ilişki hangi problemlerde işe yarar?',
+          cevap: 'Alan, iki kenar uzunluğunun çarpımıdır; kenar uzunlukları alanın <strong>çarpanlarıdır</strong>. Bu ilişki; eşit gruplar oluşturma, bir alanı karelere bölme, bir miktarı eşit paketlere ayırma gibi problemlerde çözümü kolaylaştırır.',
+          ornekCevap: true },
+        { no: '3', soru: 'Çadırların kurulabileceği arsaların kenar uzunlukları kaçar metre olabilir?',
+          cevap: '12 = 1 x 12 = 2 x 6 = 3 x 4. Arsalar <strong>1 m x 12 m</strong>, <strong>2 m x 6 m</strong> veya <strong>3 m x 4 m</strong> olabilir.',
+          aciklama: 'Pratik yol: 1’den başlayarak 12’yi kalansız bölen sayıları bulmak. Bölen bulununca bölüm de diğer kenar olur. 4’ten sonra çiftler tekrar ettiği için aramayı orada bırakırız.' },
+        { no: '4', soru: 'Tabanı 2 m x 5 m olan çadır, alanı 12 m² olan her arsaya kurulabilir mi?',
+          cevap: '<strong>Hayır.</strong> Çadır yalnızca 2 m x 6 m’lik arsaya sığar.',
+          aciklama: '1 m x 12 m arsada kısa kenar 1 m, çadırın 2 m’lik kenarı sığmaz. 3 m x 4 m arsada 5 m’lik kenar sığmaz. 2 m x 6 m arsada ise 2 ≤ 2 ve 5 ≤ 6 olduğu için çadır kurulabilir.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-17', sayfalar: [17], guncelleme: G,
+    konu: 'Çarpanlar: Doğal sayıların çarpanları (27, 46, 80)',
+    giris: 'Sayfa 17’deki Etkinlik 2’de 27, 46 ve 80’in çarpanlarını bulup en küçük ve en büyük çarpanlar hakkında genelleme yapıyor, dikdörtgen modelleriyle çarpan sayısının sınırlı olduğunu görüyoruz.',
+    konuOzeti: ['Bir doğal sayıyı iki doğal sayının çarpımı olarak yazdığımızda çarpılan sayılara o sayının çarpanları denir. Örneğin 15 = 1 x 15 = 3 x 5 olduğundan 15’in çarpanları 1, 3, 5 ve 15’tir.'],
+    etkinlikler: [{
+      tur: 'Etkinlik 2', baslik: 'Doğal Sayıların Çarpanları', sayfa: 17,
+      sorular: [
+        { no: '1', soru: 'Bu sayıların en küçük ve en büyük çarpanları ne olmalıdır? Fikrinizi yazınız.', ornekCevap: true,
+          cevap: 'En küçük çarpan her zaman <strong>1</strong>, en büyük çarpan ise <strong>sayının kendisi</strong> olmalıdır; çünkü her sayı 1 x (sayının kendisi) biçiminde yazılabilir.' },
+        { no: '2', soru: '27, 46 ve 80’in çarpanlarını yazıp en küçük çarpanlarını belirleyiniz; genelleme yapınız.',
+          cevap: '<ul><li>27: 1, 3, 9, 27</li><li>46: 1, 2, 23, 46</li><li>80: 1, 2, 4, 5, 8, 10, 16, 20, 40, 80</li></ul>Üçünün de en küçük çarpanı <strong>1</strong>’dir. Genelleme: Sıfırdan farklı her doğal sayının en küçük çarpanı 1’dir.' },
+        { no: '3', soru: 'En büyük çarpanları belirleyip genelleme yapınız.',
+          cevap: 'En büyük çarpanlar 27, 46 ve 80’dir. Genelleme: Sıfırdan farklı bir doğal sayının en büyük çarpanı <strong>sayının kendisidir</strong>.' },
+        { no: '4a', soru: 'Alanı 27, 46 ve 80 m² olan bütün dikdörtgenleri modelleyerek genellemelerinizi kontrol ediniz.',
+          cevap: '<ul><li>27: 1 x 27, 3 x 9 (2 dikdörtgen)</li><li>46: 1 x 46, 2 x 23 (2 dikdörtgen)</li><li>80: 1 x 80, 2 x 40, 4 x 20, 5 x 16, 8 x 10 (5 dikdörtgen)</li></ul>Her listede en kısa kenar 1, en uzun kenar sayının kendisidir; genellemeler doğrudur.' },
+        { no: '4b', soru: 'Dikdörtgen sayısına bakarak bir doğal sayının çarpan sayısının sınırlı olup olmadığını yazınız.',
+          cevap: 'Her sayı için çizilebilen dikdörtgen sayısı belirli ve sonludur. Bu yüzden sıfırdan farklı bir doğal sayının çarpanları <strong>sınırlı sayıdadır</strong>.',
+          aciklama: 'Her dikdörtgen iki çarpan verir (kare olanlar bir çarpan). 80 için 5 dikdörtgen 10 çarpan demektir.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-18', sayfalar: [18], guncelleme: G,
+    konu: 'Çarpanlar: Çarpan ile bölen ilişkisi (50)',
+    giris: 'Sayfa 18’deki Etkinlik 3’te çarpımı 50 olan sayı çiftlerini ve 50’yi kalansız bölen sayıları bularak çarpanların aynı zamanda bölen olduğunu gösteriyoruz.',
+    konuOzeti: ['Sıfır hariç her doğal sayının en küçük çarpanı 1, en büyük çarpanı kendisidir ve çarpanları sınırlı sayıdadır.'],
+    etkinlikler: [{
+      tur: 'Etkinlik 3', baslik: 'Çarpan ile Bölen', sayfa: 18,
+      sorular: [
+        { no: '1', soru: 'Çarpımı 50 olan doğal sayı çiftlerini işaretleyiniz.',
+          cevap: '<strong>1 ve 50, 2 ve 25, 5 ve 10</strong>' },
+        { no: '2', soru: '50’yi kalansız bölen sayıları işaretleyiniz.',
+          cevap: '<strong>1, 2, 5, 10, 25, 50</strong>' },
+        { no: '3', soru: '50’nin çarpanları ile 50’yi kalansız bölen sayılar arasındaki ilişkiyi açıklayıp örnek veriniz.',
+          cevap: 'İki liste <strong>aynıdır</strong>: 50’nin her çarpanı 50’yi kalansız böler. Örnek: 5 x 10 = 50 olduğundan 50 ÷ 5 = 10 ve 50 ÷ 10 = 5, kalan 0’dır.' },
+        { no: '4', soru: 'Bir doğal sayının çarpanları ile bölenleri arasındaki ilişkiyi genelleyiniz.',
+          cevap: 'Bir doğal sayının çarpanları, aynı zamanda o sayının <strong>bölenleridir</strong>.',
+          aciklama: 'Örneğin 12 = 3 x 4 olduğu için 12 ÷ 3 = 4 kalansızdır. Çarpma ve bölme ters işlemler olduğu için bu her sayı için geçerlidir.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-19', sayfalar: [19], guncelleme: G,
+    konu: 'Çarpanlar: Bölen sayısı ve bölenlerin toplamı örnekleri',
+    giris: 'Sayfa 19’daki örneklerde 9, 42, 55 ve 11’in bölen sayılarını karşılaştırıyor, 32 sayfalık kitabın kaç günde bitebileceğini ve 60’ın bölenlerinin toplamını buluyoruz.',
+    konuOzeti: ['Bir doğal sayıyı kalansız bölen sayılara o sayının bölenleri denir. Bir sayının çarpanları ile bölenleri aynıdır.'],
+    etkinlikler: [{
+      tur: 'Örnekler', baslik: 'Bölenler', sayfa: 19,
+      sorular: [
+        { no: 'Örnek 1', soru: '9, 42, 55 ve 11 sayılarından en az ve en fazla böleni olanları belirleyiniz.',
+          cevap: 'En az böleni olan <strong>11</strong> (2 bölen), en fazla böleni olan <strong>42</strong> (8 bölen).',
+          aciklama: '9: 1, 3, 9 (3 bölen). 42: 1, 2, 3, 6, 7, 14, 21, 42 (8 bölen). 55: 1, 5, 11, 55 (4 bölen). 11: 1, 11 (2 bölen).' },
+        { no: 'Örnek 2', soru: '32 sayfalık kitabı her gün eşit sayfa okuyarak bitiren Gülce kaç günde bitirebilir?',
+          cevap: '<strong>1, 2, 4, 8, 16 veya 32</strong> günde.',
+          aciklama: 'Gün sayısı x günlük sayfa = 32 olmalıdır. Bu yüzden gün sayısı 32’nin bölenlerinden biridir.' },
+        { no: 'Örnek 3', soru: 'Yiğit 60’ın bölenlerinin toplamı kadar TL biriktirecektir. Kaç TL eder?',
+          cevap: '<strong>168 TL</strong>',
+          aciklama: '60’ın bölenleri: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60. Toplam: 1 + 2 + 3 + 4 + 5 + 6 + 10 + 12 + 15 + 20 + 30 + 60 = 168.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-20', sayfalar: [20], guncelleme: G,
+    konu: 'Çarpanlar: Çubukları eşit parçalara ayırma problemi',
+    giris: 'Sayfa 20’deki Problem 1’de 28, 35 ve 60 cm’lik çubukların doğal sayı uzunluğunda eşit parçalara kaç farklı şekilde ayrılabileceğini bölenlerle buluyoruz.',
+    etkinlikler: [{
+      tur: 'Problem 1', baslik: 'Çubukları eşit parçalara ayırma', sayfa: 20,
+      sorular: [
+        { no: 'a', soru: 'Ebrar 28 cm’lik çubuğunu kaç farklı şekilde eşit parçalara ayırabilir?',
+          cevap: '28’in bölenleri 1, 2, 4, 7, 14, 28 olduğundan parça uzunluğu için <strong>6</strong> seçenek vardır. Çubuk gerçekten kesilecekse (28 cm’lik tek parça sayılmazsa) <strong>5 farklı</strong> şekilde ayrılabilir.',
+          aciklama: 'Parça uzunluğu x parça sayısı = 28 olmalıdır; yani parça uzunluğu 28’in bir bölenidir.' },
+        { no: 'b', soru: 'Emir 35 cm’lik çubuğunu kaç farklı şekilde ayırabilir?',
+          cevap: '35’in bölenleri 1, 5, 7, 35 → <strong>4</strong> seçenek (kesilmeden kalan hâl sayılmazsa <strong>3</strong>).' },
+        { no: 'c', soru: 'Ebru 60 cm’lik çubuğunu kaç farklı şekilde ayırabilir?',
+          cevap: '60’ın bölenleri 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60 → <strong>12</strong> seçenek (kesilmeden kalan hâl sayılmazsa <strong>11</strong>).' },
+        { no: 'ç', soru: 'Hangi çocuğun elde edebileceği farklı parça uzunluğu sayısı en azdır?',
+          cevap: '<strong>Emir</strong> (35’in bölen sayısı en az).' },
+        { no: 'd', soru: 'Hangi çocuğun elde edebileceği farklı parça uzunluğu sayısı en fazladır?',
+          cevap: '<strong>Ebru</strong> (60’ın bölen sayısı en fazla).',
+          aciklama: 'Pratik yol: Her çubuk uzunluğunun bölenlerini sayarız; bölen sayısı ne kadar fazlaysa o kadar çok farklı uzunlukta parça elde edilir.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-21', sayfalar: [21], guncelleme: G,
+    konu: 'Katlar: Birikim yapmanın önemi',
+    giris: 'Sayfa 21’deki Etkinlik 1’de her hafta kumbarasına 5 TL atan Ahmet’in birikimini tabloyla izleyerek bir sayının katlarını oluşturuyoruz.',
+    etkinlikler: [{
+      tur: 'Etkinlik 1', baslik: 'Birikim Yapmanın Önemi', sayfa: 21,
+      sorular: [
+        { no: '1', soru: 'Geçen hafta sayısına göre kumbarada biriken parayı tabloya yazınız.',
+          cevap: '1 → 5, 2 → <strong>10</strong>, 3 → <strong>15</strong>, 4 → <strong>20</strong>, 5 → <strong>25</strong>, 6 → <strong>30</strong>, 7 → <strong>35</strong>, 8 → <strong>40</strong>, 9 → <strong>45</strong>, 10 → <strong>50</strong> TL …' },
+        { no: '2', soru: 'Hafta sayısı ile biriken para arasındaki ilişkiyi ifade ediniz.',
+          cevap: 'Biriken para = hafta sayısı x 5 TL. Biriken miktarlar <strong>5’in katlarıdır</strong>.' },
+        { no: '3', soru: '36 hafta sonunda kumbarada kaç TL birikir?',
+          cevap: '36 x 5 = <strong>180 TL</strong>' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-22', sayfalar: [22], guncelleme: G,
+    konu: 'Katlar: 7’nin katlarını bulma oyunu',
+    giris: 'Sayfa 22’deki Etkinlik 2’de 7’nin ardışık katlarını sürdürüyor, katların sonsuz olduğunu ve katların sayma sayılarıyla çarpılarak bulunduğunu görüyoruz.',
+    konuOzeti: ['Bir doğal sayının 1, 2, 3, 4, … sayma sayılarıyla çarpılmasıyla o sayının katları elde edilir. Örneğin 15’in katları 15, 30, 45, …'],
+    etkinlikler: [{
+      tur: 'Etkinlik 2', baslik: 'Katları Buluyorum', sayfa: 22,
+      sorular: [
+        { no: '1', soru: 'Öğrenciler 7’nin katı olarak 14 ve 21’i söylemiştir. Sıradaki katları yazınız.',
+          cevap: '7, 14, 21, <strong>28, 35, 42, 49, 56, 63, 70, …</strong>' },
+        { no: '2', soru: 'Kat belirleme sürecinin sonu var mıdır?',
+          cevap: '<strong>Hayır.</strong> Sayma sayıları sonsuza kadar devam ettiği için 7 ile çarpmayı sürdürebiliriz; katların sonu yoktur.' },
+        { no: '3', soru: '7 ile katları arasındaki ilişki nedir, hangi problemlerde işe yarar?',
+          cevap: '7’nin katları, 7’nin sayma sayılarıyla çarpımıdır ve hepsi 7’ye kalansız bölünür. Bu ilişki; haftalık tekrar eden olayları (her 7 günde bir), eşit paketlerdeki toplam ürün sayısını ya da düzenli birikimleri hesaplarken işe yarar.',
+          ornekCevap: true },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-23', sayfalar: [23], guncelleme: G,
+    konu: 'Katlar: En küçük kat (8 ve 13’ün katları)',
+    giris: 'Sayfa 23’teki Etkinlik 3’te yüzlük tabloda 8’in ve 13’ün katlarını işaretleyip bir sayının en küçük katının kendisi olduğunu buluyoruz; Örnek 1’de çarpanları verilen sayının 200’den küçük katlarını yazıyoruz.',
+    konuOzeti: ['Bir doğal sayının katları sonsuzdur; çarpanları (sıfır hariç) ise sınırlıdır.', 'Bir doğal sayının çarpanlarının en büyüğü ve katlarının en küçüğü o sayının kendisidir.'],
+    etkinlikler: [
+      {
+        tur: 'Etkinlik 3', baslik: 'En Küçük Kat', sayfa: 23,
+        sorular: [
+          { no: '1', soru: 'Yüzlük tabloda 8’in katlarını işaretleyiniz.',
+            cevap: '8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96' },
+          { no: '2', soru: 'Yüzlük tabloda 13’ün katlarını işaretleyiniz.',
+            cevap: '13, 26, 39, 52, 65, 78, 91' },
+          { no: '3', soru: 'Bu sayılarla en küçük katları arasındaki ilişkiyi açıklayınız.',
+            cevap: '8’in en küçük katı <strong>8</strong>, 13’ün en küçük katı <strong>13</strong>’tür; yani en küçük kat sayının kendisidir. Örnek: 5’in en küçük katı 5 x 1 = 5.' },
+          { no: '4', soru: 'Herhangi bir doğal sayının en küçük katı hakkında genelleme yapınız.',
+            cevap: 'Sıfırdan farklı bir doğal sayının en küçük katı, o sayının 1 ile çarpımı yani <strong>kendisidir</strong>.' },
+        ],
+      },
+      {
+        tur: 'Örnek 1', baslik: 'Çarpanları verilen sayının katları', sayfa: 23,
+        sorular: [
+          { no: '1', soru: 'Çarpanları 1, 2, 4, 5, 10 ve 20 olan sayının 200’den küçük katlarını yazınız.',
+            cevap: 'Sayı <strong>20</strong>’dir. 200’den küçük katları: <strong>20, 40, 60, 80, 100, 120, 140, 160, 180</strong>.',
+            aciklama: 'En büyük çarpan sayının kendisidir, yani sayı 20’dir. 20 x 10 = 200, 200’den küçük olmadığı için listeye girmez.' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'sayfa-24', sayfalar: [24], guncelleme: G,
+    konu: 'Katlar: Mola yerleri ve asansör problemi',
+    giris: 'Sayfa 24’te 80 km’de bir mola veren Zeynep Hanım’ın mola yerlerini ve 60 katlı gökdelendeki tek-çift kat asansörlerinin durduğu katları katlar yardımıyla buluyoruz.',
+    etkinlikler: [
+      {
+        tur: 'Örnek 2', baslik: 'Her 80 km’de bir mola', sayfa: 24,
+        sorular: [
+          { no: '1', soru: '940 km yol giden Zeynep Hanım her 80 km’de mola verirse hangi kilometrelerde mola verir?',
+            cevap: '<strong>80, 160, 240, 320, 400, 480, 560, 640, 720, 800 ve 880.</strong> kilometrelerde (11 mola).',
+            aciklama: 'Mola yerleri 80’in katlarıdır. 80 x 11 = 880 < 940, 80 x 12 = 960 > 940 olduğu için son mola 880. km’dedir.' },
+        ],
+      },
+      {
+        tur: 'Problem 1', baslik: 'Gökdelen asansörleri', sayfa: 24,
+        sorular: [
+          { no: 'a', soru: 'Yalnızca tek numaralı katlarda duran 1 numaralı asansörle kaç farklı kata çıkılır?',
+            cevap: '<strong>30</strong> kat (1, 3, 5, …, 59).',
+            aciklama: '1-60 arasında 30 tek, 30 çift sayı vardır.' },
+          { no: 'b', soru: 'Yalnızca çift numaralı katlarda duran 2 numaralı asansörle kaç farklı kata çıkılır?',
+            cevap: '<strong>30</strong> kat (2, 4, 6, …, 60). Çift sayılar 2’nin katlarıdır.' },
+          { no: 'c', soru: '1 numaralı asansör 5’in katlarında durmazsa hangi katlarda durmaz?',
+            cevap: '<strong>5, 15, 25, 35, 45, 55</strong>. katlar.',
+            aciklama: '5’in katlarından yalnızca tek olanlar bu asansörün güzergâhındadır.' },
+          { no: 'ç', soru: '2 numaralı asansör 8’in katlarında durmazsa hangi katlarda durmaz?',
+            cevap: '<strong>8, 16, 24, 32, 40, 48, 56</strong>. katlar.',
+            aciklama: '8’in bütün katları çifttir; 60’a kadar olanlar 8 x 1 ile 8 x 7 arasındadır.' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'sayfa-25', sayfalar: [25], guncelleme: G,
+    konu: 'Katlar: Günlük yaşamda çarpan ve kat',
+    giris: 'Sayfa 25’teki Etkinlik 4’te çarpan ve kat kavramlarıyla günlük hayatta nerelerde karşılaştığımızı tartışıyoruz.',
+    etkinlikler: [{
+      tur: 'Etkinlik 4', baslik: 'Günlük Yaşamda Çarpan ve Kat', sayfa: 25,
+      sorular: [
+        { no: '1', soru: 'Günlük yaşamda çarpan ve kat kavramlarıyla başka nerelerde karşılaşırsınız? Bunları bilmek ne fayda sağlar?', ornekCevap: true,
+          cevap: '<ul><li><strong>Çarpan:</strong> 24 kişilik sınıfı eşit takımlara ayırmak (2, 3, 4, 6, 8, 12 kişilik), 36 kurabiyeyi tabaklara eşit dağıtmak, bir bahçeyi eşit parsellere bölmek.</li><li><strong>Kat:</strong> 6’lı paketlerden alınan toplam yumurta sayısı, her 3 günde bir sulanan çiçeğin sulama günleri, her 15 dakikada bir kalkan otobüsün saatleri.</li></ul>Bu kavramlar paylaştırma, planlama ve zaman hesabını hızlı ve hatasız yapmamızı sağlar.' },
+      ],
+    }],
+  },
+  {
+    slug: 'sayfa-26', sayfalar: [26], guncelleme: G,
+    konu: 'İzleme testi (Çarpanlar ve katlar)',
+    giris: 'Sayfa 26’daki izleme testinde verilen sayıların çarpanlarını ve katlarını işaretliyor, doğru-yanlış sorularını cevaplıyor ve çarpan-kat problemlerini çözüyoruz.',
+    etkinlikler: [{
+      tur: 'İzleme Testi', baslik: 'Çarpanlar ve katlar', sayfa: 26,
+      sorular: [
+        { no: '1', soru: '20, 35 ve 48’in çarpanı olan sayıları dairelerden işaretleyiniz.',
+          cevap: '<ul><li>a) 20: <strong>1, 2, 10</strong></li><li>b) 35: <strong>5, 35</strong></li><li>c) 48: <strong>4, 6, 24</strong></li></ul>',
+          aciklama: '20’nin çarpanları 1, 2, 4, 5, 10, 20 (3 ve 13 değil). 35’in çarpanları 1, 5, 7, 35 (2, 9, 15 değil). 48’in çarpanları 1, 2, 3, 4, 6, 8, 12, 16, 24, 48 (10 ve 22 değil).' },
+        { no: '2', soru: '9, 13 ve 22’nin katı olan sayıları dairelerden işaretleyiniz.',
+          cevap: '<ul><li>a) 9: <strong>27, 72</strong></li><li>b) 13: <strong>13, 39, 65</strong></li><li>c) 22: <strong>44, 66, 88</strong></li></ul>',
+          aciklama: '27 = 9 x 3, 72 = 9 x 8; 17, 35, 53 9’a bölünmez. 13 = 13 x 1, 39 = 13 x 3, 65 = 13 x 5; 25 ve 87 bölünmez. 44, 66, 88 sırasıyla 22 x 2, 3, 4; 33 ve 77 22’nin katı değildir.' },
+        { no: '3', soru: 'Doğru-yanlış ifadelerini işaretleyiniz.',
+          cevap: 'a) <strong>D</strong> b) <strong>Y</strong> c) <strong>Y</strong> ç) <strong>D</strong> d) <strong>D</strong>',
+          aciklama: 'b) Sıfır hariç çarpanlar sınırlıdır. c) Ters söylenmiş: çarpanların en büyüğü, katların en küçüğü sayının kendisidir.' },
+        { no: '4', soru: 'Damla’nın haftalığı 50’nin çarpanlarının toplamı kadar TL’dir. Kaç TL’dir?',
+          cevap: '<strong>93 TL</strong>',
+          aciklama: '50’nin çarpanları 1, 2, 5, 10, 25, 50; toplamları 93’tür.' },
+        { no: '5', soru: 'Her birinde 15 soru olan kâğıtlardaki toplam soru 200’den azdır. En fazla kaç kâğıt hazırlanmıştır?',
+          cevap: '<strong>13</strong> çalışma kâğıdı.',
+          aciklama: 'Toplam soru 15’in katıdır. 15 x 13 = 195 < 200, 15 x 14 = 210 > 200.' },
+      ],
+    }],
+  },
+];
