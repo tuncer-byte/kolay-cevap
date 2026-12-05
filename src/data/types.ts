@@ -7,6 +7,15 @@ export interface SayiDogrusu {
   baslik?: string;
 }
 
+/**
+ * Kareli kâğıt çizimi (kendi çizimimiz): görünümler, açınımlar.
+ * Satırlar yukarıdan aşağıya; "#" dolu kare, "+" ikinci renk dolu kare (komşu yüzleri ayırmak için), "." boş, rakam = içine sayı yazılı dolu kare.
+ */
+export interface KareCizim {
+  baslik: string;
+  satirlar: string[];
+}
+
 export interface Soru {
   /** Kitaptaki soru numarası/harfi, ör. "1a", "ç". */
   no: string;
@@ -19,6 +28,7 @@ export interface Soru {
   /** Açık uçlu/tartışma sorusu: tek doğru cevap yok, örnek cevap verilir. */
   ornekCevap?: boolean;
   cizim?: SayiDogrusu;
+  kareler?: KareCizim[];
 }
 
 export interface Etkinlik {

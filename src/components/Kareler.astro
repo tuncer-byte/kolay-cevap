@@ -1,0 +1,25 @@
+---
+import type { KareCizim } from '../data/types';
+interface Props { cizimler: KareCizim[] }
+const { cizimler } = Astro.props;
+const b = 20; // kare kenarı (px)
+---
+<div class="kareler">
+  {cizimler.map((c) => {
+    const sutun = Math.max(...c.satirlar.map((r) => r.length));
+    const w = sutun * b + 2, h = c.satirlar.length * b + 2;
+    const dolu = c.satirlar.flatMap((r, y) => [...r].map((ch, x) => ({ ch, x, y })).filter((k) => k.ch !== '.' && k.ch !== ' '));
+    return (
+      <figure>
+        <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${c.baslik}: ${dolu.length} kare`}>
+          {Array.from({ length: c.satirlar.length }, (_, y) => Array.from({ length: sutun }, (_, x) => (
+            <rect x={1 + x * b} y={1 + y * b} width={b} height={b} fill="#fff" stroke="#d5dbe4" stroke-width="1" />
+          )))}
+          {dolu.map((k) => <rect x={1 + k.x * b} y={1 + k.y * b} width={b} height={b} fill={k.ch === '+' ? '#fde3c2' : '#cfe0f7'} stroke={k.ch === '+' ? '#D38022' : '#1B4A90'} stroke-width="1.5" />)}
+          {dolu.filter((k) => /\d/.test(k.ch)).map((k) => <text x={1 + k.x * b + b / 2} y={1 + k.y * b + b * 0.7} text-anchor="middle" font-size="12" font-weight="700" fill="#1b2330">{k.ch}</text>)}
+        </svg>
+        <figcaption>{c.baslik}</figcaption>
+      </figure>
+    );
+  })}
+</div>

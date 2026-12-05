@@ -2,6 +2,7 @@
 import Taban from '../../../../layouts/Taban.astro';
 import Kirinti from '../../../../components/Kirinti.astro';
 import SayiDogrusu from '../../../../components/SayiDogrusu.astro';
+import Kareler from '../../../../components/Kareler.astro';
 import KitapKenar from '../../../../components/KitapKenar.astro';
 import SayfaCubugu from '../../../../components/SayfaCubugu.astro';
 import Reklam from '../../../../components/Reklam.astro';
@@ -90,6 +91,7 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
                 <b class="cevap-etiket">Cevap</b>
                 <div class="cevap" set:html={s.cevap} />
                 {s.cizim && <SayiDogrusu cizim={s.cizim} />}
+                {s.kareler && <Kareler cizimler={s.kareler} />}
                 {s.aciklama && <div class="aciklama"><b>Açıklama: </b><span set:html={s.aciklama} /></div>}
                 {s.ornekCevap && <div class="not">Açık uçlu soru: örnek cevap verilmiştir; farklı cevaplar da doğru olabilir.</div>}
               </div>
