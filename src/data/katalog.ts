@@ -6,6 +6,7 @@ import { fenBilimleri7Kitap2 } from './7-sinif/fen-bilimleri-ders-kitabi-2';
 import { ingilizce7Ders } from './7-sinif/ingilizce-cydem-ders-kitabi';
 import { ingilizce7Calisma } from './7-sinif/ingilizce-cydem-calisma-kitabi';
 import { almanca7Calisma } from './7-sinif/almanca-cydem-calisma-kitabi';
+import { almanca7Ders } from './7-sinif/almanca-cydem-ders-kitabi';
 import { turkce7Kitap1 } from './7-sinif/turkce-ders-kitabi-1';
 import { turkce7Kitap2 } from './7-sinif/turkce-ders-kitabi-2';
 import { sosyalBilgiler7Kitap1 } from './7-sinif/sosyal-bilgiler-ders-kitabi-1';
@@ -25,7 +26,7 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
         { slug: 'matematik', ad: 'Matematik', kitaplar: [matematik7Kitap1, matematik7Kitap2] },
         { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fenBilimleri7Kitap1, fenBilimleri7Kitap2] },
         { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce7Ders, ingilizce7Calisma] },
-        { slug: 'almanca-cydem', ad: 'Almanca (ÇYDEM)', kitaplar: [almanca7Calisma] },
+        { slug: 'almanca-cydem', ad: 'Almanca (ÇYDEM)', kitaplar: [almanca7Ders, almanca7Calisma] },
         { slug: 'turkce', ad: 'Türkçe', kitaplar: [turkce7Kitap1, turkce7Kitap2] },
         { slug: 'sosyal-bilgiler', ad: 'Sosyal Bilgiler', kitaplar: [sosyalBilgiler7Kitap1, sosyalBilgiler7Kitap2] },
       ]
