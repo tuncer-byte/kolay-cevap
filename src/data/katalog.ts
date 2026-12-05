@@ -1,5 +1,6 @@
 import type { Sinif, Ders, Kitap, CevapSayfasi, Tema } from './types';
 import { matematik7Kitap1 } from './7-sinif/matematik-ders-kitabi-1';
+import { matematik7Kitap2 } from './7-sinif/matematik-ders-kitabi-2';
 import { fenBilimleri7Kitap1 } from './7-sinif/fen-bilimleri-ders-kitabi-1';
 import { ingilizce7Ders } from './7-sinif/ingilizce-cydem-ders-kitabi';
 import { ingilizce7Calisma } from './7-sinif/ingilizce-cydem-calisma-kitabi';
@@ -15,7 +16,7 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
   ad: `${no}. Sınıf`,
   dersler: no === 7
     ? [
-        { slug: 'matematik', ad: 'Matematik', kitaplar: [matematik7Kitap1] },
+        { slug: 'matematik', ad: 'Matematik', kitaplar: [matematik7Kitap1, matematik7Kitap2] },
         { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fenBilimleri7Kitap1] },
         { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce7Ders, ingilizce7Calisma] },
       ]
