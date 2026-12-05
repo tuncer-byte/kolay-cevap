@@ -1,0 +1,45 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Kirinti from '../components/Kirinti.astro';
+import { SITE_ADI } from '../data/katalog';
+const sss = [
+  { s: 'Kitabımın sayfa numarası sitedekiyle aynı mı?', c: 'Evet. Cevapları okullarda dağıtılan güncel MEB kitabının sayfa numaralarına göre hazırlıyoruz. Kitabının kapağındaki eğitim yılı ile sayfadaki eğitim yılı aynıysa numaralar da aynıdır.' },
+  { s: 'Aradığım sayfa çıkmıyor, neden?', c: 'O sayfanın cevapları henüz eklenmemiş olabilir ya da sayfa yalnızca bir kapak veya bilgi sayfası olabilir. Kitabın sayfa listesinden hazır sayfaları görebilirsin.' },
+  { s: 'Açık uçlu soru ne demek?', c: 'Tek bir doğru cevabı olmayan, düşünceni ya da kendi örneğini istediği sorulardır. Bu sorularda bir örnek cevap veriyoruz; senin cevabın farklı olup yine de doğru olabilir.' },
+  { s: 'Cevapları öğretmen kontrol ediyor mu?', c: 'Bir öğretmen kontrol ettiğinde sayfanın altında öğretmenin adı ve kontrol tarihi yazar. Henüz kontrol edilmemiş sayfalarda bu açıkça belirtilir.' },
+];
+const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
+---
+<Taban baslik="Nasıl Kullanılır? Öğrenci ve Veli Rehberi" aciklama={`${SITE_ADI} nasıl kullanılır? Öğrenciler ve veliler için ders kitabı cevaplarını en faydalı şekilde kullanma rehberi.`} menu="nasil" sema={[sssSema]}>
+  <article class="icerik">
+    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Nasıl Kullanılır?', url: '/nasil-kullanilir/' }]} />
+    <h1>Nasıl kullanılır?</h1>
+    <p class="giris">{SITE_ADI}, ders kitabındaki soruların cevaplarını sayfa numarasıyla bulmanı sağlar. Her cevabın altında, cevaba nasıl ulaşıldığını anlatan kısa bir açıklama vardır.</p>
+
+    <ol class="adimlar">
+      <li><b>Sınıfını ve kitabını seç.</b> Üstteki numaralı dairelerden sınıfına dokun ya da ana sayfadaki sayfa bulucuyu kullan.</li>
+      <li><b>Sayfa numarasını yaz.</b> Kitabının alt köşesindeki numarayı gir, o sayfanın bütün cevapları açılır.</li>
+      <li><b>Önce kendin çöz, sonra kontrol et.</b> "Cevapları gizle" düğmesine basarsan cevaplar kapanır; her soruyu çözdükten sonra tek tek açabilirsin.</li>
+    </ol>
+
+    <h2>Öğrenciler için</h2>
+    <ul>
+      <li>Cevabı kopyalamak yerine "Neden böyle?" kutusunu oku. Sınavda kitap yanında olmayacak, yöntem aklında kalacak.</li>
+      <li>Kendi cevabın farklı çıktıysa işlemini adım adım açıklamayla karşılaştır; hatanın nerede olduğunu genelde orada bulursun.</li>
+      <li>Açık uçlu sorularda verdiğimiz cevap yalnızca bir örnektir. Kendi düşünceni yazmaktan çekinme.</li>
+    </ul>
+
+    <h2>Veliler için</h2>
+    <ul>
+      <li>Çocuğunuzla ödevi kontrol ederken sayfayı açıp "Cevapları gizle" düğmesini kullanabilirsiniz; böylece önce çocuğunuz anlatır, sonra birlikte kontrol edersiniz.</li>
+      <li>Açıklamalar, konuyu yıllar önce öğrenmiş bir yetişkinin de hızlıca hatırlayacağı şekilde kısa tutulmuştur.</li>
+      <li>Sitede üyelik yoktur ve sizden ya da çocuğunuzdan hiçbir kişisel bilgi istenmez.</li>
+      <li>Bir cevapta hata görürseniz sayfanın altındaki "Bize yaz" bağlantısını kullanın; düzeltmeleri herkese açık <a href="/duzeltmeler/">düzeltme kaydında</a> listeliyoruz.</li>
+    </ul>
+
+    <h2>Sık sorulan sorular</h2>
+    <div class="sss">
+      {sss.map((x) => <details><summary>{x.s}</summary><p>{x.c}</p></details>)}
+    </div>
+  </article>
+</Taban>

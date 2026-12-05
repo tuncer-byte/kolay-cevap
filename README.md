@@ -20,17 +20,21 @@ npm run build    # dist/ klasörüne statik site
    - AdSense onayından sonra: `PUBLIC_ADSENSE_CLIENT` (ca-pub-…), `PUBLIC_ADSENSE_SLOT_UST`, `PUBLIC_ADSENSE_SLOT_ORTA`, `PUBLIC_ADSENSE_SLOT_ALT`
 4. Google Search Console'a alan adını ekleyip `sitemap-index.xml` gönderin.
 
-Reklam değişkenleri tanımlı değilken canlı sitede reklam alanı hiç basılmaz.
+Reklam değişkenleri tanımlı değilken canlı sitede reklam alanı hiç basılmaz. Cevap sayfasında üç alan vardır: girişin altı (UST), etkinliklerin ortası (ORTA, 2+ etkinlikte) ve sayfa sonu (ALT). `PUBLIC_ILETISIM_EPOSTA` tanımlı değilse iletişim sayfası "yakında" notu gösterir.
+
+**Yayından önce:** `src/pages/gizlilik.astro` metnini bir hukukçuya kontrol ettirin (taslak uyarısı yalnızca `npm run dev` sırasında görünür).
 
 ## URL yapısı (yılsız, kalıcı)
 
-`/7-sinif/` → `/7-sinif/matematik/` → `/7-sinif/matematik/ders-kitabi-1/` → `/7-sinif/matematik/ders-kitabi-1/sayfa-17-19/#sayfa-18`
+`/7-sinif/` → `/7-sinif/matematik/` → `/7-sinif/matematik/ders-kitabi-1/` → `/7-sinif/matematik/ders-kitabi-1/sayfa-18/`
+
+Her kitap sayfası ayrı bir adrestir (`sayfa-N`). Kapak/boş sayfalar için kayıt açılmaz.
 
 ## İçerik ekleme
 
-- Her kitap bir dosya: `src/data/<sinif>/<ders>-<kitap>.ts` (şema: `src/data/types.ts`).
-- Kitabı `src/data/katalog.ts` içinde ilgili sınıf/derse ekleyin.
-- Bir cevap sayfası bir etkinlik grubudur (1-3 kitap sayfası); tek cevaplık ince sayfa açmayın.
+- Her kitabın ana dosyası: `src/data/<sinif>/<ders>-<kitap>.ts` (şema: `src/data/types.ts`). Sayfalar parça dosyalara bölünür (ör. `src/data/7-sinif/m7k1-s99-116.ts`) ve ana dosyada ilgili temaya eklenir.
+- Kitabı `src/data/katalog.ts` içinde ilgili sınıf/derse ekleyin. Çok ciltli kitaplarda `no` alanını (1, 2) doldurun.
+- Her kayıt bir kitap sayfasıdır; sayfadaki bütün etkinlik ve sorular cevaplanır. Sayfa yalnızca bilgi içeriyorsa kendi pekiştirme sorularımız "Bilgi Kutusu" etkinliği olarak eklenir ve girişte bu açıkça söylenir.
 - **Kurallar:** Kitap metni, görseli veya PDF'i siteye konmaz. Soru kendi cümlelerimizle kısa özetlenir; cevap ve "neden" açıklaması özgündür. Açık uçlu sorularda `ornekCevap: true`. `kontrol` alanı yalnızca bir öğretmen gerçekten kontrol ettiyse doldurulur.
 - Kaynak PDF'ler `kaynak-pdf/` klasöründe yalnızca yerelde tutulur (`.gitignore`).
 - Düzeltmeler `src/pages/duzeltmeler.astro` içindeki listeye eklenir.

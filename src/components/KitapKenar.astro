@@ -1,13 +1,13 @@
 ---
-import { kitapSayfalari, sayfaYolu, aktifSiniflar } from '../data/katalog';
+import { kitapSayfalari, sayfaYolu, aktifSiniflar, sayfaHaritasi } from '../data/katalog';
 import type { Sinif, Ders, Kitap } from '../data/types';
 interface Props { sinif: Sinif; ders: Ders; kitap: Kitap; aktif?: string }
 const { sinif, ders, kitap, aktif } = Astro.props;
 const sayfalar = kitapSayfalari(kitap).map(({ sayfa }) => ({ n: sayfa.sayfalar[0], url: sayfaYolu(sinif, ders, kitap, sayfa), slug: sayfa.slug }));
-const harita = Object.fromEntries(sayfalar.map((s) => [s.n, s.url]));
+const harita = sayfaHaritasi(sinif, ders, kitap);
 const formId = `kb-${Math.random().toString(36).slice(2, 8)}`;
 ---
-<section class="kutu">
+<section class={`kutu ${aktif ? 'mobil-gizle' : ''}`}>
   <h2>Sayfa numarasıyla bul</h2>
   <div class="ic bulucu">
     <form id={formId}>
@@ -20,7 +20,7 @@ const formId = `kb-${Math.random().toString(36).slice(2, 8)}`;
   </div>
 </section>
 <section class="kutu">
-  <h2>{kitap.ad}: Sayfalar</h2>
+  <h2>{kitap.ad}: Tüm sayfalar</h2>
   <div class="ic">
     <div class="sayi-izgara">
       {sayfalar.map((s) => <a href={s.url} aria-current={s.slug === aktif ? 'page' : undefined}>{s.n}</a>)}
@@ -30,7 +30,7 @@ const formId = `kb-${Math.random().toString(36).slice(2, 8)}`;
 <section class="kutu">
   <h2>Sınıflar</h2>
   <div class="ic">
-    <ul class="liste">{aktifSiniflar().map((s) => <li><a href={`/${s.slug}/`}><span>{s.ad} Ders Kitabı Cevapları</span></a></li>)}</ul>
+    <ul class="liste">{aktifSiniflar().map((s) => <li><a href={`/${s.slug}/`}><span>{s.ad} Kitap Cevapları</span></a></li>)}</ul>
   </div>
 </section>
 <script define:vars={{ harita, formId }}>

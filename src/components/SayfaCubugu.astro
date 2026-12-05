@@ -1,0 +1,30 @@
+---
+/** Cevap sayfasının üstündeki hızlı gezinti: önceki sayfa, sayfa numarasıyla git, sonraki sayfa. */
+interface Props {
+  onceki?: { url: string; no: string };
+  sonraki?: { url: string; no: string };
+  harita: Record<number, string>;
+  hub: string;
+}
+const { onceki, sonraki, harita, hub } = Astro.props;
+---
+<nav class="sayfa-cubugu" aria-label="Sayfalar arasında gezin">
+  {onceki ? <a class="ok" href={onceki.url} rel="prev" title={`Sayfa ${onceki.no}`}>‹ <span>{onceki.no}</span></a> : <span class="ok bos">‹</span>}
+  <form class="sc-form" data-hub={hub}>
+    <label class="gizli-etiket" for="sc-sayfa">Sayfa numarası</label>
+    <input id="sc-sayfa" type="number" inputmode="numeric" min="1" name="sayfa" placeholder="Sayfa no yaz" required />
+    <button class="dugme" type="submit">Git</button>
+  </form>
+  {sonraki ? <a class="ok" href={sonraki.url} rel="next" title={`Sayfa ${sonraki.no}`}><span>{sonraki.no}</span> ›</a> : <span class="ok bos">›</span>}
+</nav>
+<p class="hata sc-hata" role="status"></p>
+<script define:vars={{ harita }}>
+  const f = document.querySelector('.sc-form');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = Number(new FormData(f).get('sayfa'));
+    const hata = document.querySelector('.sc-hata');
+    if (harita[n]) location.href = harita[n];
+    else hata.innerHTML = `Sayfa ${n} için cevap henüz yok. <a href="${f.dataset.hub}">Hazır sayfalara bak</a>.`;
+  });
+</script>

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_ADI, siniflar } from '../data/katalog';
+import { SITE_ADI, SITE_SLOGAN, siniflar } from '../data/katalog';
 
 interface Props {
   baslik: string;
@@ -9,7 +9,7 @@ interface Props {
   noindex?: boolean;
   ogTur?: 'website' | 'article';
   /** Ana menüde vurgulanacak bölüm. */
-  menu?: 'anasayfa' | 'kitap' | 'bul' | 'duzeltme' | 'hakkimizda';
+  menu?: 'anasayfa' | 'kitap' | 'bul' | 'nasil' | 'duzeltme' | 'hakkimizda';
   /** Etkin sınıf (daire vurgusu). */
   aktifSinif?: number;
 }
@@ -21,9 +21,9 @@ const yil = new Date().getFullYear();
 const kenarVar = Astro.slots.has('kenar');
 const menuler = [
   { id: 'anasayfa', ad: 'Anasayfa', url: '/' },
-  { id: 'kitap', ad: 'Ders Kitabı Cevapları', url: '/siniflar/' },
+  { id: 'kitap', ad: 'Sınıflar', url: '/siniflar/' },
   { id: 'bul', ad: 'Sayfa Bul', url: '/#bulucu' },
-  { id: 'duzeltme', ad: 'Düzeltmeler', url: '/duzeltmeler/' },
+  { id: 'nasil', ad: 'Nasıl Kullanılır?', url: '/nasil-kullanilir/' },
   { id: 'hakkimizda', ad: 'Hakkımızda', url: '/hakkimizda/' },
 ];
 const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_ADI, url: new URL('/', Astro.site).href, inLanguage: 'tr-TR' };
@@ -53,9 +53,10 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     {adsenseId && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossorigin="anonymous" />}
   </head>
   <body>
+    <a class="atla-link" href="#icerik">İçeriğe geç</a>
     <div class="ust-serit">
       <div class="kap">
-        <span class="tarih" id="bugun"></span>
+        <span class="ust-not">Ücretsiz, açıklamalı ders kitabı cevapları</span>
         <nav aria-label="İkincil menü">
           <a href="/hakkimizda/">Hakkımızda</a>
           <a href="/iletisim/">İletişim</a>
@@ -65,7 +66,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     </div>
     <header class="logo-alan">
       <a class="logo" href="/"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="421" height="120" /></a>
-      <p>Ders kitabı cevapları, sayfa sayfa ve açıklamalı</p>
+      <p>{SITE_SLOGAN}</p>
     </header>
     <nav class="ana-menu" aria-label="Ana menü">
       <ul>{menuler.map((m) => <li><a href={m.url} aria-current={menu === m.id ? 'page' : undefined}>{m.ad}</a></li>)}</ul>
@@ -81,7 +82,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
         ))}
       </ul>
     </div>
-    <main>
+    <main id="icerik">
       <div class="kap">
         <div class={`duzen ${kenarVar ? 'kenarli' : ''}`}>
           <div><slot /></div>
@@ -105,8 +106,5 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
         <p>© {yil} {SITE_ADI}</p>
       </div>
     </footer>
-    <script is:inline>
-      document.getElementById('bugun').textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-    </script>
   </body>
 </html>

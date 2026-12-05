@@ -1,13 +1,14 @@
 ---
 import Taban from '../layouts/Taban.astro';
-import { siniflar, aktifSiniflar, sayfaBulucuVerisi, tumCevapSayfalari, sayfaYolu, sayfaAraligi, SITE_ADI } from '../data/katalog';
+import { aktifSiniflar, sayfaBulucuVerisi, sonEklenenler, sayfaYolu, sayfaAraligi, kitapTuru, SITE_ADI } from '../data/katalog';
 const veri = sayfaBulucuVerisi();
-const son = tumCevapSayfalari().slice(-10).reverse();
+const son = sonEklenenler(10);
 const sss = [
   { s: `${SITE_ADI}'da neler bulabilirim?`, c: 'Ders kitaplarındaki etkinlik ve soruların cevaplarını sayfa numarasına göre bulabilirsin. Her cevabın altında, cevaba nasıl ulaşıldığını anlatan kısa bir açıklama var.' },
-  { s: 'Ders kitabı cevaplarına nasıl ulaşırım?', c: 'Yukarıdaki sayfa bulucudan sınıfını, dersini ve kitabını seçip sayfa numarasını yaz. Ya da üstteki sınıf dairelerinden sınıfına tıklayıp kitap listesinden ilerle.' },
+  { s: 'Ders kitabı cevaplarına nasıl ulaşırım?', c: 'Yukarıdaki sayfa bulucudan sınıfını, dersini ve kitabını seçip sayfa numarasını yaz. Ya da üstteki sınıf dairelerinden sınıfına dokunup kitap listesinden ilerle.' },
   { s: 'Cevaplar hangi kitaplara göre hazırlanıyor?', c: 'Okullarda okutulan güncel MEB ders kitaplarına göre hazırlıyoruz. Her sayfada kitabın eğitim yılı ve son güncelleme tarihi yazar.' },
-  { s: 'İçerikler ücretsiz mi?', c: 'Evet, sitedeki tüm cevaplar ücretsizdir. Site, giderlerini reklamlarla karşılar.' },
+  { s: 'Cevaplara bakmadan önce kendim çözebilir miyim?', c: 'Evet. Cevap sayfasındaki "Cevapları gizle" düğmesine basınca bütün cevaplar kapanır. Her soruyu çözdükten sonra "Cevabı göster" ile tek tek kontrol edebilirsin.' },
+  { s: 'İçerikler ücretsiz mi?', c: 'Evet, sitedeki tüm cevaplar ücretsizdir ve üyelik gerekmez. Site, giderlerini reklamlarla karşılar.' },
   { s: 'Bir cevap hatalıysa ne yapmalıyım?', c: 'Cevap sayfasının altındaki "Bize yaz" bağlantısından bildirebilirsin. Düzelttiğimiz hataları düzeltme kaydında herkese açık olarak listeliyoruz.' },
 ];
 const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
@@ -25,18 +26,36 @@ const dersler = aktifSiniflar().flatMap((s) => s.dersler.map((d) => ({ s, d })))
       <button class="dugme" type="submit">Cevapları göster →</button>
     </form>
     <p class="hata" id="b-hata" role="status"></p>
+    <p class="hazir" id="b-hazir"></p>
   </section>
+
+  <ol class="adimlar kartli">
+    <li><b>Kitabını seç</b>Sınıf, ders ve kitabını seç.</li>
+    <li><b>Sayfayı yaz</b>Kitabının alt köşesindeki numarayı gir.</li>
+    <li><b>Önce kendin dene</b>İstersen cevapları gizle, çözünce tek tek aç.</li>
+  </ol>
 
   <article class="icerik" style="margin-top:20px">
     <h2 style="margin-top:0">Ders kitabı cevapları</h2>
     <div class="ders-izgara">
-      {dersler.map(({ s, d }) => <a href={`/${s.slug}/${d.slug}/`}>{s.ad} {d.ad} Ders Kitabı Cevapları<small>{d.kitaplar.length} kitap</small></a>)}
-      {['Türkçe', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce'].map((d) => <div>{d} Ders Kitabı Cevapları<small>Yakında</small></div>)}
+      {dersler.map(({ s, d }) => <a href={`/${s.slug}/${d.slug}/`}>{s.ad} {d.ad}<small>{d.kitaplar.map((k) => `${kitapTuru(k)} ${k.no ? `${k.no}. Kitap` : ''}`).join(', ')}</small></a>)}
+      {['Türkçe', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce'].map((d) => <div>{d}<small>Yakında</small></div>)}
     </div>
 
-    <h2>Son eklenen içerikler</h2>
+    <div class="iki-kutu">
+      <section class="bilgi-kutu">
+        <h2>Öğrenciler için</h2>
+        <p>Her cevabın altında <b>"Neden böyle?"</b> açıklaması var. Cevabı ezberlemek yerine yolu öğren; sınavda işine o yarar.</p>
+      </section>
+      <section class="bilgi-kutu">
+        <h2>Veliler için</h2>
+        <p>Ödevi birlikte kontrol ederken cevapları gizleyip önce çocuğunuzun anlatmasını isteyebilirsiniz. Üyelik yok, kişisel bilgi istenmez. <a href="/nasil-kullanilir/">Rehbere göz atın</a>.</p>
+      </section>
+    </div>
+
+    <h2>Son eklenen cevaplar</h2>
     <ol class="numarali">
-      {son.map((k) => <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>{k.sinif.ad} {k.ders.ad} Ders Kitabı Cevapları Sayfa {sayfaAraligi(k.sayfa)}</a></li>)}
+      {son.map((k) => <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>{k.sinif.ad} {k.ders.ad} {kitapTuru(k.kitap)} Sayfa {sayfaAraligi(k.sayfa)}</a></li>)}
     </ol>
 
     <h2>Sık sorulan sorular</h2>
@@ -51,14 +70,25 @@ const dersler = aktifSiniflar().flatMap((s) => s.dersler.map((d) => ({ s, d })))
   const sSel = $('b-sinif'), dSel = $('b-ders'), kSel = $('b-kitap');
   const doldur = (sel, liste, ad) => { sel.innerHTML = liste.map((x, i) => `<option value="${i}">${x[ad]}</option>`).join(''); };
   const sinif = () => veri[sSel.value], ders = () => sinif().dersler[dSel.value], kitap = () => ders().kitaplar[kSel.value];
-  const kitapYenile = () => doldur(kSel, ders().kitaplar, 'ad');
+  // Hazır sayfa aralıklarını "14-116" gibi kısa gösterir.
+  const araliklar = (nums) => {
+    const out = []; let bas = nums[0], onc = nums[0];
+    for (const n of nums.slice(1).concat(Infinity)) { if (n !== onc + 1) { out.push(bas === onc ? `${bas}` : `${bas}-${onc}`); bas = n; } onc = n; }
+    return out.join(', ');
+  };
+  const hazirYaz = () => {
+    const nums = Object.keys(kitap().harita).map(Number).sort((a, b) => a - b);
+    $('b-hazir').textContent = nums.length ? `Hazır sayfalar: ${araliklar(nums)}` : '';
+    $('b-hata').textContent = '';
+  };
+  const kitapYenile = () => { doldur(kSel, ders().kitaplar, 'ad'); hazirYaz(); };
   const dersYenile = () => { doldur(dSel, sinif().dersler, 'ad'); kitapYenile(); };
   doldur(sSel, veri, 'sinif'); dersYenile();
-  sSel.addEventListener('change', dersYenile); dSel.addEventListener('change', kitapYenile);
+  sSel.addEventListener('change', dersYenile); dSel.addEventListener('change', kitapYenile); kSel.addEventListener('change', hazirYaz);
   $('bulucu-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const n = Number($('b-sayfa').value), k = kitap();
     if (k.harita[n]) location.href = k.harita[n];
-    else $('b-hata').innerHTML = `Sayfa ${n} henüz eklenmedi. <a href="${k.hub}">Hazır sayfaları gör</a>.`;
+    else $('b-hata').innerHTML = `Sayfa ${n} için cevap henüz yok. <a href="${k.hub}">Hazır sayfaları gör</a>.`;
   });
 </script>

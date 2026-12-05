@@ -1,0 +1,22 @@
+---
+/**
+ * AdSense reklam alanı. PUBLIC_ADSENSE_CLIENT ve ilgili slot değişkeni tanımlı değilse hiçbir şey basmaz
+ * (geliştirmede ve AdSense onayından önce sayfada boş kutu görünmez).
+ */
+interface Props { yer: 'ust' | 'orta' | 'alt' }
+const { yer } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const slotlar = {
+  ust: import.meta.env.PUBLIC_ADSENSE_SLOT_UST,
+  orta: import.meta.env.PUBLIC_ADSENSE_SLOT_ORTA,
+  alt: import.meta.env.PUBLIC_ADSENSE_SLOT_ALT,
+};
+const slot = slotlar[yer];
+---
+{client && slot && (
+  <div class="reklam" aria-label="Reklam">
+    <small>Reklam</small>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}

@@ -1,7 +1,7 @@
 ---
 import Taban from '../../layouts/Taban.astro';
 import Kirinti from '../../components/Kirinti.astro';
-import { aktifSiniflar, kitapYolu, kitapSayfalari } from '../../data/katalog';
+import { aktifSiniflar, kitapYolu, kitapSayfalari, kitapTuru, kitapEki } from '../../data/katalog';
 import type { Sinif } from '../../data/types';
 
 export function getStaticPaths() {
@@ -15,7 +15,7 @@ const yakinda = ['Türkçe', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce', '
 <Taban baslik={h1} aciklama={`${yil} ${sinif.ad} ders ve çalışma kitabı cevapları. ${sinif.dersler.map((d) => d.ad).join(', ')} kitaplarının sayfa sayfa açıklamalı cevapları.`} menu="kitap" aktifSinif={sinif.no}>
   <article class="icerik">
     <h1>{h1}</h1>
-    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Ders Kitabı Cevapları', url: '/siniflar/' }, { ad: `${sinif.ad} Cevapları`, url: `/${sinif.slug}/` }]} />
+    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Ders Kitabı Cevapları', url: '/siniflar/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }]} />
     <p class="giris">
       {yil} eğitim öğretim yılında {sinif.ad.toLowerCase()} öğrencileri için ders ve çalışma kitabı cevaplarını tek sayfada topladık.
       Her kitabın cevapları sayfa sayfa hazırlandı ve her cevabın altında kısa bir açıklama var. Aşağıdan istediğin kitabın bağlantısına tıkla.
@@ -25,7 +25,7 @@ const yakinda = ['Türkçe', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce', '
         <h2>{sinif.ad} {d.ad} Kitap Cevapları</h2>
         <ul class="liste">
           {d.kitaplar.map((k) => (
-            <li><a href={kitapYolu(sinif, d, k)}><span>{sinif.ad} {k.yayinevi} {d.ad} {k.tur === 'ders' ? 'Ders Kitabı' : 'Çalışma Kitabı'} Cevapları ({k.ad.replace(/^.*?(\d\. Kitap)$/, '$1')}) {k.egitimYili}</span><span class="sag">{kitapSayfalari(k).length} sayfa</span></a></li>
+            <li><a href={kitapYolu(sinif, d, k)}><span>{sinif.ad} {d.ad} {kitapTuru(k)} Cevapları {kitapEki(k)} {k.egitimYili}</span><span class="sag">{kitapSayfalari(k).length} sayfa</span></a></li>
           ))}
         </ul>
       </section>

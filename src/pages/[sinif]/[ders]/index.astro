@@ -1,7 +1,7 @@
 ---
 import Taban from '../../../layouts/Taban.astro';
 import Kirinti from '../../../components/Kirinti.astro';
-import { siniflar, kitapYolu, kitapSayfalari } from '../../../data/katalog';
+import { siniflar, kitapYolu, kitapSayfalari, kitapTuru, kitapEki } from '../../../data/katalog';
 import type { Sinif, Ders } from '../../../data/types';
 
 export function getStaticPaths() {
@@ -14,11 +14,11 @@ const h1 = `${sinif.ad} ${ders.ad} Ders Kitabı Cevapları ${yil}`;
 <Taban baslik={h1} aciklama={`${sinif.ad} ${ders.ad.toLowerCase()} ders kitabı ve çalışma kitabı cevapları ${yil}. Kitabını seç, sayfa sayfa açıklamalı cevaplara ulaş.`} menu="kitap" aktifSinif={sinif.no}>
   <article class="icerik">
     <h1>{h1}</h1>
-    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: `${sinif.ad} Cevapları`, url: `/${sinif.slug}/` }, { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` }]} />
+    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }, { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` }]} />
     <p class="giris">{sinif.ad} {ders.ad.toLowerCase()} kitaplarının cevapları aşağıda. Kitabını seç, ardından sayfanı bul.</p>
     <ul class="liste">
       {ders.kitaplar.map((k) => (
-        <li><a href={kitapYolu(sinif, ders, k)}><span>{sinif.ad} {ders.ad} {k.tur === 'ders' ? 'Ders Kitabı' : 'Çalışma Kitabı'} Cevapları {k.yayinevi} ({k.ad.replace(/^.*?(\d\. Kitap)$/, '$1')}) {k.egitimYili}</span><span class="sag">{kitapSayfalari(k).length} sayfa</span></a></li>
+        <li><a href={kitapYolu(sinif, ders, k)}><span>{sinif.ad} {ders.ad} {kitapTuru(k)} Cevapları {kitapEki(k)} {k.egitimYili}</span><span class="sag">{kitapSayfalari(k).length} sayfa</span></a></li>
       ))}
     </ul>
   </article>

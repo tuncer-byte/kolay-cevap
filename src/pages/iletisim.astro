@@ -1,16 +1,20 @@
 ---
 import Taban from '../layouts/Taban.astro';
-const eposta = import.meta.env.PUBLIC_ILETISIM_EPOSTA || 'iletisim@ornek-alan-adi.com';
+/** Vercel'de PUBLIC_ILETISIM_EPOSTA tanımlanmazsa sahte adres yerine "yakında" notu gösterilir. */
+const eposta = import.meta.env.PUBLIC_ILETISIM_EPOSTA;
 ---
 <Taban baslik="İletişim ve hata bildirimi" aciklama="Bir cevapta hata mı buldunuz? Bize bildirin.">
   <article class="icerik">
   <h1>İletişim ve hata bildirimi</h1>
   <p>Bir cevapta hata bulduysan ya da kitabının farklı bir baskısında sayfa numaraları uyuşmuyorsa bize yaz. Hangi sınıf, ders, kitap ve sayfa olduğunu belirtirsen hemen bakarız.</p>
-  <p><a class="dugme" id="posta" href={`mailto:${eposta}`}>E-posta gönder</a></p>
+  {eposta
+    ? <p><a class="dugme" id="posta" href={`mailto:${eposta}`}>E-posta gönder</a> <span class="kirinti">{eposta}</span></p>
+    : <p class="uyari">İletişim adresimiz çok yakında burada olacak.</p>}
   <p class="kirinti">Lütfen ad-soyad, okul veya telefon gibi kişisel bilgilerini paylaşma. 13 yaşından küçüksen bildirimi bir velinle birlikte gönder.</p>
 </article>
 </Taban>
 <script define:vars={{ eposta }}>
   const konu = new URLSearchParams(location.search).get('konu');
-  if (konu) document.getElementById('posta').href = `mailto:${eposta}?subject=${encodeURIComponent('Hata bildirimi: ' + konu)}`;
+  const a = document.getElementById('posta');
+  if (konu && a) a.href = `mailto:${eposta}?subject=${encodeURIComponent('Hata bildirimi: ' + konu)}`;
 </script>

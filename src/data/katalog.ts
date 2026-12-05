@@ -42,6 +42,26 @@ export function tumCevapSayfalari(): SayfaKonumu[] {
 export const sayfaAraligi = (s: CevapSayfasi) =>
   s.sayfalar.length > 1 ? `${s.sayfalar[0]}-${s.sayfalar[s.sayfalar.length - 1]}` : `${s.sayfalar[0]}`;
 
+/** "Ders Kitabı" / "Çalışma Kitabı" */
+export const kitapTuru = (kitap: Kitap) => (kitap.tur === 'ders' ? 'Ders Kitabı' : 'Çalışma Kitabı');
+/** "MEB Yayınları (1. Kitap)" */
+export const kitapEki = (kitap: Kitap) => `${kitap.yayinevi}${kitap.no ? ` (${kitap.no}. Kitap)` : ''}`;
+
+/** Kitap sayfa no -> cevap sayfası URL'si (çok sayfalı kayıtların her sayfası dahil). */
+export function sayfaHaritasi(sinif: Sinif, ders: Ders, kitap: Kitap) {
+  const harita: Record<number, string> = {};
+  for (const { sayfa } of kitapSayfalari(kitap)) for (const n of sayfa.sayfalar) harita[n] = sayfaYolu(sinif, ders, kitap, sayfa);
+  return harita;
+}
+
+/** En son güncellenen cevap sayfaları (tarih, sonra sayfa sırası). */
+export const sonEklenenler = (adet = 10) =>
+  tumCevapSayfalari()
+    .map((k, i) => ({ k, i }))
+    .sort((a, b) => b.k.sayfa.guncelleme.localeCompare(a.k.sayfa.guncelleme) || b.i - a.i)
+    .slice(0, adet)
+    .map((x) => x.k);
+
 export const kitapYolu = (sinif: Sinif, ders: Ders, kitap: Kitap) => `/${sinif.slug}/${ders.slug}/${kitap.slug}/`;
 export const sayfaYolu = (sinif: Sinif, ders: Ders, kitap: Kitap, s: CevapSayfasi) => `${kitapYolu(sinif, ders, kitap)}${s.slug}/`;
 
@@ -51,12 +71,7 @@ export function sayfaBulucuVerisi() {
     sinif: sinif.ad,
     dersler: sinif.dersler.map((ders) => ({
       ad: ders.ad,
-      kitaplar: ders.kitaplar.map((kitap) => {
-        const harita: Record<number, string> = {};
-        for (const { sayfa } of kitapSayfalari(kitap))
-          for (const n of sayfa.sayfalar) harita[n] = sayfaYolu(sinif, ders, kitap, sayfa);
-        return { ad: kitap.ad, hub: kitapYolu(sinif, ders, kitap), harita };
-      }),
+      kitaplar: ders.kitaplar.map((kitap) => ({ ad: kitap.ad, hub: kitapYolu(sinif, ders, kitap), harita: sayfaHaritasi(sinif, ders, kitap) })),
     })),
   }));
 }

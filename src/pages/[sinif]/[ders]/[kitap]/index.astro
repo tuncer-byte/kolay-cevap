@@ -2,7 +2,7 @@
 import Taban from '../../../../layouts/Taban.astro';
 import Kirinti from '../../../../components/Kirinti.astro';
 import KitapKenar from '../../../../components/KitapKenar.astro';
-import { siniflar, sayfaAraligi, sayfaYolu, kitapYolu } from '../../../../data/katalog';
+import { siniflar, sayfaAraligi, sayfaYolu, kitapYolu, kitapSayfalari, kitapTuru as turAd, kitapEki as ekAd } from '../../../../data/katalog';
 import type { Sinif, Ders, Kitap } from '../../../../data/types';
 
 export function getStaticPaths() {
@@ -10,31 +10,38 @@ export function getStaticPaths() {
     ders.kitaplar.map((kitap) => ({ params: { sinif: sinif.slug, ders: ders.slug, kitap: kitap.slug }, props: { sinif, ders, kitap } }))));
 }
 const { sinif, ders, kitap } = Astro.props as { sinif: Sinif; ders: Ders; kitap: Kitap };
-const kitapNo = kitap.ad.match(/(\d)\. Kitap/)?.[1];
-const kitapTuru = kitap.tur === 'ders' ? 'Ders Kitabı' : 'Çalışma Kitabı';
-const kitapEki = `${kitap.yayinevi}${kitapNo ? ` (${kitapNo}. Kitap)` : ''}`;
+const kitapTuru = turAd(kitap);
+const kitapEki = ekAd(kitap);
 const h1 = `${sinif.ad} ${ders.ad} ${kitapTuru} Cevapları ${kitapEki}`;
 const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} cevapları ${kitapEki} ${kitap.egitimYili}. Tüm sayfaların cevapları ve açıklamalı çözümleri sayfa sayfa.`;
+const tumSayfalar = kitapSayfalari(kitap);
+const soruSayisi = tumSayfalar.reduce((t, { sayfa }) => t + sayfa.etkinlikler.reduce((u, e) => u + e.sorular.length, 0), 0);
+const konuAdi = (k: string) => k.replace(/\s*\(.*?\)\s*$/, '');
 ---
 <Taban baslik={`${h1} ${kitap.egitimYili}`} aciklama={aciklama} menu="kitap" aktifSinif={sinif.no}>
   <article class="icerik">
-    <h1>{h1} {kitap.egitimYili}</h1>
     <Kirinti yollar={[
       { ad: 'Ana Sayfa', url: '/' },
-      { ad: `${sinif.ad} Cevapları`, url: `/${sinif.slug}/` },
+      { ad: `${sinif.ad}`, url: `/${sinif.slug}/` },
       { ad: `${ders.ad} ${kitap.ad}`, url: kitapYolu(sinif, ders, kitap) },
     ]} />
+    <h1>{h1} {kitap.egitimYili}</h1>
     <p class="giris">
-      {kitap.egitimYili} eğitim öğretim yılında okutulan {sinif.ad} {ders.ad} {kitapTuru} ({kitapEki}) cevaplarını sayfa sayfa hazırladık.
-      Aradığın sayfanın bağlantısına tıklayarak o sayfadaki tüm soruların cevaplarına ve kısa açıklamalarına ulaşabilirsin.
-      Hatalı gördüğün bir cevap olursa bize yazman yeterli.
+      {kitap.egitimYili} eğitim öğretim yılında okutulan {sinif.ad} {ders.ad} {kitapTuru} ({kitapEki}) cevaplarını sayfa sayfa hazırlıyoruz.
+      Şu an <b>{tumSayfalar.length} sayfada {soruSayisi} sorunun</b> cevabı ve açıklaması hazır. Sayfa numarana dokun, o sayfanın bütün cevapları açılsın.
     </p>
+
+    <h2>Sayfa numarasına dokun</h2>
+    <div class="sayi-izgara buyuk">
+      {tumSayfalar.map(({ sayfa }) => <a href={sayfaYolu(sinif, ders, kitap, sayfa)} title={sayfa.konu}>{sayfaAraligi(sayfa)}</a>)}
+    </div>
+
     {kitap.temalar.map((t) => (
       <section>
         <h2>{t.no}. Tema: {t.ad}</h2>
         <ul class="liste">
           {t.sayfalar.map((s) => (
-            <li><a href={sayfaYolu(sinif, ders, kitap, s)}><span>{sinif.ad} {ders.ad} {kitapTuru} Cevapları {kitapEki} Sayfa {sayfaAraligi(s)}</span><span class="sag">{s.konu.split(':')[0]}</span></a></li>
+            <li><a href={sayfaYolu(sinif, ders, kitap, s)}><span><b>Sayfa {sayfaAraligi(s)}</b> · {konuAdi(s.konu)}</span><span class="sag">{s.etkinlikler.reduce((u, e) => u + e.sorular.length, 0)} soru</span></a></li>
           ))}
         </ul>
       </section>
