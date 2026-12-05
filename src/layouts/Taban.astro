@@ -27,10 +27,8 @@ const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
 const ogGorsel = new URL(gorsel ?? '/og.png', Astro.site).href;
 const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-2804095767042499';
-// Google Analytics 4 ölçüm kimliği (G-XXXXXXX). Vercel ortam değişkeni; tanımlı değilse etiket basılmaz.
-const gaId = import.meta.env.PUBLIC_GA_ID;
-// Google Tag Manager kapsayıcısı (Analytics etiketleri GTM panelinden yönetilir).
-const gtmId = import.meta.env.PUBLIC_GTM_ID || 'GTM-KJNZ5T96';
+// Google Analytics 4 ölçüm kimliği (Kolay Cevap mülkü). Sayfa başına tek Google etiketi basılır.
+const gaId = import.meta.env.PUBLIC_GA_ID || 'G-TQNLKY18LW';
 // Arama konsolu doğrulama kodları (Vercel ortam değişkeni; tanımlı değilse etiket basılmaz).
 const dogrulama = [
   ['google-site-verification', import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION],
@@ -51,6 +49,8 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
 <!doctype html>
 <html lang="tr">
   <head>
+    {gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />}
+    {gaId && <script is:inline define:vars={{ gaId }}>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', gaId);</script>}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tamBaslik}</title>
@@ -78,13 +78,9 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
     <meta name="twitter:description" content={aciklama} />
     <meta name="twitter:image" content={ogGorsel} />
     <script type="application/ld+json" set:html={JSON.stringify([siteSema, kurumSema, ...sema])} />
-    {gtmId && <script is:inline define:vars={{ gtmId }}>window.dataLayer = window.dataLayer || []; window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = document.getElementsByTagName('script')[0], j = document.createElement('script'); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId; f.parentNode.insertBefore(j, f);</script>}
-    {gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />}
-    {gaId && <script is:inline define:vars={{ gaId }}>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', gaId);</script>}
     {adsenseId && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossorigin="anonymous" />}
   </head>
   <body class={menu === 'anasayfa' ? 'ana-sayfa' : undefined}>
-    {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <a class="atla-link" href="#icerik">İçeriğe geç</a>
     {duyuru && <div class="duyuru"><div class="kap"><b>2026-2027 Türkiye Yüzyılı Maarif Modeli</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Yeni müfredat MEB ders kitabı cevapları sayfa sayfa</span></div></div>}
     <header class="ust">
