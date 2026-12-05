@@ -7,6 +7,15 @@ import {
   siniflar, aktifSiniflar, sayfaBulucuVerisi, sonEklenenler, sayfaYolu, sayfaAraligi, SITE_ADI, sinifDersleri, dersIkonAdi, dersKapagi,
 } from '../data/katalog';
 const veri = sayfaBulucuVerisi();
+const ilkKitap = veri[0]?.dersler[0]?.kitaplar[0];
+/** [16,17,18,20] -> "16-18, 20" (istemcideki araliklar() ile aynı). */
+const araliklar = (nums: number[]) => {
+  const out: string[] = []; let bas = nums[0], onc = nums[0];
+  for (const n of nums.slice(1).concat(Infinity)) { if (n !== onc + 1) { out.push(bas === onc ? `${bas}` : `${bas}-${onc}`); bas = n; } onc = n; }
+  return out.join(', ');
+};
+const ilkSayfalar = ilkKitap ? Object.keys(ilkKitap.harita).map(Number).sort((a, b) => a - b) : [];
+const ilkHazir = ilkSayfalar.length ? `Hazır sayfalar: ${araliklar(ilkSayfalar)}` : '';
 const son = sonEklenenler(8);
 const tarihTR = (t: string) => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
 const varsayilan = aktifSiniflar()[0]?.no ?? 1;
@@ -21,49 +30,64 @@ const sss = [
 ];
 const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
 ---
-<Taban baslik={`MEB Ders Kitabı Cevapları 2026-2027: Maarif Modeli (1-8. Sınıf) | ${SITE_ADI}`} aciklama="2026-2027 Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve MEB ders kitabı cevapları. 1-8. sınıf sayfa sayfa etkinlik çözümleri ve açıklamaları." menu="anasayfa" sema={[sssSema]} serit={false}>
+<Taban baslik={`MEB Ders Kitabı Cevapları 2026-2027: Maarif Modeli (1-8. Sınıf) | ${SITE_ADI}`} aciklama="2026-2027 Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve MEB ders kitabı cevapları. 1-8. sınıf sayfa sayfa etkinlik çözümleri ve açıklamaları." menu="anasayfa" sema={[sssSema]} serit={false} duyuru={false}>
   <section slot="ust" class="hero">
+    <div class="hero-susler" aria-hidden="true">
+      <span class="sus-nokta sol"></span><span class="sus-nokta sag"></span>
+      <svg class="sus-yildiz y1" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z"/></svg>
+      <svg class="sus-yildiz y2" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      <svg class="sus-yildiz y3" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    </div>
     <div class="kap hero-ic">
       <div class="hero-metin">
-        <span class="ust-etiket">Türkiye Yüzyılı Maarif Modeli · 2026-2027 Yeni Müfredat</span>
-        <h1>Ders kitabı cevapları, <span>sayfa sayfa</span></h1>
-        <p>Sınıfını ve dersini seç, MEB yeni müfredat kitabındaki sayfa numarasını yaz; o sayfanın bütün etkinlik cevapları açılsın.</p>
+        <svg aria-hidden="true" class="sus-kitap" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M80 24C64 12 38 8 12 12v80c26-4 52 0 68 12 16-12 42-16 68-12V12c-26-4-52 0-68 12Z"/><path d="M80 24v80"/><path d="M26 32c14-2 28 0 40 6M26 46c14-2 28 0 40 6M26 60c14-2 28 0 40 6M26 74c14-2 28 0 40 6M94 38c12-6 26-8 40-6M94 52c12-6 26-8 40-6M94 66c12-6 26-8 40-6M94 80c12-6 26-8 40-6"/></svg>
+        <span class="hero-rozet"><Ikon ad="takvim" boyut={20} />2026–2027 Eğitim Öğretim Yılı · Yeni Müfredat</span>
+        <h1>MEB Ders Kitabı <span>Cevapları</span></h1>
+        <p class="hero-slogan"><i aria-hidden="true"></i>1. Sınıftan 8. Sınıfa, Sayfa Sayfa!</p>
+        <p class="hero-aciklama">İlkokul ve ortaokul MEB ders kitaplarının etkinlik cevaplarını aradığınız sayfada bulun. Sınıfınızı, dersinizi ve kitap sayfasını seçerek cevaplara kolayca ulaşın.</p>
         <form class="hero-ara" action="/ara/" method="get" role="search">
-          <Ikon ad="ara" boyut={20} />
+          <Ikon ad="ara" boyut={22} />
           <label class="gizli-etiket" for="hero-q">Kitap veya sayfa ara</label>
-          <input id="hero-q" name="q" type="search" placeholder="Örn. 7. sınıf matematik sayfa 45" />
-          <button class="dugme" type="submit">Ara</button>
+          <input id="hero-q" name="q" type="search" placeholder="Örn. 7. sınıf Matematik ders kitabı sayfa 45" />
+          <button class="dugme" type="submit">Ara <Ikon ad="ok" boyut={18} /></button>
         </form>
-        <div class="populer-arama">
-          <span>Yeni eklenen:</span>
-          {son.slice(0, 3).map((k) => <a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>{k.kitap.kapak && <img src={k.kitap.kapak} alt="" width="150" height="214" />}{k.sinif.no}. sınıf {k.ders.ad.toLocaleLowerCase('tr-TR')} sayfa {sayfaAraligi(k.sayfa)}</a>)}
+        <div class="yeni-eklenen">
+          <span class="ye-baslik"><Ikon ad="simsek" boyut={20} class="simsek" />Yeni eklenenler:</span>
+          <div class="ye-liste" id="ye-liste">
+            {son.slice(0, 6).map((k) => <a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>{k.kitap.kapak && <img src={k.kitap.kapak} alt="" width="150" height="214" loading="lazy" />}{k.sinif.no}. sınıf {k.ders.ad} sayfa {sayfaAraligi(k.sayfa)}</a>)}
+          </div>
+          <button type="button" class="ye-ileri" id="ye-ileri" aria-label="Diğer yeni eklenenler"><Ikon ad="sag" boyut={20} /></button>
         </div>
       </div>
       <div class="hizli-kutu" id="hizli-cevap">
         <div class="hk-bas">
-          <img id="b-kapak" class="mini-kapak orta" src={veri[0]?.dersler[0]?.kitaplar[0]?.kapak} alt="" width="150" height="214" />
-          <div><h2>Hızlı Cevap Bul</h2><p id="b-kitapadi">{veri[0]?.dersler[0]?.kitaplar[0]?.tamAd}</p></div>
+          <img id="b-kapak" class="mini-kapak orta" src={ilkKitap?.kapak} alt="" width="150" height="214" />
+          <div><h2>Hızlı Cevap Bul</h2><p id="b-kitapadi">{ilkKitap?.tamAd}</p></div>
         </div>
         <form id="bulucu-form">
           <label>Sınıf<select id="b-sinif"></select></label>
           <label>Ders<select id="b-ders"></select></label>
           <label>Kitap<select id="b-kitap"></select></label>
           <label>Sayfa No<input id="b-sayfa" type="number" inputmode="numeric" min="1" placeholder="Örn. 45" required /></label>
-          <button class="dugme" type="submit">Cevapları Gör <Ikon ad="ok" boyut={18} /></button>
+          <button class="dugme" type="submit"><Ikon ad="ara" boyut={20} />Cevapları Gör <Ikon ad="ok" boyut={20} /></button>
         </form>
         <p class="hata" id="b-hata" role="status"></p>
-        <p class="hazir" id="b-hazir"></p>
+        <div class="hazir-kutu"><Ikon ad="bilgi" boyut={20} class="bilgi" /><p class="hazir" id="b-hazir">{ilkHazir}</p></div>
       </div>
     </div>
-  </section>
-
-  <section class="bolum">
-    <h2 class="gizli-etiket">Sınıflar</h2>
-    <ul class="sinif-kartlar">
-      {siniflar.map((s) => (
-        <li><a class="sinif-kart" href={`/${s.slug}/`} aria-label={s.ad} title={s.ad}><span class={`rozet ton-${s.no}`} aria-hidden="true"><span class="rozet-no">{s.no}</span><span class="rozet-sinif">SINIF</span></span></a></li>
-      ))}
-    </ul>
+    <div class="kap">
+      <nav class="sinif-bant" aria-labelledby="sinif-bant-baslik">
+        <div class="sb-sol">
+          <h2 id="sinif-bant-baslik"><Ikon ad="kep" boyut={26} />Ders Seçin</h2>
+          <p>Cevaplara ulaşmak için sınıfınızı seçin.</p>
+        </div>
+        <ul class="sinif-daireler">
+          {siniflar.map((s) => (
+            <li><a class={`daire d-${s.no}`} href={`/${s.slug}/`} aria-label={`${s.ad} ders kitabı cevapları`}><b>{s.no}</b><span>Sınıf</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   </section>
 
   <section class="bolum dizin">
@@ -165,6 +189,11 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     document.querySelectorAll('.sinif-sekme [role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     document.querySelectorAll('.dizin-panel .panel').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.sinif; });
   }));
+  const yeListe = $('ye-liste');
+  $('ye-ileri').addEventListener('click', () => {
+    const sona = yeListe.scrollLeft + yeListe.clientWidth >= yeListe.scrollWidth - 4;
+    yeListe.scrollTo({ left: sona ? 0 : yeListe.scrollLeft + yeListe.clientWidth * 0.8, behavior: 'smooth' });
+  });
   $('bulucu-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const n = Number($('b-sayfa').value), k = kitap();

@@ -19,8 +19,10 @@ interface Props {
   aktifSinif?: number;
   /** Sınıf şeridi gösterilsin mi (ana sayfa kendi sınıf kartlarını çizer). */
   serit?: boolean;
+  /** Üstteki duyuru şeridi gösterilsin mi (ana sayfa kendi rozetini çizer). */
+  duyuru?: boolean;
 }
-const { baslik, aciklama, sema = [], noindex = false, ogTur = 'website', gorsel, menu, aktifSinif, serit = true } = Astro.props;
+const { baslik, aciklama, sema = [], noindex = false, ogTur = 'website', gorsel, menu, aktifSinif, serit = true, duyuru = true } = Astro.props;
 const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
 const ogGorsel = new URL(gorsel ?? '/og.png', Astro.site).href;
@@ -35,10 +37,9 @@ const yil = new Date().getFullYear();
 const kenarVar = Astro.slots.has('kenar');
 const ustVar = Astro.slots.has('ust');
 const menuler = [
-  { id: 'kitap', ad: 'Ders Kitapları', url: '/siniflar/' },
-  { id: 'son', ad: 'Son Eklenenler', url: '/#son-eklenenler' },
-  { id: 'bul', ad: 'Sayfa Bul', url: '/#hizli-cevap' },
-  { id: 'iletisim', ad: 'İletişim', url: '/iletisim/' },
+  { id: 'kitap', ad: 'Ders Kitabı Cevapları', url: '/siniflar/', ikon: 'ev' },
+  { id: 'son', ad: 'Son Eklenenler', url: '/#son-eklenenler', ikon: 'sayfa' },
+  { id: 'bul', ad: 'Sayfa Bul', url: '/#hizli-cevap', ikon: 'ara' },
 ];
 const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_ADI, url: new URL('/', Astro.site).href, inLanguage: 'tr-TR',
   potentialAction: { '@type': 'SearchAction', target: new URL('/ara/', Astro.site).href + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } };
@@ -76,14 +77,21 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
     <script type="application/ld+json" set:html={JSON.stringify([siteSema, kurumSema, ...sema])} />
     {adsenseId && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossorigin="anonymous" />}
   </head>
-  <body>
+  <body class={menu === 'anasayfa' ? 'ana-sayfa' : undefined}>
     <a class="atla-link" href="#icerik">İçeriğe geç</a>
-    <div class="duyuru"><div class="kap"><b>2026-2027 Türkiye Yüzyılı Maarif Modeli</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Yeni müfredat MEB ders kitabı cevapları sayfa sayfa</span></div></div>
+    {duyuru && <div class="duyuru"><div class="kap"><b>2026-2027 Türkiye Yüzyılı Maarif Modeli</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Yeni müfredat MEB ders kitabı cevapları sayfa sayfa</span></div></div>}
     <header class="ust">
       <div class="kap ust-ic">
         <a class="logo" href="/" aria-label={`${SITE_ADI} ana sayfa`}><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="487" height="120" /></a>
         <nav class="ana-menu" aria-label="Ana menü">
-          {menuler.map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined}>{m.ad}</a>)}
+          {menuler.slice(0, 1).map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined} class={menu === 'anasayfa' ? 'secili' : undefined}><Ikon ad={m.ikon} boyut={20} />{m.ad}</a>)}
+          <div class="acilir">
+            <button type="button" class={aktifSinif ? 'acilir-dugme etkin' : 'acilir-dugme'} aria-expanded="false" aria-controls="sinif-menu"><Ikon ad="kep" boyut={20} />Sınıflar<Ikon ad="asagi" boyut={16} class="acilir-ok" /></button>
+            <ul class="acilir-panel" id="sinif-menu">
+              {siniflar.map((s) => <li><a href={`/${s.slug}/`} aria-current={aktifSinif === s.no ? 'page' : undefined}><i class={`nokta ton-${s.no}`}></i>{s.ad} Kitap Cevapları</a></li>)}
+            </ul>
+          </div>
+          {menuler.slice(1).map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined}><Ikon ad={m.ikon} boyut={20} />{m.ad}</a>)}
         </nav>
         <form class="ust-ara" action="/ara/" method="get" role="search">
           <Ikon ad="ara" boyut={18} />
@@ -147,6 +155,12 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
         <p>© {yil} {SITE_ADI}</p>
       </div>
     </footer>
+    <script>
+      document.querySelectorAll<HTMLButtonElement>('.acilir-dugme').forEach((d) => {
+        d.addEventListener('click', () => d.setAttribute('aria-expanded', String(d.getAttribute('aria-expanded') !== 'true')));
+        document.addEventListener('click', (e) => { if (!d.parentElement!.contains(e.target as Node)) d.setAttribute('aria-expanded', 'false'); });
+      });
+    </script>
     <Analytics />
     <SpeedInsights />
   </body>
