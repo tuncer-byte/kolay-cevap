@@ -7,6 +7,10 @@ import { ingilizce7Ders } from './7-sinif/ingilizce-cydem-ders-kitabi';
 import { ingilizce7Calisma } from './7-sinif/ingilizce-cydem-calisma-kitabi';
 import { almanca7Calisma } from './7-sinif/almanca-cydem-calisma-kitabi';
 import { almanca7Ders } from './7-sinif/almanca-cydem-ders-kitabi';
+import { arapca7Ders } from './7-sinif/arapca7-ders-kitabi';
+import { dinKulturu7Ders } from './7-sinif/din-kulturu7-ders-kitabi';
+import { kuran7Ders } from './7-sinif/kuran-i-kerim7-ders-kitabi';
+import { peygamberimizinHayati7Ders } from './7-sinif/peygamberimizin-hayati7-ders-kitabi';
 import { turkce7Kitap1 } from './7-sinif/turkce-ders-kitabi-1';
 import { turkce7Kitap2 } from './7-sinif/turkce-ders-kitabi-2';
 import { sosyalBilgiler7Kitap1 } from './7-sinif/sosyal-bilgiler-ders-kitabi-1';
@@ -27,6 +31,10 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
         { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fenBilimleri7Kitap1, fenBilimleri7Kitap2] },
         { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce7Ders, ingilizce7Calisma] },
         { slug: 'almanca-cydem', ad: 'Almanca (ÇYDEM)', kitaplar: [almanca7Ders, almanca7Calisma] },
+        { slug: 'arapca', ad: 'Arapça', kitaplar: [arapca7Ders] },
+        { slug: 'din-kulturu-ve-ahlak-bilgisi', ad: 'Din Kültürü ve Ahlak Bilgisi', kitaplar: [dinKulturu7Ders] },
+        { slug: 'kuran-i-kerim', ad: "Kur'an-ı Kerim", kitaplar: [kuran7Ders] },
+        { slug: 'peygamberimizin-hayati', ad: 'Peygamberimizin Hayatı', kitaplar: [peygamberimizinHayati7Ders] },
         { slug: 'turkce', ad: 'Türkçe', kitaplar: [turkce7Kitap1, turkce7Kitap2] },
         { slug: 'sosyal-bilgiler', ad: 'Sosyal Bilgiler', kitaplar: [sosyalBilgiler7Kitap1, sosyalBilgiler7Kitap2] },
       ]
@@ -41,7 +49,10 @@ export const DERSLER = [
   { ad: 'Sosyal Bilgiler', slug: 'sosyal-bilgiler', ikon: 'sosyal' },
   { ad: 'İngilizce', slug: 'ingilizce', ikon: 'ingilizce' },
   { ad: 'Almanca', slug: 'almanca-cydem', ikon: 'ingilizce' },
-  { ad: 'Din Kültürü', slug: 'din-kulturu', ikon: 'din' },
+  { ad: 'Arapça', slug: 'arapca', ikon: 'ingilizce' },
+  { ad: 'Din Kültürü ve Ahlak Bilgisi', slug: 'din-kulturu-ve-ahlak-bilgisi', ikon: 'din' },
+  { ad: "Kur'an-ı Kerim", slug: 'kuran-i-kerim', ikon: 'din' },
+  { ad: 'Peygamberimizin Hayatı', slug: 'peygamberimizin-hayati', ikon: 'din' },
 ];
 export const dersIkonu = (ad: string) => DERSLER.find((d) => d.ad === ad || d.slug === ad)?.ikon ?? 'kitap';
 
@@ -124,7 +135,10 @@ export const mebKitaplari = (sinifNo: number) => mebKitaplar.filter((k) => k.sin
 export function sinifDersleri(sinifNo: number) {
   const gorulen = new Map<string, string>();
   for (const k of mebKitaplari(sinifNo)) if (!gorulen.has(k.dersSlug)) gorulen.set(k.dersSlug, k.ders);
-  const oncelik = ['matematik', 'turkce', 'fen-bilimleri', 'sosyal-bilgiler', 'hayat-bilgisi', 'ingilizce'];
+  const oncelik = [
+    'matematik', 'turkce', 'fen-bilimleri', 'sosyal-bilgiler', 'hayat-bilgisi',
+    'arapca', 'ingilizce', 'din-kulturu-ve-ahlak-bilgisi', 'kuran-i-kerim', 'peygamberimizin-hayati',
+  ];
   return [...gorulen].map(([slug, ad]) => ({ slug, ad }))
     .sort((a, b) => (oncelik.indexOf(a.slug) + 1 || 99) - (oncelik.indexOf(b.slug) + 1 || 99));
 }
