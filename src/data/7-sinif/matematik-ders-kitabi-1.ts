@@ -1,5 +1,6 @@
 import type { Kitap } from '../types';
 import { sayfalar25_40 } from './m7k1-s25-40';
+import { sayfalar41_61 } from './m7k1-s41-61';
 
 /**
  * 7. Sınıf Matematik Ders Kitabı 1. Kitap (MEB Yayınları, 2026-2027).
@@ -696,7 +697,8 @@ export const matematik7Kitap1: Kitap = {
             }
           ]
         },
-        ...sayfalar25_40
+        ...sayfalar25_40,
+        ...sayfalar41_61
       ]
     }
   ]

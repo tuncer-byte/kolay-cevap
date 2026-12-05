@@ -159,3 +159,6 @@ footer.alt p { margin: 10px 0; }
 }
 @media print { .ust-serit, nav.ana-menu, .siniflar-serit, aside.kenar, footer.alt, .gezinti { display: none; } }
 button.dugme:hover, a.dugme:hover { background: var(--vurgu-koyu); }
+
+/* Devirli ondalık: devreden basamakların üstüne çizgi */
+.devir { text-decoration: overline; text-decoration-thickness: 1.5px; }
