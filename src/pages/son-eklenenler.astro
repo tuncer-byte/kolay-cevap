@@ -1,0 +1,64 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Kirinti from '../components/Kirinti.astro';
+import Ikon from '../components/Ikon.astro';
+import { sonEklenenler, sayfaYolu, sayfaAraligi, SITE_ADI } from '../data/katalog';
+
+/** En son eklenen / güncellenen cevap sayfaları, güne göre gruplu. */
+const liste = sonEklenenler(80);
+const gunler = new Map<string, typeof liste>();
+for (const k of liste) {
+  const g = k.sayfa.guncelleme;
+  if (!gunler.has(g)) gunler.set(g, []);
+  gunler.get(g)!.push(k);
+}
+const gunAdi = (t: string) => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
+const kitapAdi = (k: (typeof liste)[number]) => `${k.kitap.yayinevi} ${k.ders.ad} ${k.kitap.ad}`;
+const sonTarih = liste[0]?.sayfa.guncelleme;
+const baslik = 'Son Eklenen Ders Kitabı Cevapları (Maarif Modeli 2026-2027)';
+const aciklama = `${SITE_ADI}'a en son eklenen Maarif Modeli ve MEB ders kitabı cevapları. 1-8. sınıf yeni çözülen sayfalar, en yeniden eskiye.`;
+const site = Astro.site!;
+const sema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: baslik,
+  description: aciklama,
+  url: new URL('/son-eklenenler/', site).href,
+  inLanguage: 'tr-TR',
+  ...(sonTarih ? { dateModified: sonTarih } : {}),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: liste.length,
+    itemListElement: liste.map((k, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa), site).href,
+      name: `${k.sinif.ad} ${k.ders.ad} ${k.kitap.ad} Sayfa ${sayfaAraligi(k.sayfa)} Cevapları`,
+    })),
+  },
+};
+---
+<Taban baslik={baslik} aciklama={aciklama} menu="son" sema={[sema]}>
+  <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: 'Son eklenenler', url: '/son-eklenenler/' }]} />
+  <section class="bolum son-sayfasi">
+    <span class="ust-etiket yesil">Her gün güncel</span>
+    <h1 class="bolum-baslik">Son eklenen ders kitabı cevapları</h1>
+    <p class="bolum-alt">Türkiye Yüzyılı Maarif Modeli ve güncel MEB ders kitaplarına en son eklenen sayfa cevapları. Listede en yeni {liste.length} cevap sayfası, eklendiği güne göre sıralı.</p>
+    {[...gunler].map(([gun, kayitlar]) => (
+      <>
+        <h2 class="son-gun"><Ikon ad="takvim" boyut={18} /><time datetime={gun}>{gunAdi(gun)}</time><small>{kayitlar.length} sayfa</small></h2>
+        <ul class="son-liste">
+          {kayitlar.map((k) => (
+            <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>
+              {k.kitap.kapak && <img class="mini-kapak" src={k.kitap.kapak} alt="" width="150" height="214" loading="lazy" />}
+              <span class="sinif-etiket">{k.sinif.ad}</span>
+              <span class="son-metin"><b>{k.ders.ad}: {k.sayfa.konu.replace(/\s*\(.*?\)\s*$/, '')}</b><small>{kitapAdi(k)}</small></span>
+              <span class="son-sayfa">Sayfa {sayfaAraligi(k.sayfa)}</span>
+              <Ikon ad="sag" boyut={18} class="ok-ikon" />
+            </a></li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+</Taban>

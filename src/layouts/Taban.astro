@@ -14,7 +14,7 @@ interface Props {
   /** Paylaşım görseli (ör. kitap kapağı); yoksa site ikonu. */
   gorsel?: string;
   /** Ana menüde vurgulanacak bölüm. */
-  menu?: 'anasayfa' | 'kitap' | 'son' | 'bul' | 'iletisim';
+  menu?: 'anasayfa' | 'kitap' | 'son' | 'iletisim';
   /** Etkin sınıf (sınıf şeridinde vurgu). */
   aktifSinif?: number;
   /** Sınıf şeridi gösterilsin mi (ana sayfa kendi sınıf kartlarını çizer). */
@@ -27,6 +27,10 @@ const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
 const ogGorsel = new URL(gorsel ?? '/og.png', Astro.site).href;
 const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-2804095767042499';
+// Google Analytics 4 ölçüm kimliği (G-XXXXXXX). Vercel ortam değişkeni; tanımlı değilse etiket basılmaz.
+const gaId = import.meta.env.PUBLIC_GA_ID;
+// Google Tag Manager kapsayıcısı (Analytics etiketleri GTM panelinden yönetilir).
+const gtmId = import.meta.env.PUBLIC_GTM_ID || 'GTM-KJNZ5T96';
 // Arama konsolu doğrulama kodları (Vercel ortam değişkeni; tanımlı değilse etiket basılmaz).
 const dogrulama = [
   ['google-site-verification', import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION],
@@ -38,8 +42,7 @@ const kenarVar = Astro.slots.has('kenar');
 const ustVar = Astro.slots.has('ust');
 const menuler = [
   { id: 'kitap', ad: 'Ders Kitabı Cevapları', url: '/siniflar/', ikon: 'ev' },
-  { id: 'son', ad: 'Son Eklenenler', url: '/#son-eklenenler', ikon: 'sayfa' },
-  { id: 'bul', ad: 'Sayfa Bul', url: '/#hizli-cevap', ikon: 'ara' },
+  { id: 'son', ad: 'Son Eklenenler', url: '/son-eklenenler/', ikon: 'sayfa' },
 ];
 const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_ADI, url: new URL('/', Astro.site).href, inLanguage: 'tr-TR',
   potentialAction: { '@type': 'SearchAction', target: new URL('/ara/', Astro.site).href + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } };
@@ -75,9 +78,13 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
     <meta name="twitter:description" content={aciklama} />
     <meta name="twitter:image" content={ogGorsel} />
     <script type="application/ld+json" set:html={JSON.stringify([siteSema, kurumSema, ...sema])} />
+    {gtmId && <script is:inline define:vars={{ gtmId }}>window.dataLayer = window.dataLayer || []; window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = document.getElementsByTagName('script')[0], j = document.createElement('script'); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId; f.parentNode.insertBefore(j, f);</script>}
+    {gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />}
+    {gaId && <script is:inline define:vars={{ gaId }}>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', gaId);</script>}
     {adsenseId && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossorigin="anonymous" />}
   </head>
   <body class={menu === 'anasayfa' ? 'ana-sayfa' : undefined}>
+    {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <a class="atla-link" href="#icerik">İçeriğe geç</a>
     {duyuru && <div class="duyuru"><div class="kap"><b>2026-2027 Türkiye Yüzyılı Maarif Modeli</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Yeni müfredat MEB ders kitabı cevapları sayfa sayfa</span></div></div>}
     <header class="ust">

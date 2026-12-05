@@ -2214,9 +2214,6 @@ body.ana-sayfa {
   right: 1.5%;
   top: 520px;
 }
-.ana-sayfa header.ust .kap {
-  max-width: 1520px;
-}
 .hero-metin {
   position: relative;
 }
@@ -3058,4 +3055,74 @@ nav.ana-menu .acilir-panel a[aria-current="page"] {
   .daire b { font-size: 1.7rem; }
   .daire span { font-size: .68rem; }
   .sinif-bant { padding: 16px; }
+}
+
+/* Mobil/tablet: üst çubuk köşesiz, tam genişlik düz bant */
+@media (max-width: 960px) {
+  header.ust {
+    padding: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--cizgi);
+  }
+  header.ust .ust-ic {
+    width: 100%;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    background: #fff;
+    backdrop-filter: none;
+    padding: 10px 16px;
+    min-height: 0;
+    gap: 8px 14px;
+    align-items: center;
+  }
+  header.ust .logo { order: 1; }
+  header.ust .ust-ara {
+    order: 2;
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+  header.ust .ust-ara input { padding: 10px 0; }
+  nav.ana-menu {
+    order: 3;
+    flex: 0 0 100%;
+    gap: 4px;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  nav.ana-menu a,
+  .acilir-dugme {
+    padding: 7px 12px;
+    font-size: .9rem;
+  }
+}
+@media (max-width: 640px) {
+  header.ust .logo img { width: 128px; }
+  header.ust .ust-ara { padding: 0 14px; }
+  nav.ana-menu { margin: 0 -6px; }
+  nav.ana-menu a,
+  .acilir-dugme {
+    padding: 6px 10px;
+    font-size: .86rem;
+  }
+}
+
+/* Son eklenenler sayfası */
+.son-gun {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--lacivert);
+}
+.son-gun svg {
+  color: var(--yesil);
+}
+.son-gun small {
+  margin-left: auto;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--soluk);
 }

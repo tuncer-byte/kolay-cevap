@@ -46,7 +46,7 @@ const sss = [
 ];
 const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
 ---
-<Taban baslik={`Maarif Modeli Ders Kitabı Cevapları 2026-2027 | ${SITE_ADI}`} aciklama="Güncel Maarif Modeli cevapları: 1-8. sınıf MEB ders ve çalışma kitabı etkinlik çözümleri, 2026-2027 yeni müfredata göre sayfa sayfa ve açıklamalı." menu="anasayfa" sema={[sssSema]} serit={false} duyuru={false}>
+<Taban baslik={`Maarif Modeli Ders Kitabı Cevapları 2026-2027 | ${SITE_ADI}`} aciklama="Güncel Maarif Modeli cevapları: 1-8. sınıf MEB ders ve çalışma kitabı etkinlik çözümleri, 2026-2027 yeni müfredata göre sayfa sayfa ve açıklamalı." menu="anasayfa" sema={[sssSema]} serit={false}>
   <section slot="ust" class="hero">
     <div class="hero-susler" aria-hidden="true">
       <span class="sus-nokta sol"></span><span class="sus-nokta sag"></span>
@@ -131,8 +131,10 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   </section>
 
   <section class="bolum" id="son-eklenenler">
-    <span class="ust-etiket yesil">Her gün güncel</span>
-    <h2 class="bolum-baslik">Son eklenen sayfa cevapları</h2>
+    <div class="bolum-ust">
+      <div><span class="ust-etiket yesil">Her gün güncel</span><h2 class="bolum-baslik">Son eklenen sayfa cevapları</h2></div>
+      <a class="bagla" href="/son-eklenenler/">Tüm son eklenenler <Ikon ad="ok" boyut={16} /></a>
+    </div>
     <ul class="son-liste">
       {son.map((k) => (
         <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>
