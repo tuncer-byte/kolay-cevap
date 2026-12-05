@@ -1,33 +1,26 @@
 ---
-/** Kitap kartı: kendi çizdiğimiz kapak (MEB kapağı kullanılmaz) + hızlı sayfa bağlantıları. */
-import { kitapSayfalari, kitapYolu, sayfaYolu, sayfaAraligi, kitapTuru, dersIkonu } from '../data/katalog';
+/** Kitap kartı: resmî kapak görseli + kitap adı + hızlı sayfa bağlantıları. */
+import { kitapSayfalari, kitapYolu, sayfaYolu, sayfaAraligi, kitapTuru } from '../data/katalog';
 import type { Sinif, Ders, Kitap } from '../data/types';
-interface Props { sinif: Sinif; ders: Ders; kitap: Kitap; hizli?: number }
-const { sinif, ders, kitap, hizli = 3 } = Astro.props;
+interface Props { sinif: Sinif; ders: Ders; kitap: Kitap; hizli?: number; oncelikli?: boolean }
+const { sinif, ders, kitap, hizli = 4, oncelikli = false } = Astro.props;
 const sayfalar = kitapSayfalari(kitap);
-// Hızlı sayfalar: kitabın farklı yerlerinden örnek sayfalar
 const adim = Math.max(1, Math.floor(sayfalar.length / hizli));
 const secili = sayfalar.filter((_, i) => i % adim === 0).slice(0, hizli);
+const ad = `${sinif.ad} ${ders.ad} ${kitapTuru(kitap)}${kitap.no ? ` ${kitap.no}. Kitap` : ''}`;
 ---
 <article class="kitap-kart">
-  <a class="kitap-ust" href={kitapYolu(sinif, ders, kitap)}>
-    <span class={`kapak renk-${sinif.no}`} aria-hidden="true">
-      <small>{sinif.ad}</small>
-      <b>{ders.ad}</b>
-      <span class="kapak-ikon">{dersIkonu(ders.ad)}</span>
-      {kitap.no && <small>{kitap.no}. Kitap</small>}
-    </span>
-    <span class="kitap-bilgi">
-      <b>{sinif.ad}</b>
-      <span>{ders.ad} {kitapTuru(kitap)}{kitap.no ? ` ${kitap.no}. Kitap` : ''}</span>
-      <small>{kitap.yayinevi} · {sayfalar.length} sayfa</small>
-    </span>
+  <a class={`kapak-alan ton-${sinif.no}`} href={kitapYolu(sinif, ders, kitap)}>
+    {kitap.kapak
+      ? <img src={kitap.kapak} alt={`${ad} kapağı`} width="150" height="214" loading={oncelikli ? 'eager' : 'lazy'} decoding="async" />
+      : <span class="kapak-yazi" aria-label={ad}><small>{sinif.ad}</small>{ders.ad}</span>}
   </a>
-  <div class="hizli-sayfa">
-    <small>Hızlı sayfa</small>
+  <div class="kitap-govde">
+    <span class="yayinevi">{kitap.yayinevi}{kitap.no ? ` · ${kitap.no}. Kitap` : ''}</span>
+    <h3><a href={kitapYolu(sinif, ders, kitap)}>{ad} Cevapları</a></h3>
+    <span class="kitap-sayi">{sayfalar.length} sayfa cevabı · {kitap.egitimYili}</span>
     <div class="cipler">
       {secili.map(({ sayfa }) => <a href={sayfaYolu(sinif, ders, kitap, sayfa)}>Sayfa {sayfaAraligi(sayfa)}</a>)}
-      <a class="tumu" href={kitapYolu(sinif, ders, kitap)}>Tüm sayfalar</a>
     </div>
   </div>
 </article>

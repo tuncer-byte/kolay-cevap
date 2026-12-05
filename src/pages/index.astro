@@ -1,11 +1,15 @@
 ---
 import Taban from '../layouts/Taban.astro';
 import KitapKarti from '../components/KitapKarti.astro';
+import Ikon from '../components/Ikon.astro';
 import {
   siniflar, aktifSiniflar, sayfaBulucuVerisi, sonEklenenler, sayfaYolu, sayfaAraligi, DERSLER, SITE_ADI,
 } from '../data/katalog';
 const veri = sayfaBulucuVerisi();
 const son = sonEklenenler(8);
+const tarihTR = (t: string) => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+const varsayilan = aktifSiniflar()[0]?.no ?? 1;
+const kitapAdi = (k: (typeof son)[number]) => `${k.kitap.yayinevi} ${k.ders.ad} ${k.kitap.ad}`;
 const kitaplar = aktifSiniflar().flatMap((s) => s.dersler.flatMap((d) => d.kitaplar.map((k) => ({ s, d, k }))));
 const dersler = DERSLER.map((d) => {
   const sinif = aktifSiniflar().find((s) => s.dersler.some((x) => x.ad === d.ad));
@@ -20,17 +24,23 @@ const sss = [
 ];
 const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
 ---
-<Taban baslik={`${SITE_ADI}: MEB Ders Kitabı Cevapları 2026-2027 (1-8. Sınıf, Sayfa Sayfa)`} aciklama="1-8. sınıf MEB ders kitabı cevapları 2026-2027. Sınıfını, dersini ve sayfa numarasını seç; ders kitabı sayfa cevaplarına hemen ulaş." menu="anasayfa" sema={[sssSema]} serit={false}>
-  <section slot="ust" class="hero-band">
+<Taban baslik={`MEB Ders Kitabı Cevapları 2026-2027: Sayfa Sayfa (1-8. Sınıf) | ${SITE_ADI}`} aciklama="1-8. sınıf MEB ders kitabı cevapları 2026-2027. Sınıfını, dersini ve sayfa numarasını seç; ders kitabı sayfa cevaplarına hemen ulaş." menu="anasayfa" sema={[sssSema]} serit={false}>
+  <section slot="ust" class="hero">
     <div class="kap hero-ic">
       <div class="hero-metin">
-        <h1>Aradığın <b>Ders Kitabı Cevapları</b> saniyeler içinde!</h1>
-        <p>1. sınıftan 8. sınıfa MEB ders kitaplarının sayfa sayfa cevapları.</p>
+        <span class="ust-etiket">MEB ders kitabı cevapları · 2026-2027</span>
+        <h1>Ders kitabı cevapları, <span>sayfa sayfa</span></h1>
+        <p>Sınıfını ve dersini seç, kitabındaki sayfa numarasını yaz; o sayfanın bütün cevapları açılsın.</p>
         <form class="hero-ara" action="/ara/" method="get" role="search">
-          <label class="gizli-etiket" for="hero-q">Kitap, ders veya sayfa ara</label>
-          <input id="hero-q" name="q" type="search" placeholder="Kitap adı, ders veya sayfa numarası yazın…" />
-          <button class="dugme" type="submit">ARA</button>
+          <Ikon ad="ara" boyut={20} />
+          <label class="gizli-etiket" for="hero-q">Kitap veya sayfa ara</label>
+          <input id="hero-q" name="q" type="search" placeholder="Örn. 7. sınıf matematik sayfa 45" />
+          <button class="dugme" type="submit">Ara</button>
         </form>
+        <div class="populer-arama">
+          <span>Yeni eklenen:</span>
+          {son.slice(0, 3).map((k) => <a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>{k.sinif.no}. sınıf {k.ders.ad.toLocaleLowerCase('tr-TR')} sayfa {sayfaAraligi(k.sayfa)}</a>)}
+        </div>
       </div>
       <div class="hizli-kutu" id="hizli-cevap">
         <h2>Hızlı Cevap Bul</h2>
@@ -38,8 +48,8 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
           <label>Sınıf<select id="b-sinif"></select></label>
           <label>Ders<select id="b-ders"></select></label>
           <label>Kitap<select id="b-kitap"></select></label>
-          <label>Sayfa No<input id="b-sayfa" type="number" inputmode="numeric" min="1" placeholder="No" required /></label>
-          <button class="dugme" type="submit">Cevapları Gör</button>
+          <label>Sayfa No<input id="b-sayfa" type="number" inputmode="numeric" min="1" placeholder="Örn. 45" required /></label>
+          <button class="dugme" type="submit">Cevapları Gör <Ikon ad="ok" boyut={18} /></button>
         </form>
         <p class="hata" id="b-hata" role="status"></p>
         <p class="hazir" id="b-hazir"></p>
@@ -47,52 +57,83 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     </div>
   </section>
 
-  <section class="blok">
-    <h2 class="blok-baslik">Sınıfını Seç ve Ödevine Ulaş!</h2>
-    <ul class="sinif-haplar buyuk">
+  <section class="bolum">
+    <h2 class="gizli-etiket">Sınıflar</h2>
+    <ul class="sinif-kartlar">
       {siniflar.map((s) => (
         <li>{s.dersler.length
-          ? <a class={`hap renk-${s.no}`} href={`/${s.slug}/`}>{s.ad}</a>
-          : <span class={`hap renk-${s.no} pasif`} title={`${s.ad}: yakında`}>{s.ad}</span>}</li>
+          ? <a class="sinif-kart" href={`/${s.slug}/`}><span class={`rozet ton-${s.no}`}>{s.no}</span><b>{s.ad}</b><small>Tüm dersler <Ikon ad="sag" boyut={14} /></small></a>
+          : <span class="sinif-kart pasif"><span class={`rozet ton-${s.no}`}>{s.no}</span><b>{s.ad}</b><small>Yakında</small></span>}</li>
       ))}
     </ul>
   </section>
 
-  <section class="blok">
-    <h2 class="blok-baslik">Dersini Seç</h2>
-    <div class="ders-kartlar">
-      {dersler.map((d) => d.url
-        ? <a class="ders-kart" href={d.url}><span class="ikon">{d.ikon}</span><span>{d.ad}<small>Cevaplar hazır</small></span></a>
-        : <span class="ders-kart pasif"><span class="ikon">{d.ikon}</span><span>{d.ad}<small>Yakında</small></span></span>)}
+  <section class="bolum dizin">
+    <div class="dizin-sol">
+      <span class="ust-etiket mavi">Detaylı dizin</span>
+      <h2 class="bolum-baslik">Sınıf ve ders seç</h2>
+      <p class="bolum-alt">Her sınıfın ders kitabı cevaplarını derslere göre ayrı ayrı incele.</p>
+      <div class="sinif-sekme" role="tablist" aria-label="Sınıf seç">
+        {siniflar.map((s) => <button type="button" role="tab" data-sinif={s.no} aria-selected={s.no === varsayilan ? 'true' : 'false'}>{s.ad}</button>)}
+      </div>
+    </div>
+    <div class="dizin-panel">
+      {siniflar.map((s) => (
+        <div class="panel" data-panel={s.no} hidden={s.no !== varsayilan}>
+          <div class="panel-bas"><h3>{s.ad} ders kitabı cevapları</h3>{s.dersler.length > 0 && <a href={`/${s.slug}/`}>Tümünü listele</a>}</div>
+          <ul class="ders-satirlar">
+            {DERSLER.map((d, i) => {
+              const var_ = s.dersler.some((x) => x.slug === d.slug);
+              const ic = <><span class={`ders-ikon ton-${(i % 8) + 1}`}><Ikon ad={d.ikon} boyut={20} /></span><span class="ders-ad"><b>{s.ad} {d.ad}</b><small>{var_ ? 'Ders kitabı cevapları' : 'Yakında'}</small></span></>;
+              return <li>{var_ ? <a href={`/${s.slug}/${d.slug}/`}>{ic}<Ikon ad="sag" boyut={18} class="ok-ikon" /></a> : <span class="pasif">{ic}</span>}</li>;
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section class="blok">
-    <h2 class="blok-baslik">Popüler Kitaplar</h2>
-    <p class="blok-alt">En çok aranan kitaplar ve hızlı sayfa cevapları</p>
+  <section class="bolum" id="son-eklenenler">
+    <span class="ust-etiket yesil">Her gün güncel</span>
+    <h2 class="bolum-baslik">Son eklenen sayfa cevapları</h2>
+    <ul class="son-liste">
+      {son.map((k) => (
+        <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>
+          <span class="sinif-etiket">{k.sinif.ad}</span>
+          <span class="son-metin"><b>{k.ders.ad}: {k.sayfa.konu.replace(/\s*\(.*?\)\s*$/, '')}</b><small>{kitapAdi(k)}</small></span>
+          <span class="son-sayfa">Sayfa {sayfaAraligi(k.sayfa)}</span>
+          <span class="son-tarih"><Ikon ad="saat" boyut={15} />{tarihTR(k.sayfa.guncelleme)}</span>
+          <Ikon ad="sag" boyut={18} class="ok-ikon" />
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bolum">
+    <div class="bolum-ust">
+      <div><span class="ust-etiket mor">Ders kitapları</span><h2 class="bolum-baslik">Cevapları hazır kitaplar</h2></div>
+      <a class="bagla" href="/siniflar/">Tüm kitaplar <Ikon ad="ok" boyut={16} /></a>
+    </div>
     <div class="kitap-izgara">
-      {kitaplar.map(({ s, d, k }) => <KitapKarti sinif={s} ders={d} kitap={k} />)}
+      {kitaplar.map(({ s, d, k }, i) => <KitapKarti sinif={s} ders={d} kitap={k} oncelikli={i === 0} />)}
     </div>
   </section>
-
-  <section class="blok icerik">
-    <h2 style="margin-top:0">Sık sorulan sorular</h2>
+<section slot="alt" class="koyu-bant">
+  <div class="kap koyu-ic">
+    <div>
+      <span class="ust-etiket sari">{SITE_ADI} hakkında</span>
+      <h2>Ödevini yaptıktan sonra cevaplarını buradan kontrol et</h2>
+      <p>Cevaplar okullarda okutulan güncel MEB ders kitaplarına göre, kitabın sayfa numaraları esas alınarak hazırlanır. Her soruda kısa bir açıklama da bulursun.</p>
+    </div>
     <div class="sss">
+      <h2>Sık sorulan sorular</h2>
       {sss.map((x) => <details><summary>{x.s}</summary><p>{x.c}</p></details>)}
     </div>
-  </section>
-
-  <Fragment slot="kenar">
-    <section class="kutu">
-      <h2>Hızlı Bağlantılar</h2>
-      <div class="ic">
-        <ul class="liste">
-          {son.map((k) => <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}><span>{k.sinif.ad} {k.ders.ad} Sayfa {sayfaAraligi(k.sayfa)}</span></a></li>)}
-        </ul>
-      </div>
-    </section>
-  </Fragment>
+  </div>
+</section>
 </Taban>
+
+
 
 <script define:vars={{ veri }}>
   const $ = (id) => document.getElementById(id);
@@ -113,6 +154,10 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   const dersYenile = () => { doldur(dSel, sinif().dersler, 'ad'); kitapYenile(); };
   doldur(sSel, veri, 'sinif'); dersYenile();
   sSel.addEventListener('change', dersYenile); dSel.addEventListener('change', kitapYenile); kSel.addEventListener('change', hazirYaz);
+  document.querySelectorAll('.sinif-sekme [role=tab]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.sinif-sekme [role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('.dizin-panel .panel').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.sinif; });
+  }));
   $('bulucu-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const n = Number($('b-sayfa').value), k = kitap();

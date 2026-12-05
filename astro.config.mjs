@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 import { tumCevapSayfalari, sayfaYolu } from './src/data/katalog.ts';
 
 // Alan adı alınınca SITE_URL ortam değişkenini (Vercel > Settings > Environment Variables) ayarlayın.
@@ -14,6 +15,7 @@ export default defineConfig({
   site,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  vite: { plugins: [tailwindcss()] },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),

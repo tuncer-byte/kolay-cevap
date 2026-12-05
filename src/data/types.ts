@@ -69,6 +69,8 @@ export interface Kitap {
   yayinevi: string; // "MEB Yayınları"
   egitimYili: string; // "2026-2027"
   resmiSayfa: string; // tymm.meb.gov.tr bağlantısı
+  /** Resmî kapak görseli (public/ altında, tymm.meb.gov.tr'den alınmış). */
+  kapak?: string;
   temalar: Tema[];
 }
 

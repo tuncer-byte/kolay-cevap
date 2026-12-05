@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { SITE_ADI, siniflar } from '../data/katalog';
+import Ikon from '../components/Ikon.astro';
+import { SITE_ADI, siniflar, aktifSiniflar, DERSLER } from '../data/katalog';
 
 interface Props {
   baslik: string;
@@ -8,23 +9,26 @@ interface Props {
   sema?: object[];
   noindex?: boolean;
   ogTur?: 'website' | 'article';
+  /** Paylaşım görseli (ör. kitap kapağı); yoksa site ikonu. */
+  gorsel?: string;
   /** Ana menüde vurgulanacak bölüm. */
-  menu?: 'anasayfa' | 'kitap' | 'bul' | 'iletisim';
-  /** Etkin sınıf (hap vurgusu). */
+  menu?: 'anasayfa' | 'kitap' | 'son' | 'bul' | 'iletisim';
+  /** Etkin sınıf (sınıf şeridinde vurgu). */
   aktifSinif?: number;
-  /** Sınıf hapları şeridi gösterilsin mi (ana sayfa kendi şeridini çizer). */
+  /** Sınıf şeridi gösterilsin mi (ana sayfa kendi sınıf kartlarını çizer). */
   serit?: boolean;
 }
-const { baslik, aciklama, sema = [], noindex = false, ogTur = 'website', menu, aktifSinif, serit = true } = Astro.props;
+const { baslik, aciklama, sema = [], noindex = false, ogTur = 'website', gorsel, menu, aktifSinif, serit = true } = Astro.props;
 const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
+const ogGorsel = new URL(gorsel ?? '/icon-512.png', Astro.site).href;
 const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const yil = new Date().getFullYear();
 const kenarVar = Astro.slots.has('kenar');
 const ustVar = Astro.slots.has('ust');
 const menuler = [
-  { id: 'anasayfa', ad: 'Anasayfa', url: '/' },
   { id: 'kitap', ad: 'Ders Kitapları', url: '/siniflar/' },
+  { id: 'son', ad: 'Son Eklenenler', url: '/#son-eklenenler' },
   { id: 'bul', ad: 'Sayfa Bul', url: '/#hizli-cevap' },
   { id: 'iletisim', ad: 'İletişim', url: '/iletisim/' },
 ];
@@ -39,50 +43,57 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     <title>{tamBaslik}</title>
     <meta name="description" content={aciklama} />
     <link rel="canonical" href={kanonik} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#1B4A90" />
-    <meta property="og:image" content={new URL('/icon-512.png', Astro.site).href} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content={ogTur} />
     <meta property="og:site_name" content={SITE_ADI} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content={tamBaslik} />
     <meta property="og:description" content={aciklama} />
     <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={ogGorsel} />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={tamBaslik} />
+    <meta name="twitter:description" content={aciklama} />
+    <meta name="twitter:image" content={ogGorsel} />
     <script type="application/ld+json" set:html={JSON.stringify([siteSema, ...sema])} />
     {adsenseId && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossorigin="anonymous" />}
   </head>
   <body>
     <a class="atla-link" href="#icerik">İçeriğe geç</a>
+    <div class="duyuru"><div class="kap"><b>2026-2027 güncel MEB kitapları</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Ders kitabı cevapları sayfa sayfa</span></div></div>
     <header class="ust">
       <div class="kap ust-ic">
-        <a class="logo" href="/"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="421" height="120" /></a>
+        <a class="logo" href="/" aria-label={`${SITE_ADI} ana sayfa`}><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="421" height="120" /></a>
         <nav class="ana-menu" aria-label="Ana menü">
           {menuler.map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined}>{m.ad}</a>)}
         </nav>
         <form class="ust-ara" action="/ara/" method="get" role="search">
-          <label class="gizli-etiket" for="ust-q">Kitap, ders veya sayfa ara</label>
-          <input id="ust-q" name="q" type="search" placeholder="Ör. 7. sınıf matematik sayfa 45" />
-          <button type="submit" aria-label="Ara">🔍</button>
+          <Ikon ad="ara" boyut={18} />
+          <label class="gizli-etiket" for="ust-q">Kitap veya sayfa ara</label>
+          <input id="ust-q" name="q" type="search" placeholder="Kitap veya sayfa ara" />
         </form>
       </div>
     </header>
     {ustVar && <slot name="ust" />}
     {serit && (
-      <div class="sinif-serit">
-        <ul class="sinif-haplar kap" aria-label="Sınıflar">
+      <nav class="sinif-serit" aria-label="Sınıflar">
+        <ul class="kap">
           {siniflar.map((s) => (
             <li>
               {s.dersler.length
-                ? <a class={`hap renk-${s.no}`} href={`/${s.slug}/`} aria-current={aktifSinif === s.no ? 'page' : undefined}>{s.ad}</a>
-                : <span class={`hap renk-${s.no} pasif`} title={`${s.ad}: yakında`}>{s.ad}</span>}
+                ? <a href={`/${s.slug}/`} aria-current={aktifSinif === s.no ? 'page' : undefined}><i class={`nokta ton-${s.no}`}></i>{s.ad}</a>
+                : <span title={`${s.ad}: yakında`}><i class={`nokta ton-${s.no}`}></i>{s.ad}</span>}
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
     )}
     <main id="icerik">
       <div class="kap">
@@ -92,19 +103,37 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
         </div>
       </div>
     </main>
+    {Astro.slots.has('alt') && <slot name="alt" />}
     <footer class="alt">
-      <div class="kap">
-        <nav aria-label="Alt menü">
-          <a href="/siniflar/">Tüm ders kitapları</a>
-          <a href="/hakkimizda/">Hakkımızda</a>
-          <a href="/duzeltmeler/">Düzeltme kaydı</a>
-          <a href="/iletisim/">İletişim</a>
-          <a href="/gizlilik/">Gizlilik ve çerezler</a>
+      <div class="kap alt-izgara">
+        <div class="alt-marka">
+          <a class="logo" href="/"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="421" height="120" loading="lazy" /></a>
+          <p>MEB ders kitabı cevapları, sayfa numarasına göre ve açıklamalı.</p>
+        </div>
+        <nav aria-label="Sınıflar">
+          <h2>Sınıflar</h2>
+          <ul>{siniflar.map((s) => <li>{s.dersler.length ? <a href={`/${s.slug}/`}>{s.ad} Kitap Cevapları</a> : <span>{s.ad} (yakında)</span>}</li>)}</ul>
         </nav>
-        <p>
-          {SITE_ADI}, Millî Eğitim Bakanlığı ile bağlantılı değildir. Kitapların kendisini yayımlamıyoruz; sitedeki cevaplar ve
-          açıklamalar ekibimiz tarafından yazılmıştır. Ders kitaplarının resmî PDF'leri: <a href="https://tymm.meb.gov.tr/ders-kitaplari" rel="noopener">tymm.meb.gov.tr</a>
-        </p>
+        <nav aria-label="Dersler">
+          <h2>Dersler</h2>
+          <ul>{DERSLER.map((d) => {
+            const s = aktifSiniflar().find((x) => x.dersler.some((y) => y.slug === d.slug));
+            return <li>{s ? <a href={`/${s.slug}/${d.slug}/`}>{d.ad}</a> : <span>{d.ad} (yakında)</span>}</li>;
+          })}</ul>
+        </nav>
+        <nav aria-label="Kurumsal">
+          <h2>{SITE_ADI}</h2>
+          <ul>
+            <li><a href="/siniflar/">Tüm ders kitapları</a></li>
+            <li><a href="/hakkimizda/">Hakkımızda</a></li>
+            <li><a href="/duzeltmeler/">Düzeltme kaydı</a></li>
+            <li><a href="/iletisim/">İletişim</a></li>
+            <li><a href="/gizlilik/">Gizlilik ve çerezler</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="kap alt-not">
+        <p>{SITE_ADI}, Millî Eğitim Bakanlığı ile bağlantılı değildir. Cevaplar ve açıklamalar ekibimiz tarafından yazılır; kitap kapakları tanıtım amaçlı olarak resmî <a href="https://tymm.meb.gov.tr/ders-kitaplari" rel="noopener">tymm.meb.gov.tr</a> sitesinden alınmıştır.</p>
         <p>© {yil} {SITE_ADI}</p>
       </div>
     </footer>

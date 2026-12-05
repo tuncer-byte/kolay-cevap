@@ -14,14 +14,14 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
 
 /** Sitede listelenen dersler (içeriği olmayanlar "yakında" görünür). */
 export const DERSLER = [
-  { ad: 'Matematik', slug: 'matematik', ikon: '🔢' },
-  { ad: 'Türkçe', slug: 'turkce', ikon: '📖' },
-  { ad: 'Fen Bilimleri', slug: 'fen-bilimleri', ikon: '🔬' },
-  { ad: 'Sosyal Bilgiler', slug: 'sosyal-bilgiler', ikon: '🌍' },
-  { ad: 'İngilizce', slug: 'ingilizce', ikon: '💬' },
-  { ad: 'Din Kültürü', slug: 'din-kulturu', ikon: '🕌' },
+  { ad: 'Matematik', slug: 'matematik', ikon: 'matematik' },
+  { ad: 'Türkçe', slug: 'turkce', ikon: 'turkce' },
+  { ad: 'Fen Bilimleri', slug: 'fen-bilimleri', ikon: 'fen' },
+  { ad: 'Sosyal Bilgiler', slug: 'sosyal-bilgiler', ikon: 'sosyal' },
+  { ad: 'İngilizce', slug: 'ingilizce', ikon: 'ingilizce' },
+  { ad: 'Din Kültürü', slug: 'din-kulturu', ikon: 'din' },
 ];
-export const dersIkonu = (ad: string) => DERSLER.find((d) => d.ad === ad || d.slug === ad)?.ikon ?? '📘';
+export const dersIkonu = (ad: string) => DERSLER.find((d) => d.ad === ad || d.slug === ad)?.ikon ?? 'kitap';
 
 export const aktifSiniflar = () => siniflar.filter((s) => s.dersler.length > 0);
 

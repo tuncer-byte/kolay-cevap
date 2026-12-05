@@ -9,7 +9,7 @@ const sema = {
 };
 ---
 <nav class="kirinti" aria-label="Konumunuz">
-  <ol>
+  <ol class="yol">
     {yollar.map((y, i) => (i === yollar.length - 1 ? <li aria-current="page">{y.ad}</li> : <li><a href={y.url}>{y.ad}</a></li>))}
   </ol>
 </nav>

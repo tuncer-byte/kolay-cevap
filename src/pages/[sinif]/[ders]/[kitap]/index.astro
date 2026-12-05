@@ -18,14 +18,20 @@ const tumSayfalar = kitapSayfalari(kitap);
 const soruSayisi = tumSayfalar.reduce((t, { sayfa }) => t + sayfa.etkinlikler.reduce((u, e) => u + e.sorular.length, 0), 0);
 const konuAdi = (k: string) => k.replace(/\s*\(.*?\)\s*$/, '');
 ---
-<Taban baslik={`${h1} ${kitap.egitimYili}`} aciklama={aciklama} menu="kitap" aktifSinif={sinif.no}>
+<Taban baslik={`${h1} ${kitap.egitimYili}`} aciklama={aciklama} menu="kitap" aktifSinif={sinif.no} gorsel={kitap.kapak}>
   <article class="icerik">
     <Kirinti yollar={[
       { ad: 'Ana Sayfa', url: '/' },
       { ad: `${sinif.ad}`, url: `/${sinif.slug}/` },
       { ad: `${ders.ad} ${kitap.ad}`, url: kitapYolu(sinif, ders, kitap) },
     ]} />
-    <h1>{h1} {kitap.egitimYili}</h1>
+    <div class="kitap-bas">
+      {kitap.kapak && <img src={kitap.kapak} alt={`${sinif.ad} ${ders.ad} ${kitapTuru}${kitap.no ? ` ${kitap.no}. Kitap` : ''} kapağı`} width="150" height="214" />}
+      <div>
+        <h1>{h1} {kitap.egitimYili}</h1>
+        <p class="kunye">{kitap.yayinevi} · {tumSayfalar.length} sayfa · {soruSayisi} soru</p>
+      </div>
+    </div>
     <p class="giris">
       {kitap.egitimYili} eğitim öğretim yılında okutulan {sinif.ad} {ders.ad} {kitapTuru} ({kitapEki}) cevaplarını sayfa sayfa hazırlıyoruz.
       Şu an <b>{tumSayfalar.length} sayfada {soruSayisi} sorunun</b> cevabı ve açıklaması hazır. Sayfa numarana dokun, o sayfanın bütün cevapları açılsın.

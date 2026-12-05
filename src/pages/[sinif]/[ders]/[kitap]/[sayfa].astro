@@ -38,14 +38,14 @@ const sema = {
   learningResourceType: 'Cevap anahtarı',
   educationalLevel: sinif.ad,
   about: { '@type': 'Thing', name: `${ders.ad}: ${sayfa.konu}` },
-  isBasedOn: { '@type': 'Book', name: `${ders.ad} ${sinif.ad} ${kitap.ad}`, publisher: { '@type': 'Organization', name: kitap.yayinevi }, url: kitap.resmiSayfa },
+  isBasedOn: { '@type': 'Book', name: `${sinif.ad} ${ders.ad} ${kitapTuru}${kitap.no ? ` ${kitap.no}. Kitap` : ''}`, ...(kitap.kapak ? { image: new URL(kitap.kapak, Astro.site).href } : {}), publisher: { '@type': 'Organization', name: kitap.yayinevi }, url: kitap.resmiSayfa },
   dateModified: sayfa.guncelleme,
   publisher: { '@type': 'Organization', name: SITE_ADI },
   ...(sayfa.kontrol ? { reviewedBy: { '@type': 'Person', name: sayfa.kontrol.ogretmen, jobTitle: `${sayfa.kontrol.brans} öğretmeni` } } : {}),
 };
 const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s), no: sayfaAraligi(s) } : undefined);
 ---
-<Taban baslik={baslik} aciklama={aciklama} sema={[sema]} ogTur="article" menu="kitap" aktifSinif={sinif.no}>
+<Taban baslik={baslik} aciklama={aciklama} sema={[sema]} ogTur="article" menu="kitap" aktifSinif={sinif.no} gorsel={kitap.kapak}>
   <article class="icerik cevap-sayfasi">
     <Kirinti yollar={[
       { ad: 'Ana Sayfa', url: '/' },
@@ -53,10 +53,15 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
       { ad: `${ders.ad} ${kitap.ad}`, url: kitapYolu(sinif, ders, kitap) },
       { ad: `Sayfa ${no}`, url },
     ]} />
-    <h1>{h1}</h1>
+    <div class="kitap-bas kucuk">
+      {kitap.kapak && <img src={kitap.kapak} alt={`${sinif.ad} ${ders.ad} ${kitapTuru} kapağı`} width="150" height="214" />}
+      <div>
+        <h1>{h1}</h1>
     <p class="kunye">
       <span>{tema.no}. Tema: {tema.ad}</span> · <span>{kitap.egitimYili}</span> · <span>Güncelleme: {tarihTR(sayfa.guncelleme)}</span>
     </p>
+      </div>
+    </div>
 
     <SayfaCubugu onceki={yol(onceki)} sonraki={yol(sonraki)} harita={sayfaHaritasi(sinif, ders, kitap)} hub={kitapYolu(sinif, ders, kitap)} />
 

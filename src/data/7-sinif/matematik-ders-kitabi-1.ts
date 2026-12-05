@@ -21,6 +21,7 @@ export const matematik7Kitap1: Kitap = {
   "yayinevi": "MEB Yayınları",
   "egitimYili": "2026-2027",
   "resmiSayfa": "https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap",
+  "kapak": "/kapak/7-sinif-matematik-ders-kitabi-1.webp",
   "temalar": [
     {
       "no": 1,
