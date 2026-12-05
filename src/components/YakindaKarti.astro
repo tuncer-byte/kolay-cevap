@@ -1,0 +1,16 @@
+---
+/** Cevapları henüz hazır olmayan kitap: resmî kapak + ad + "yakında". */
+import type { MebKitap } from '../data/katalog';
+interface Props { kitap: MebKitap }
+const { kitap } = Astro.props;
+---
+<article class="kitap-kart yakinda">
+  <div class={`kapak-alan ton-${kitap.sinif}`}>
+    <img src={kitap.kapak} alt={`${kitap.ad} kapağı`} width="150" height="214" loading="lazy" decoding="async" />
+  </div>
+  <div class="kitap-govde">
+    <span class="yayinevi">MEB Yayınları{kitap.no ? ` · ${kitap.no}. Kitap` : ''}</span>
+    <h3>{kitap.ad} Cevapları</h3>
+    <span class="kitap-sayi">Cevaplar yakında eklenecek</span>
+  </div>
+</article>

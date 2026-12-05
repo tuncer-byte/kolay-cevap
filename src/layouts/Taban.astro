@@ -87,9 +87,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
         <ul class="kap">
           {siniflar.map((s) => (
             <li>
-              {s.dersler.length
-                ? <a href={`/${s.slug}/`} aria-current={aktifSinif === s.no ? 'page' : undefined}><i class={`nokta ton-${s.no}`}></i>{s.ad}</a>
-                : <span title={`${s.ad}: yakında`}><i class={`nokta ton-${s.no}`}></i>{s.ad}</span>}
+              <a href={`/${s.slug}/`} aria-current={aktifSinif === s.no ? 'page' : undefined}><i class={`nokta ton-${s.no}`}></i>{s.ad}</a>
             </li>
           ))}
         </ul>
@@ -112,7 +110,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
         </div>
         <nav aria-label="Sınıflar">
           <h2>Sınıflar</h2>
-          <ul>{siniflar.map((s) => <li>{s.dersler.length ? <a href={`/${s.slug}/`}>{s.ad} Kitap Cevapları</a> : <span>{s.ad} (yakında)</span>}</li>)}</ul>
+          <ul>{siniflar.map((s) => <li><a href={`/${s.slug}/`}>{s.ad} Kitap Cevapları</a></li>)}</ul>
         </nav>
         <nav aria-label="Dersler">
           <h2>Dersler</h2>

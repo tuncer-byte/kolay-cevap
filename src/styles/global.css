@@ -342,3 +342,10 @@ footer.alt .alt-not a { text-decoration: underline; }
 
 /* Devirli ondalık: devreden basamakların üstüne çizgi */
 .devir { text-decoration: overline; text-decoration-thickness: 1.5px; }
+
+/* Cevabı henüz olmayan kitaplar */
+.kitap-kart.yakinda .kapak-alan img { filter: saturate(.85); opacity: .9; }
+.kitap-kart.yakinda .kitap-sayi { color: #9aa3b0; }
+.ders-bolum { scroll-margin-top: 90px; }
+.ders-satirlar a.yakinda .ders-ikon { opacity: .6; }
+.ders-satirlar a.yakinda b { color: #4b5470; }

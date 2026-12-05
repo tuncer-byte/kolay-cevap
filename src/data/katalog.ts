@@ -1,5 +1,6 @@
 import type { Sinif, Ders, Kitap, CevapSayfasi, Tema } from './types';
 import { matematik7Kitap1 } from './7-sinif/matematik-ders-kitabi-1';
+import mebKitaplarJson from './meb-kitaplar.json';
 
 export const SITE_ADI = 'Sayfa Cevap';
 export const SITE_SLOGAN = 'Ders kitabı cevapları, sayfa sayfa ve açıklamalı';
@@ -86,3 +87,34 @@ export function sayfaBulucuVerisi() {
     })),
   }));
 }
+
+/** tymm.meb.gov.tr'deki 1-8. sınıf ders ve çalışma kitapları (kapaklar public/kapak/ altında). */
+export interface MebKitap {
+  id: number; sinif: number; ders: string; dersSlug: string; tur: string; turAd: string;
+  no: number | null; ad: string; kapak: string; resmiSayfa: string;
+}
+export const mebKitaplar = mebKitaplarJson as MebKitap[];
+export const mebKitaplari = (sinifNo: number) => mebKitaplar.filter((k) => k.sinif === sinifNo);
+
+/** Bir sınıfın kataloğundaki dersler (kitap sırasıyla, tekrarsız). */
+export function sinifDersleri(sinifNo: number) {
+  const gorulen = new Map<string, string>();
+  for (const k of mebKitaplari(sinifNo)) if (!gorulen.has(k.dersSlug)) gorulen.set(k.dersSlug, k.ders);
+  const oncelik = ['matematik', 'turkce', 'fen-bilimleri', 'sosyal-bilgiler', 'hayat-bilgisi', 'ingilizce'];
+  return [...gorulen].map(([slug, ad]) => ({ slug, ad }))
+    .sort((a, b) => (oncelik.indexOf(a.slug) + 1 || 99) - (oncelik.indexOf(b.slug) + 1 || 99));
+}
+
+/** Katalogdaki kitabın sitede cevapları olan karşılığı (varsa). */
+export function icerikKitabi(m: MebKitap) {
+  const sinif = siniflar.find((s) => s.no === m.sinif);
+  const ders = sinif?.dersler.find((d) => d.slug === m.dersSlug);
+  const kitap = ders?.kitaplar.find((k) => k.tur === m.tur && (k.no ?? null) === m.no);
+  return sinif && ders && kitap ? { sinif, ders, kitap } : undefined;
+}
+
+/** Ders slug'ına göre çizgi ikon adı (Ikon.astro). */
+export const dersIkonAdi = (slug: string) =>
+  ({ matematik: 'matematik', turkce: 'turkce', 'fen-bilimleri': 'fen', 'sosyal-bilgiler': 'sosyal', 'hayat-bilgisi': 'sosyal',
+     ingilizce: 'ingilizce', 'ingilizce-cydem': 'ingilizce', 'almanca-cydem': 'ingilizce', arapca: 'ingilizce',
+     'din-kulturu-ve-ahlak-bilgisi': 'din', 'kuran-i-kerim': 'din', 'peygamberimizin-hayati': 'din' } as Record<string, string>)[slug] ?? 'kitap';

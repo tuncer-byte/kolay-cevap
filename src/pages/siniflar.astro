@@ -1,17 +1,15 @@
 ---
 import Taban from '../layouts/Taban.astro';
 import Kirinti from '../components/Kirinti.astro';
-import { siniflar } from '../data/katalog';
+import { siniflar, mebKitaplari } from '../data/katalog';
 ---
 <Taban baslik="1-8. Sınıf Ders Kitabı Cevapları" aciklama="1, 2, 3, 4, 5, 6, 7 ve 8. sınıf ders kitabı cevapları. Sınıfını seç, dersini ve sayfanı bul." menu="kitap">
   <article class="icerik">
   <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: 'Tüm sınıflar', url: '/siniflar/' }]} />
   <h1>1-8. Sınıf Ders Kitabı Cevapları</h1>
-  <p class="giris">İlkokul ve ortaokul ders kitaplarının cevaplarını sınıf sınıf ekliyoruz. Hazır olan sınıflar bağlantılıdır.</p>
+  <p class="giris">İlkokul ve ortaokul ders kitaplarının cevaplarını sınıf sınıf ekliyoruz. Her sınıfın MEB kitaplarını kapaklarıyla görebilir, cevapları hazır olanları açabilirsin.</p>
   <div class="ders-izgara">
-    {siniflar.map((s) => s.dersler.length
-      ? <a href={`/${s.slug}/`}>{s.ad}<small>{s.dersler.map((d) => d.ad).join(', ')}</small></a>
-      : <div>{s.ad}<small>Yakında</small></div>)}
+    {siniflar.map((s) => <a href={`/${s.slug}/`}>{s.ad}<small>{s.dersler.length ? `Hazır: ${s.dersler.map((d) => d.ad).join(', ')}` : `${mebKitaplari(s.no).length} kitap · cevaplar yakında`}</small></a>)}
   </div>
 </article>
 </Taban>

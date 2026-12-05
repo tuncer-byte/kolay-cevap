@@ -2,28 +2,42 @@
 import Taban from '../../layouts/Taban.astro';
 import Kirinti from '../../components/Kirinti.astro';
 import KitapKarti from '../../components/KitapKarti.astro';
-import { aktifSiniflar, DERSLER } from '../../data/katalog';
+import YakindaKarti from '../../components/YakindaKarti.astro';
+import { siniflar, mebKitaplari, sinifDersleri, icerikKitabi } from '../../data/katalog';
 import type { Sinif } from '../../data/types';
 
+/** Kataloğunda kitap olan her sınıfın sayfası üretilir; cevabı olmayan sınıflar noindex kalır. */
 export function getStaticPaths() {
-  return aktifSiniflar().map((sinif) => ({ params: { sinif: sinif.slug }, props: { sinif } }));
+  return siniflar.filter((s) => mebKitaplari(s.no).length > 0).map((sinif) => ({ params: { sinif: sinif.slug }, props: { sinif } }));
 }
 const { sinif } = Astro.props as { sinif: Sinif };
-const yil = sinif.dersler[0]?.kitaplar[0]?.egitimYili ?? '';
+const yil = '2026-2027';
 const h1 = `${sinif.ad} Ders Kitabı Cevapları ${yil} (MEB)`;
-const yakinda = DERSLER.filter((d) => !sinif.dersler.some((x) => x.ad === d.ad)).map((d) => d.ad);
+const dersler = sinifDersleri(sinif.no).map((d) => ({ ...d, kitaplar: mebKitaplari(sinif.no).filter((k) => k.dersSlug === d.slug) }));
+const hazirVar = sinif.dersler.length > 0;
+const hazirDersler = sinif.dersler.map((d) => d.ad);
+const aciklama = hazirVar
+  ? `${yil} ${sinif.ad} MEB ders kitabı cevapları: ${hazirDersler.join(', ')} kitaplarının sayfa sayfa cevapları ve açıklamaları.`
+  : `${yil} ${sinif.ad} MEB ders kitapları: ${dersler.map((d) => d.ad).join(', ')}. Cevaplar yakında.`;
 ---
-<Taban baslik={h1} aciklama={`${yil} ${sinif.ad} MEB ders kitabı ve çalışma kitabı cevapları. ${sinif.dersler.map((d) => d.ad).join(', ')} kitaplarının sayfa sayfa cevapları.`} menu="kitap" aktifSinif={sinif.no}>
+<Taban baslik={h1} aciklama={aciklama} menu="kitap" aktifSinif={sinif.no} noindex={!hazirVar}>
   <article class="icerik">
     <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Ders Kitapları', url: '/siniflar/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }]} />
     <h1>{h1}</h1>
-    <p class="giris">{yil} eğitim öğretim yılında okutulan {sinif.ad} MEB ders kitaplarının cevapları sayfa sayfa. Kitabını seç, sayfa numarasına dokun.</p>
-    {sinif.dersler.map((d) => (
-      <section>
-        <h2>{sinif.ad} {d.ad} Ders Kitabı Cevapları</h2>
-        <div class="kitap-izgara">{d.kitaplar.map((k) => <KitapKarti sinif={sinif} ders={d} kitap={k} hizli={5} />)}</div>
+    <p class="giris">{yil} eğitim öğretim yılında okutulan {sinif.ad} MEB ders kitapları. {hazirVar
+      ? 'Cevapları hazır olan kitaba dokun, sayfa numaranı seç.'
+      : 'Bu sınıfın cevaplarını hazırlıyoruz; kitaplar eklendikçe burada açılacak.'}</p>
+    <nav class="atla" aria-label="Dersler">{dersler.map((d) => <a href={`#${d.slug}`}>{d.ad}</a>)}</nav>
+    {dersler.map((d) => (
+      <section id={d.slug} class="ders-bolum">
+        <h2>{sinif.ad} {d.ad} Kitap Cevapları</h2>
+        <div class="kitap-izgara">
+          {d.kitaplar.map((m) => {
+            const ic = icerikKitabi(m);
+            return ic ? <KitapKarti sinif={ic.sinif} ders={ic.ders} kitap={ic.kitap} hizli={5} /> : <YakindaKarti kitap={m} />;
+          })}
+        </div>
       </section>
     ))}
-    {yakinda.length > 0 && <p class="kirinti" style="margin-top:18px">Yakında: {yakinda.map((d) => `${sinif.ad} ${d}`).join(', ')}.</p>}
   </article>
 </Taban>
