@@ -36,7 +36,8 @@ const sema = {
     <Kirinti yollar={[
       { ad: 'Ana Sayfa', url: '/' },
       { ad: `${sinif.ad}`, url: `/${sinif.slug}/` },
-      { ad: `${ders.ad} ${kitap.ad}`, url: kitapYolu(sinif, ders, kitap) },
+      { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` },
+      { ad: kitap.ad, url: kitapYolu(sinif, ders, kitap) },
     ]} />
     <div class="kitap-bas">
       {kitap.kapak && <img src={kitap.kapak} alt={`${sinif.ad} ${ders.ad} ${kitapTuru}${kitap.no ? ` ${kitap.no}. Kitap` : ''} kapağı`} width="150" height="214" />}
@@ -58,7 +59,7 @@ const sema = {
     </div>
 
     {kitap.temalar.map((t) => (
-      <section>
+      <section id={`tema-${t.no}`} class="tema-bolum">
         <h2>{t.no}. Tema: {t.ad}</h2>
         <ul class="liste">
           {t.sayfalar.map((s) => (

@@ -33,6 +33,21 @@ const formId = `kb-${Math.random().toString(36).slice(2, 8)}`;
 </section>
 <Reklam yer="kenar" />
 <section class="kutu">
+  <h2>{sinif.ad} Kitapları</h2>
+  <div class="ic">
+    <ul class="liste">
+      {sinif.dersler.flatMap((d) => d.kitaplar.map((k) => (
+        <li>
+          <a href={kitapYolu(sinif, d, k)} aria-current={k.slug === kitap.slug && d.slug === ders.slug ? 'page' : undefined}>
+            <span>{d.ad} {k.ad}</span>
+          </a>
+        </li>
+      )))}
+      <li><a href={`/${sinif.slug}/`}><span>Tüm {sinif.ad} Dersleri</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="kutu">
   <h2>Sınıflar</h2>
   <div class="ic">
     <ul class="liste">{aktifSiniflar().map((s) => <li><a href={`/${s.slug}/`}><span>{s.ad} Kitap Cevapları</span></a></li>)}</ul>

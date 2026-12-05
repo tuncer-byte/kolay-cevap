@@ -1,15 +1,61 @@
 ---
 import Taban from '../layouts/Taban.astro';
 import Kirinti from '../components/Kirinti.astro';
-import { siniflar, mebKitaplari } from '../data/katalog';
+import { siniflar, aktifSiniflar, mebKitaplari, kitapYolu, kitapSayfalari, kitapTuru as turAd, SITE_ADI } from '../data/katalog';
+
+const aktifler = aktifSiniflar();
+const aciklama = '2026-2027 Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve MEB 1-8. sınıf ders ve çalışma kitabı cevapları. Sınıfını seç, dersini ve sayfanı bul.';
+const koleksiyonSema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '1-8. Sınıf Ders ve Çalışma Kitabı Cevapları (Maarif Modeli & MEB 2026-2027)',
+  description: aciklama,
+  url: new URL('/siniflar/', Astro.site).href,
+  inLanguage: 'tr-TR',
+  publisher: { '@type': 'Organization', name: SITE_ADI },
+};
 ---
-<Taban baslik="1-8. Sınıf Ders Kitabı Cevapları (Maarif Modeli & MEB 2026-2027)" aciklama="2026-2027 Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve MEB 1-8. sınıf ders kitabı cevapları. Sınıfını seç, dersini ve sayfanı bul." menu="kitap">
+<Taban baslik="1-8. Sınıf Ders ve Çalışma Kitabı Cevapları (Maarif Modeli & MEB 2026-2027)" aciklama={aciklama} sema={[koleksiyonSema]} menu="kitap">
   <article class="icerik">
-  <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: 'Tüm sınıflar', url: '/siniflar/' }]} />
-  <h1>1-8. Sınıf Ders Kitabı Cevapları (Maarif Modeli & MEB)</h1>
-  <p class="giris">İlkokul ve ortaokul ders kitaplarının cevaplarını sınıf sınıf ekliyoruz. 2026-2027 yılında 1, 2, 3, 5, 6 ve 7. sınıflarda <b>Türkiye Yüzyılı Maarif Modeli (yeni müfredat)</b> kitapları, 4 ve 8. sınıflarda güncel MEB kitapları yer alır.</p>
-  <div class="ders-izgara">
-    {siniflar.map((s) => <a href={`/${s.slug}/`}><span class="kapak-seridi">{mebKitaplari(s.no).filter((k, i, a) => a.findIndex((x) => x.dersSlug === k.dersSlug) === i).slice(0, 5).map((k) => <img src={k.kapak} alt={`${k.ad} kapağı`} width="150" height="214" loading="lazy" />)}</span>{s.ad}<small>{s.dersler.length ? `Hazır: ${s.dersler.map((d) => d.ad).join(', ')}` : `${mebKitaplari(s.no).length} kitap · cevaplar yakında`}</small></a>)}
-  </div>
-</article>
+    <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: 'Tüm sınıflar', url: '/siniflar/' }]} />
+    <h1>1-8. Sınıf Ders ve Çalışma Kitabı Cevapları (Maarif Modeli & MEB)</h1>
+    <p class="giris">İlkokul ve ortaokul ders ve çalışma kitaplarının cevaplarını sınıf sınıf ekliyoruz. 2026-2027 yılında 1, 2, 3, 5, 6 ve 7. sınıflarda <b>Türkiye Yüzyılı Maarif Modeli (yeni müfredat)</b> kitapları, 4 ve 8. sınıflarda güncel MEB kitapları yer alır.</p>
+    <div class="ders-izgara">
+      {siniflar.map((s) => (
+        <a href={`/${s.slug}/`}>
+          <span class="kapak-seridi">
+            {mebKitaplari(s.no).filter((k, i, a) => a.findIndex((x) => x.dersSlug === k.dersSlug) === i).slice(0, 5).map((k) => (
+              <img src={k.kapak} alt={`${k.ad} kapağı`} width="150" height="214" loading="lazy" />
+            ))}
+          </span>
+          {s.ad}
+          <small>{s.dersler.length ? `Hazır: ${s.dersler.map((d) => d.ad).join(', ')}` : `${mebKitaplari(s.no).length} kitap · cevaplar yakında`}</small>
+        </a>
+      ))}
+    </div>
+
+    {aktifler.map((s) => (
+      <section class="dizin-bolum">
+        <h2><a href={`/${s.slug}/`}>{s.ad} Ders ve Çalışma Kitabı Cevapları (2026-2027)</a></h2>
+        <ul class="kitap-dizin">
+          {s.dersler.flatMap((d) =>
+            d.kitaplar.map((k) => {
+              const yol = kitapYolu(s, d, k);
+              const sayfaSay = kitapSayfalari(k).length;
+              return (
+                <li>
+                  <div class="dizin-satir">
+                    <a class="ana-link" href={yol}>
+                      {s.ad} {k.yayinevi} {d.ad} {turAd(k)} Cevapları{k.no ? ` (${k.no}. Kitap)` : ''} {k.egitimYili}
+                    </a>
+                    <span class="sag">{sayfaSay} sayfa</span>
+                  </div>
+                </li>
+              );
+            }),
+          )}
+        </ul>
+      </section>
+    ))}
+  </article>
 </Taban>

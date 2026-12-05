@@ -3,36 +3,147 @@ import Taban from '../../layouts/Taban.astro';
 import Kirinti from '../../components/Kirinti.astro';
 import KitapKarti from '../../components/KitapKarti.astro';
 import YakindaKarti from '../../components/YakindaKarti.astro';
+import Ikon from '../../components/Ikon.astro';
 import Reklam from '../../components/Reklam.astro';
-import { siniflar, mebKitaplari, sinifDersleri, icerikKitabi, maarifSinifiMi } from '../../data/katalog';
+import {
+  siniflar,
+  mebKitaplari,
+  sinifDersleri,
+  icerikKitabi,
+  kitapYolu,
+  kitapSayfalari,
+  kitapTuru as turAd,
+  maarifSinifiMi,
+  SITE_ADI,
+} from '../../data/katalog';
 import type { Sinif } from '../../data/types';
 
 /** Kataloğunda kitap olan her sınıfın sayfası üretilir; cevabı olmayan sınıflar noindex kalır. */
 export function getStaticPaths() {
   return siniflar.filter((s) => mebKitaplari(s.no).length > 0).map((sinif) => ({ params: { sinif: sinif.slug }, props: { sinif } }));
 }
+
 const { sinif } = Astro.props as { sinif: Sinif };
 const yil = '2026-2027';
 const maarif = maarifSinifiMi(sinif.no);
-const h1 = `${sinif.ad} Ders Kitabı Cevapları ${yil}${maarif ? ' (MEB Maarif Modeli)' : ' (MEB)'}`;
-const dersler = sinifDersleri(sinif.no).map((d) => ({ ...d, kitaplar: mebKitaplari(sinif.no).filter((k) => k.dersSlug === d.slug) }));
+const h1 = `${sinif.ad} Ders ve Çalışma Kitabı Cevapları ${yil}${maarif ? ' (MEB Maarif Modeli)' : ' (MEB)'}`;
+const dersler = sinifDersleri(sinif.no).map((d) => ({
+  ...d,
+  hazirDers: sinif.dersler.find((x) => x.slug === d.slug),
+  kitaplar: mebKitaplari(sinif.no).filter((k) => k.dersSlug === d.slug),
+}));
 const hazirVar = sinif.dersler.length > 0;
-const hazirDersler = sinif.dersler.map((d) => d.ad);
+const hazirKitaplar = sinif.dersler.flatMap((ders) =>
+  ders.kitaplar.map((kitap) => {
+    const sayfalar = kitapSayfalari(kitap);
+    const soruSayisi = sayfalar.reduce((t, { sayfa }) => t + sayfa.etkinlikler.reduce((u, e) => u + e.sorular.length, 0), 0);
+    const tur = turAd(kitap);
+    const tamAd = `${sinif.ad} ${kitap.yayinevi} ${ders.ad} ${tur} Cevapları${kitap.no ? ` (${kitap.no}. Kitap)` : ''} ${yil}`;
+    return { ders, kitap, sayfalar, sayfaSayisi: sayfalar.length, soruSayisi, url: kitapYolu(sinif, ders, kitap), tamAd };
+  }),
+);
+const toplamSayfa = hazirKitaplar.reduce((t, k) => t + k.sayfaSayisi, 0);
+const toplamSoru = hazirKitaplar.reduce((t, k) => t + k.soruSayisi, 0);
+const hazirDersAdlari = sinif.dersler.map((d) => d.ad);
+const tumDersAdlari = dersler.map((d) => d.ad);
+const ilkKapak = sinif.dersler[0]?.kitaplar[0]?.kapak ?? mebKitaplari(sinif.no)[0]?.kapak;
+
 const aciklama = hazirVar
-  ? `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli ' : ''}MEB ders kitabı cevapları: ${hazirDersler.join(', ')} kitaplarının sayfa sayfa etkinlik çözümleri ve açıklamaları.`
-  : `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}MEB ders kitapları: ${dersler.map((d) => d.ad).join(', ')}. Cevaplar yakında.`;
+  ? `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli ' : ''}MEB ders ve çalışma kitabı cevapları: ${hazirDersAdlari.join(', ')} kitaplarının sayfa sayfa çözümleri (${toplamSayfa} sayfa, ${toplamSoru} soru).`
+  : `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}MEB ders ve çalışma kitapları: ${tumDersAdlari.join(', ')}. Cevaplar yakında.`;
+
+const sss = [
+  {
+    s: `${sinif.ad} ders ve çalışma kitabı cevapları hangi müfredata göre hazırlanıyor?`,
+    c: maarif
+      ? `${yil} eğitim öğretim yılında ${sinif.ad} düzeyinde uygulanan Türkiye Yüzyılı Maarif Modeli (tymm.meb.gov.tr) kapsamındaki resmî MEB ve Bakanlık onaylı ders ve çalışma kitapları esas alınır.`
+      : `${yil} eğitim öğretim yılında ${sinif.ad} düzeyinde okutulan güncel MEB ders ve çalışma kitapları sayfa numarası sırasıyla esas alınır.`,
+  },
+  {
+    s: `${sinif.ad} hangi derslerin kitap cevapları sitede yer alıyor?`,
+    c: hazirVar
+      ? `Şu anda ${hazirDersAdlari.join(', ')} derslerine ait ${hazirKitaplar.length} kitapta toplam ${toplamSayfa} sayfa ve ${toplamSoru} sorunun çözümleri yayındadır. Katalogdaki ${tumDersAdlari.join(', ')} kitapları da düzenli olarak eklenmektedir.`
+      : `${sinif.ad} kataloğunda ${tumDersAdlari.join(', ')} derslerine ait ${mebKitaplari(sinif.no).length} kitap listelenmektedir; çözümler hazırlanıp yayınlandıkça bu sayfada açılacaktır.`,
+  },
+  {
+    s: `Kitabımdaki sayfa numarasıyla sitedeki cevapları nasıl eşleştiririm?`,
+    c: `Yukarıdan dersini ve kitabını seçtikten sonra açılan sayfa numarası ızgarasından elindeki kitabın sayfa numarasına dokunabilirsin. Üstteki arama kutusuna "${sinif.no}. sınıf matematik sayfa 15" gibi yazarak da doğrudan ilgili sayfaya gidebilirsin.`,
+  },
+  {
+    s: `${sinif.ad} cevap anahtarını ödevlerde nasıl kullanmak daha verimlidir?`,
+    c: `Önce kendi çözümünü defterine ya da çalışma kitabına yapıp ardından buradaki adım adım açıklamalarla karşılaştırmak kalıcı öğrenme sağlar. Özellikle yeni nesil ve açık uçlu etkinliklerde çözüm gerekçelerini okumak yazılılara hazırlığı güçlendirir.`,
+  },
+];
+
+const sayfaUrl = new URL(`/${sinif.slug}/`, Astro.site).href;
+const koleksiyonSema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: h1,
+  description: aciklama,
+  url: sayfaUrl,
+  inLanguage: 'tr-TR',
+  educationalLevel: sinif.ad,
+  ...(maarif ? { keywords: `Türkiye Yüzyılı Maarif Modeli, Maarif Modeli, ${sinif.ad} ders kitabı cevapları, ${sinif.ad} çalışma kitabı cevapları, yeni müfredat` } : {}),
+  publisher: { '@type': 'Organization', name: SITE_ADI },
+};
+const listeSema = hazirKitaplar.length > 0
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `${sinif.ad} Cevapları Hazır Kitaplar`,
+      numberOfItems: hazirKitaplar.length,
+      itemListElement: hazirKitaplar.map((k, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: k.tamAd,
+        url: new URL(k.url, Astro.site).href,
+      })),
+    }]
+  : [];
+const sssSema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: sss.map((x) => ({
+    '@type': 'Question',
+    name: x.s,
+    acceptedAnswer: { '@type': 'Answer', text: x.c },
+  })),
+};
 ---
-<Taban baslik={h1} aciklama={aciklama} menu="kitap" aktifSinif={sinif.no} noindex={!hazirVar}>
+<Taban baslik={h1} aciklama={aciklama} sema={[koleksiyonSema, ...listeSema, sssSema]} menu="kitap" aktifSinif={sinif.no} gorsel={ilkKapak} noindex={!hazirVar}>
   <article class="icerik">
     <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Ders Kitapları', url: '/siniflar/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }]} />
     <h1>{h1}</h1>
-    <p class="giris">{yil} eğitim öğretim yılında {maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) kapsamında ' : ''}okutulan {sinif.ad} MEB ders ve çalışma kitapları. {hazirVar
-      ? 'Cevapları hazır olan kitaba dokun, sayfa numaranı seç.'
-      : 'Bu sınıfın cevaplarını hazırlıyoruz; kitaplar eklendikçe burada açılacak.'}</p>
-    <nav class="atla" aria-label="Dersler">{dersler.map((d) => <a href={`#${d.slug}`}>{d.ad}</a>)}</nav>
+    <p class="giris">
+      {yil} eğitim öğretim yılında {maarif ? <><b>Türkiye Yüzyılı Maarif Modeli (yeni müfredat)</b> kapsamında </> : ''}okutulan {sinif.ad} MEB ders ve çalışma kitapları.
+      {hazirVar
+        ? <> Şu anda <b>{hazirKitaplar.length} kitapta {toplamSayfa} sayfa ve {toplamSoru} sorunun</b> sayfa sayfa çözümü hazır; kitabına dokunup sayfa numaranı seç.</>
+        : ' Bu sınıfın cevaplarını hazırlıyoruz; kitaplar eklendikçe burada açılacak.'}
+    </p>
+
+    <nav class="atla" aria-label="Sayfa içi hızlı geçiş">
+      {dersler.map((d) => <a href={`#${d.slug}`}>{d.ad}</a>)}
+      <a href="#kitap-dizini">Kitap Dizini</a>
+      <a href="#sss">Sık Sorulan Sorular</a>
+    </nav>
+
+    <Reklam yer="ust" />
+
     {dersler.map((d) => (
       <section id={d.slug} class="ders-bolum">
-        <h2>{sinif.ad} {d.ad} Kitap Cevapları</h2>
+        <div class="bolum-bas">
+          <h2>
+            {d.hazirDers
+              ? <a href={`/${sinif.slug}/${d.hazirDers.slug}/`}>{sinif.ad} {d.ad} Kitap Cevapları</a>
+              : `${sinif.ad} ${d.ad} Kitap Cevapları`}
+          </h2>
+          {d.hazirDers && (
+            <a class="bagla-kucuk" href={`/${sinif.slug}/${d.hazirDers.slug}/`}>
+              Tüm {d.ad} kitapları <Ikon ad="sag" boyut={15} />
+            </a>
+          )}
+        </div>
         <div class="kitap-izgara">
           {d.kitaplar.map((m) => {
             const ic = icerikKitabi(m);
@@ -41,6 +152,87 @@ const aciklama = hazirVar
         </div>
       </section>
     ))}
+
+    <Reklam yer="orta" />
+
+    <section id="kitap-dizini" class="dizin-bolum">
+      <h2>{sinif.ad} Ders ve Çalışma Kitabı Cevapları Hızlı Dizin ({yil})</h2>
+      <p class="giris">
+        {sinif.ad} düzeyindeki tüm MEB ders ve çalışma kitaplarının doğrudan bağlantılarına ve tema başlıklarına aşağıdaki dizinden tek tıkla ulaşabilirsin.
+      </p>
+      <div class="dizin-agac">
+        {dersler.map((d) => (
+          <div class="dizin-grup">
+            <h3>
+              {d.hazirDers
+                ? <a href={`/${sinif.slug}/${d.hazirDers.slug}/`}>{sinif.ad} {d.ad} Ders Kitabı Cevapları</a>
+                : `${sinif.ad} ${d.ad} Ders Kitapları`}
+            </h3>
+            <ul class="kitap-dizin">
+              {d.kitaplar.map((m) => {
+                const ic = icerikKitabi(m);
+                if (!ic) {
+                  const sadeAd = m.ad.replace(`${sinif.ad} `, '');
+                  return (
+                    <li class="yakinda-satir">
+                      <span>{sinif.ad} MEB Yayınları {sadeAd} Cevapları {yil}</span>
+                      <span class="sag">Hazırlanıyor</span>
+                    </li>
+                  );
+                }
+                const yol = kitapYolu(ic.sinif, ic.ders, ic.kitap);
+                const sayfaSay = kitapSayfalari(ic.kitap).length;
+                const soruSay = kitapSayfalari(ic.kitap).reduce((t, { sayfa }) => t + sayfa.etkinlikler.reduce((u, e) => u + e.sorular.length, 0), 0);
+                const tur = turAd(ic.kitap);
+                return (
+                  <li>
+                    <div class="dizin-satir">
+                      <a class="ana-link" href={yol}>
+                        {sinif.ad} {ic.kitap.yayinevi} {ic.ders.ad} {tur} Cevapları{ic.kitap.no ? ` (${ic.kitap.no}. Kitap)` : ''} {yil}
+                      </a>
+                      <span class="sag">{sayfaSay} sayfa · {soruSay} soru</span>
+                    </div>
+                    {ic.kitap.temalar.length > 0 && (
+                      <div class="tema-baglar" aria-label={`${ic.ders.ad} temaları`}>
+                        {ic.kitap.temalar.map((t) => (
+                          <a href={`${yol}#tema-${t.no}`}>{t.no}. Tema: {t.ad}</a>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="sss" class="rehber-bolum">
+      <h2>{sinif.ad} {maarif ? 'Maarif Modeli ' : ''}Kitap Cevapları Rehberi ve Sık Sorulan Sorular</h2>
+      <p>
+        {sinif.ad} öğrencilerinin ödevlerini kontrol etmesi, konu eksiklerini fark etmesi ve yazılı sınavlara hazırlanması için
+        hazırlanan bu bölümde {tumDersAdlari.join(', ')} kitapları yer alır. Her cevap sayfası elindeki kitabın sayfa numarasıyla
+        birebir uyumludur ve etkinlik sorularının yanı sıra çözüm gerekçelerini de içerir.
+      </p>
+      <div class="sss">
+        {sss.map((x) => (
+          <details>
+            <summary>{x.s}</summary>
+            <p>{x.c}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <nav class="sinif-gecis" aria-label="Diğer sınıflar">
+      <h2>Diğer Sınıfların Kitap Cevapları</h2>
+      <div class="atla">
+        {siniflar.filter((s) => s.no !== sinif.no).map((s) => <a href={`/${s.slug}/`}>{s.ad}</a>)}
+        <a href="/siniflar/">Tüm Sınıflar</a>
+      </div>
+    </nav>
+
     <Reklam yer="alt" />
   </article>
 </Taban>

@@ -61,7 +61,8 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
     <Kirinti yollar={[
       { ad: 'Ana Sayfa', url: '/' },
       { ad: `${sinif.ad}`, url: `/${sinif.slug}/` },
-      { ad: `${ders.ad} ${kitap.ad}`, url: kitapYolu(sinif, ders, kitap) },
+      { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` },
+      { ad: kitap.ad, url: kitapYolu(sinif, ders, kitap) },
       { ad: `Sayfa ${no}`, url },
     ]} />
     <div class="kitap-bas kucuk">

@@ -4,24 +4,106 @@ import Kirinti from '../../../components/Kirinti.astro';
 import KitapKarti from '../../../components/KitapKarti.astro';
 import YakindaKarti from '../../../components/YakindaKarti.astro';
 import Reklam from '../../../components/Reklam.astro';
-import { siniflar, mebKitaplari, icerikKitabi, maarifSinifiMi } from '../../../data/katalog';
+import {
+  siniflar,
+  mebKitaplari,
+  icerikKitabi,
+  kitapYolu,
+  kitapSayfalari,
+  kitapTuru as turAd,
+  maarifSinifiMi,
+  SITE_ADI,
+} from '../../../data/katalog';
 import type { Sinif, Ders } from '../../../data/types';
 
 export function getStaticPaths() {
   return siniflar.flatMap((sinif) => sinif.dersler.map((ders) => ({ params: { sinif: sinif.slug, ders: ders.slug }, props: { sinif, ders } })));
 }
+
 const { sinif, ders } = Astro.props as { sinif: Sinif; ders: Ders };
-const yil = ders.kitaplar[0]?.egitimYili ?? '';
+const yil = ders.kitaplar[0]?.egitimYili ?? '2026-2027';
 const maarif = maarifSinifiMi(sinif.no);
-const h1 = `${sinif.ad} ${ders.ad} Ders Kitabı Cevapları ${yil}${maarif ? ' (Maarif Modeli)' : ''}`;
+const calismaVar = ders.kitaplar.some((k) => k.tur === 'calisma') || mebKitaplari(sinif.no).some((m) => m.dersSlug === ders.slug && m.tur === 'calisma');
+const baslikTur = calismaVar ? 'Ders ve Çalışma Kitabı Cevapları' : 'Ders Kitabı Cevapları';
+const h1 = `${sinif.ad} ${ders.ad} ${baslikTur} ${yil}${maarif ? ' (Maarif Modeli)' : ''}`;
 const yakinda = mebKitaplari(sinif.no).filter((m) => m.dersSlug === ders.slug && !icerikKitabi(m));
+const digerDersler = sinif.dersler.filter((d) => d.slug !== ders.slug);
+const aciklama = `${sinif.ad} ${ders.ad.toLowerCase()} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}${baslikTur.toLowerCase()} ${yil}. Kitabını seç, tema ve sayfa sayfa etkinlik çözümlerine ulaş.`;
+
+const koleksiyonSema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: h1,
+  description: aciklama,
+  url: new URL(`/${sinif.slug}/${ders.slug}/`, Astro.site).href,
+  inLanguage: 'tr-TR',
+  educationalLevel: sinif.ad,
+  ...(maarif ? { keywords: `Türkiye Yüzyılı Maarif Modeli, ${sinif.ad} ${ders.ad} cevapları, yeni müfredat` } : {}),
+  publisher: { '@type': 'Organization', name: SITE_ADI },
+};
+
+const listeSema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${sinif.ad} ${ders.ad} Kitapları`,
+  numberOfItems: ders.kitaplar.length,
+  itemListElement: ders.kitaplar.map((k, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: `${sinif.ad} ${k.yayinevi} ${ders.ad} ${turAd(k)}${k.no ? ` (${k.no}. Kitap)` : ''} Cevapları ${yil}`,
+    url: new URL(kitapYolu(sinif, ders, k), Astro.site).href,
+  })),
+};
 ---
-<Taban baslik={h1} aciklama={`${sinif.ad} ${ders.ad.toLowerCase()} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}ders ve çalışma kitabı cevapları ${yil}. Kitabını seç, sayfa sayfa etkinlik çözümlerine ulaş.`} menu="kitap" aktifSinif={sinif.no} gorsel={ders.kitaplar[0]?.kapak}>
+<Taban baslik={h1} aciklama={aciklama} sema={[koleksiyonSema, listeSema]} menu="kitap" aktifSinif={sinif.no} gorsel={ders.kitaplar[0]?.kapak}>
   <article class="icerik">
     <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }, { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` }]} />
     <h1>{h1}</h1>
     <p class="giris">{sinif.ad} {ders.ad} {maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}MEB kitaplarının sayfa sayfa cevapları aşağıda. Kitabını seç, ardından sayfanı bul.</p>
-    <div class="kitap-izgara">{ders.kitaplar.map((k) => <KitapKarti sinif={sinif} ders={ders} kitap={k} hizli={5} />)}{yakinda.map((m) => <YakindaKarti kitap={m} />)}</div>
+
+    <Reklam yer="ust" />
+
+    <div class="kitap-izgara">
+      {ders.kitaplar.map((k) => <KitapKarti sinif={sinif} ders={ders} kitap={k} hizli={5} />)}
+      {yakinda.map((m) => <YakindaKarti kitap={m} />)}
+    </div>
+
+    <section class="dizin-bolum">
+      <h2>{sinif.ad} {ders.ad} Kitapları ve Temalar ({yil})</h2>
+      <ul class="kitap-dizin">
+        {ders.kitaplar.map((k) => {
+          const yol = kitapYolu(sinif, ders, k);
+          const sayfalar = kitapSayfalari(k);
+          const soruSay = sayfalar.reduce((t, { sayfa }) => t + sayfa.etkinlikler.reduce((u, e) => u + e.sorular.length, 0), 0);
+          return (
+            <li>
+              <div class="dizin-satir">
+                <a class="ana-link" href={yol}>
+                  {sinif.ad} {k.yayinevi} {ders.ad} {turAd(k)} Cevapları{k.no ? ` (${k.no}. Kitap)` : ''} {yil}
+                </a>
+                <span class="sag">{sayfalar.length} sayfa · {soruSay} soru</span>
+              </div>
+              {k.temalar.length > 0 && (
+                <div class="tema-baglar">
+                  {k.temalar.map((t) => <a href={`${yol}#tema-${t.no}`}>{t.no}. Tema: {t.ad}</a>)}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    {digerDersler.length > 0 && (
+      <nav class="sinif-gecis" aria-label={`Diğer ${sinif.ad} dersleri`}>
+        <h2>Diğer {sinif.ad} Ders Kitabı Cevapları</h2>
+        <div class="atla">
+          {digerDersler.map((d) => <a href={`/${sinif.slug}/${d.slug}/`}>{d.ad}</a>)}
+          <a href={`/${sinif.slug}/`}>Tüm {sinif.ad} Kitapları</a>
+        </div>
+      </nav>
+    )}
+
     <Reklam yer="alt" />
   </article>
 </Taban>
