@@ -1,8 +1,8 @@
 import type { Kitap } from '../types';
-import { kuran7Tema1 } from './kuran-i-kerim7-tema1';
-import { kuran7Tema2 } from './kuran-i-kerim7-tema2';
-import { kuran7Tema3 } from './kuran-i-kerim7-tema3';
-import { kuran7Tema4 } from './kuran-i-kerim7-tema4';
+import { kuran7Tema1 } from './kk7d-t1';
+import { kuran7Tema2 } from './kk7d-t2';
+import { kuran7Tema3 } from './kk7d-t3';
+import { kuran7Tema4 } from './kk7d-t4';
 
 /**
  * 7. Sınıf Kur'an-ı Kerim Ders Kitabı (MEB, 2026).

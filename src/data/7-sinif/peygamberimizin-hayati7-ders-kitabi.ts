@@ -1,8 +1,8 @@
 import type { Kitap } from '../types';
-import { peygamberimizinHayati7Tema1 } from './peygamberimizin-hayati7-tema1';
-import { peygamberimizinHayati7Tema2 } from './peygamberimizin-hayati7-tema2';
-import { peygamberimizinHayati7Tema3 } from './peygamberimizin-hayati7-tema3';
-import { peygamberimizinHayati7Tema4 } from './peygamberimizin-hayati7-tema4';
+import { peygamberimizinHayati7Tema1 } from './ph7d-t1';
+import { peygamberimizinHayati7Tema2 } from './ph7d-t2';
+import { peygamberimizinHayati7Tema3 } from './ph7d-t3';
+import { peygamberimizinHayati7Tema4 } from './ph7d-t4';
 
 /**
  * 7. Sınıf Peygamberimizin Hayatı Ders Kitabı (MEB Yayınları, 2026-2027).

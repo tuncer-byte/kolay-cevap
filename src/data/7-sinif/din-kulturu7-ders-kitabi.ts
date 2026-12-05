@@ -1,9 +1,9 @@
 import type { Kitap } from '../types';
-import { dinKulturu7Tema1 } from './din-kulturu7-tema1';
-import { dinKulturu7Tema2 } from './din-kulturu7-tema2';
-import { dinKulturu7Tema3 } from './din-kulturu7-tema3';
-import { dinKulturu7Tema4 } from './din-kulturu7-tema4';
-import { dinKulturu7Tema5 } from './din-kulturu7-tema5';
+import { dinKulturu7Tema1 } from './dk7d-t1';
+import { dinKulturu7Tema2 } from './dk7d-t2';
+import { dinKulturu7Tema3 } from './dk7d-t3';
+import { dinKulturu7Tema4 } from './dk7d-t4';
+import { dinKulturu7Tema5 } from './dk7d-t5';
 
 /**
  * 7. Sınıf Din Kültürü ve Ahlak Bilgisi Ders Kitabı (MEB Yayınları, 2026-2027).

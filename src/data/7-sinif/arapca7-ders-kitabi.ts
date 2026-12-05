@@ -1,10 +1,10 @@
 import type { Kitap } from '../types';
-import { arapca7Tema1 } from './arapca7-tema1';
-import { arapca7Tema2 } from './arapca7-tema2';
-import { arapca7Tema3 } from './arapca7-tema3';
-import { arapca7Tema4 } from './arapca7-tema4';
-import { arapca7Tema5 } from './arapca7-tema5';
-import { arapca7Tema6 } from './arapca7-tema6';
+import { arapca7Tema1 } from './ar7d-t1';
+import { arapca7Tema2 } from './ar7d-t2';
+import { arapca7Tema3 } from './ar7d-t3';
+import { arapca7Tema4 } from './ar7d-t4';
+import { arapca7Tema5 } from './ar7d-t5';
+import { arapca7Tema6 } from './ar7d-t6';
 
 /**
  * 7. Sınıf Arapça Ders Kitabı (MEB Yayınları).

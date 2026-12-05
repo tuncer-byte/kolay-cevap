@@ -340,36 +340,11 @@ nav.ana-menu a[aria-current="page"] {
 
 /* Ana sayfa: hero */
 .hero {
-  background: #fff;
+  background: linear-gradient(115deg, #fff 0%, #f7f8fb 100%);
   border-bottom: 1px solid var(--cizgi);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -16px;
-  background: url("/hero-okul.webp") center 58% / cover no-repeat;
-  filter: blur(6px);
-  transform: scale(1.04);
-  z-index: -2;
-  pointer-events: none;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .64) 55%, rgba(255, 255, 255, .74) 100%);
-  z-index: -1;
-  pointer-events: none;
 }
 
 .hero-ic {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 48px;

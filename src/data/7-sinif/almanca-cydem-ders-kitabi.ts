@@ -1,10 +1,10 @@
 import type { Kitap } from '../types';
-import { almanca7DersTema1 } from './almanca7-ders-tema1';
-import { almanca7DersTema2 } from './almanca7-ders-tema2';
-import { almanca7DersTema3 } from './almanca7-ders-tema3';
-import { almanca7DersTema4 } from './almanca7-ders-tema4';
-import { almanca7DersTema5 } from './almanca7-ders-tema5';
-import { almanca7DersTema6 } from './almanca7-ders-tema6';
+import { almanca7DersTema1 } from './a7d-t1';
+import { almanca7DersTema2 } from './a7d-t2';
+import { almanca7DersTema3 } from './a7d-t3';
+import { almanca7DersTema4 } from './a7d-t4';
+import { almanca7DersTema5 } from './a7d-t5';
+import { almanca7DersTema6 } from './a7d-t6';
 
 /**
  * 7. Sınıf Almanca (ÇYDEM) Ders Kitabı (MEB Yayınları, 2026-2027).
