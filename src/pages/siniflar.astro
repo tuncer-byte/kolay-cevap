@@ -3,11 +3,11 @@ import Taban from '../layouts/Taban.astro';
 import Kirinti from '../components/Kirinti.astro';
 import { siniflar, mebKitaplari } from '../data/katalog';
 ---
-<Taban baslik="1-8. Sınıf Ders Kitabı Cevapları" aciklama="1, 2, 3, 4, 5, 6, 7 ve 8. sınıf ders kitabı cevapları. Sınıfını seç, dersini ve sayfanı bul." menu="kitap">
+<Taban baslik="1-8. Sınıf Ders Kitabı Cevapları (Maarif Modeli & MEB 2026-2027)" aciklama="2026-2027 Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve MEB 1-8. sınıf ders kitabı cevapları. Sınıfını seç, dersini ve sayfanı bul." menu="kitap">
   <article class="icerik">
   <Kirinti yollar={[{ ad: 'Ana sayfa', url: '/' }, { ad: 'Tüm sınıflar', url: '/siniflar/' }]} />
-  <h1>1-8. Sınıf Ders Kitabı Cevapları</h1>
-  <p class="giris">İlkokul ve ortaokul ders kitaplarının cevaplarını sınıf sınıf ekliyoruz. Her sınıfın MEB kitaplarını kapaklarıyla görebilir, cevapları hazır olanları açabilirsin.</p>
+  <h1>1-8. Sınıf Ders Kitabı Cevapları (Maarif Modeli & MEB)</h1>
+  <p class="giris">İlkokul ve ortaokul ders kitaplarının cevaplarını sınıf sınıf ekliyoruz. 2026-2027 yılında 1, 2, 3, 5, 6 ve 7. sınıflarda <b>Türkiye Yüzyılı Maarif Modeli (yeni müfredat)</b> kitapları, 4 ve 8. sınıflarda güncel MEB kitapları yer alır.</p>
   <div class="ders-izgara">
     {siniflar.map((s) => <a href={`/${s.slug}/`}><span class="kapak-seridi">{mebKitaplari(s.no).filter((k, i, a) => a.findIndex((x) => x.dersSlug === k.dersSlug) === i).slice(0, 5).map((k) => <img src={k.kapak} alt={`${k.ad} kapağı`} width="150" height="214" loading="lazy" />)}</span>{s.ad}<small>{s.dersler.length ? `Hazır: ${s.dersler.map((d) => d.ad).join(', ')}` : `${mebKitaplari(s.no).length} kitap · cevaplar yakında`}</small></a>)}
   </div>

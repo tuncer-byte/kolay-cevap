@@ -76,7 +76,7 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
   </head>
   <body>
     <a class="atla-link" href="#icerik">İçeriğe geç</a>
-    <div class="duyuru"><div class="kap"><b>2026-2027 güncel MEB kitapları</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Ders kitabı cevapları sayfa sayfa</span></div></div>
+    <div class="duyuru"><div class="kap"><b>2026-2027 Türkiye Yüzyılı Maarif Modeli</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Yeni müfredat MEB ders kitabı cevapları sayfa sayfa</span></div></div>
     <header class="ust">
       <div class="kap ust-ic">
         <a class="logo" href="/" aria-label={`${SITE_ADI} ana sayfa`}><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="487" height="120" /></a>
@@ -115,7 +115,7 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
       <div class="kap alt-izgara">
         <div class="alt-marka">
           <a class="logo" href="/"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="487" height="120" loading="lazy" /></a>
-          <p>MEB ders kitabı cevapları, sayfa numarasına göre ve açıklamalı.</p>
+          <p>Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve güncel MEB ders kitabı cevapları, sayfa numarasına göre ve açıklamalı.</p>
         </div>
         <nav aria-label="Sınıflar">
           <h2>Sınıflar</h2>
@@ -124,8 +124,9 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
         <nav aria-label="Dersler">
           <h2>Dersler</h2>
           <ul>{DERSLER.map((d) => {
-            const s = aktifSiniflar().find((x) => x.dersler.some((y) => y.slug === d.slug));
-            return <li>{s ? <a href={`/${s.slug}/${d.slug}/`}>{d.ad}</a> : <span>{d.ad} (yakında)</span>}</li>;
+            const s = aktifSiniflar().find((x) => x.dersler.some((y) => y.slug === d.slug || (d.slug === 'ingilizce' && y.slug === 'ingilizce-cydem')));
+            const hedef = s?.dersler.find((y) => y.slug === d.slug || (d.slug === 'ingilizce' && y.slug === 'ingilizce-cydem'));
+            return <li>{s && hedef ? <a href={`/${s.slug}/${hedef.slug}/`}>{d.ad}</a> : <span>{d.ad} (yakında)</span>}</li>;
           })}</ul>
         </nav>
         <nav aria-label="Kurumsal">

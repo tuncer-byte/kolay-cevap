@@ -3,7 +3,7 @@ import Taban from '../../../../layouts/Taban.astro';
 import Kirinti from '../../../../components/Kirinti.astro';
 import KitapKenar from '../../../../components/KitapKenar.astro';
 import Reklam from '../../../../components/Reklam.astro';
-import { siniflar, sayfaAraligi, sayfaYolu, kitapYolu, kitapSayfalari, kitapTuru as turAd, kitapEki as ekAd } from '../../../../data/katalog';
+import { siniflar, sayfaAraligi, sayfaYolu, kitapYolu, kitapSayfalari, kitapTuru as turAd, kitapEki as ekAd, maarifSinifiMi, SITE_ADI } from '../../../../data/katalog';
 import type { Sinif, Ders, Kitap } from '../../../../data/types';
 
 export function getStaticPaths() {
@@ -13,13 +13,25 @@ export function getStaticPaths() {
 const { sinif, ders, kitap } = Astro.props as { sinif: Sinif; ders: Ders; kitap: Kitap };
 const kitapTuru = turAd(kitap);
 const kitapEki = ekAd(kitap);
+const maarif = maarifSinifiMi(sinif.no);
 const h1 = `${sinif.ad} ${ders.ad} ${kitapTuru} Cevapları ${kitapEki}`;
-const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} cevapları ${kitapEki} ${kitap.egitimYili}. Tüm sayfaların cevapları ve açıklamalı çözümleri sayfa sayfa.`;
 const tumSayfalar = kitapSayfalari(kitap);
 const soruSayisi = tumSayfalar.reduce((t, { sayfa }) => t + sayfa.etkinlikler.reduce((u, e) => u + e.sorular.length, 0), 0);
+const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} cevapları ${kitapEki} ${kitap.egitimYili}${maarif ? ' · Türkiye Yüzyılı Maarif Modeli (yeni müfredat)' : ''}. ${tumSayfalar.length} sayfada ${soruSayisi} sorunun açıklamalı çözümü.`;
 const konuAdi = (k: string) => k.replace(/\s*\(.*?\)\s*$/, '');
+const sema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${h1} ${kitap.egitimYili}`,
+  description: aciklama,
+  url: new URL(kitapYolu(sinif, ders, kitap), Astro.site).href,
+  inLanguage: 'tr-TR',
+  ...(maarif ? { keywords: 'Türkiye Yüzyılı Maarif Modeli, Maarif Modeli, yeni müfredat, TYMM, MEB ders kitabı cevapları' } : {}),
+  about: { '@type': 'Book', name: `${sinif.ad} ${ders.ad} ${kitapTuru}${kitap.no ? ` ${kitap.no}. Kitap` : ''}`, publisher: { '@type': 'Organization', name: kitap.yayinevi }, url: kitap.resmiSayfa },
+  publisher: { '@type': 'Organization', name: SITE_ADI },
+};
 ---
-<Taban baslik={`${h1} ${kitap.egitimYili}`} aciklama={aciklama} menu="kitap" aktifSinif={sinif.no} gorsel={kitap.kapak}>
+<Taban baslik={`${h1} ${kitap.egitimYili}${maarif ? ' | Maarif Modeli' : ''}`} aciklama={aciklama} sema={[sema]} menu="kitap" aktifSinif={sinif.no} gorsel={kitap.kapak}>
   <article class="icerik">
     <Kirinti yollar={[
       { ad: 'Ana Sayfa', url: '/' },
@@ -34,8 +46,8 @@ const konuAdi = (k: string) => k.replace(/\s*\(.*?\)\s*$/, '');
       </div>
     </div>
     <p class="giris">
-      {kitap.egitimYili} eğitim öğretim yılında okutulan {sinif.ad} {ders.ad} {kitapTuru} ({kitapEki}) cevaplarını sayfa sayfa hazırlıyoruz.
-      Şu an <b>{tumSayfalar.length} sayfada {soruSayisi} sorunun</b> cevabı ve açıklaması hazır. Sayfa numarana dokun, o sayfanın bütün cevapları açılsın.
+      {kitap.egitimYili} eğitim öğretim yılında {maarif ? <><b>Türkiye Yüzyılı Maarif Modeli (yeni müfredat)</b> kapsamında </> : ''}okutulan {sinif.ad} {ders.ad} {kitapTuru} ({kitapEki}) cevaplarını tema ve sayfa sayfa hazırlıyoruz.
+      Şu an <b>{tumSayfalar.length} sayfada {soruSayisi} sorunun</b> etkinlik cevabı ve açıklaması hazır. Sayfa numarana dokun, o sayfanın bütün cevapları açılsın.
     </p>
 
     <Reklam yer="ust" />

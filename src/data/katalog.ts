@@ -34,6 +34,9 @@ export const dersIkonu = (ad: string) => DERSLER.find((d) => d.ad === ad || d.sl
 
 export const aktifSiniflar = () => siniflar.filter((s) => s.dersler.length > 0);
 
+/** 2026-2027 eğitim yılında Türkiye Yüzyılı Maarif Modeli (yeni müfredat) uygulanan sınıflar. */
+export const maarifSinifiMi = (sinifNo: number) => [1, 2, 3, 5, 6, 7].includes(sinifNo);
+
 export interface SayfaKonumu {
   sinif: Sinif;
   ders: Ders;

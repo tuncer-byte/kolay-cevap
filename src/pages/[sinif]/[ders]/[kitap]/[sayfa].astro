@@ -8,7 +8,7 @@ import KitapKenar from '../../../../components/KitapKenar.astro';
 import SayfaCubugu from '../../../../components/SayfaCubugu.astro';
 import Reklam from '../../../../components/Reklam.astro';
 import {
-  tumCevapSayfalari, sayfaAraligi, kitapYolu, sayfaYolu, sayfaHaritasi, kitapTuru as turAd, kitapEki as ekAd, SITE_ADI, type SayfaKonumu,
+  tumCevapSayfalari, sayfaAraligi, kitapYolu, sayfaYolu, sayfaHaritasi, kitapTuru as turAd, kitapEki as ekAd, maarifSinifiMi, SITE_ADI, type SayfaKonumu,
 } from '../../../../data/katalog';
 
 export function getStaticPaths() {
@@ -22,10 +22,11 @@ const { sinif, ders, kitap, tema, sayfa, onceki, sonraki } = Astro.props as Sayf
 const no = sayfaAraligi(sayfa);
 const kitapTuru = turAd(kitap);
 const kitapEki = ekAd(kitap);
+const maarif = maarifSinifiMi(sinif.no);
 const h1 = `${sinif.ad} ${ders.ad} ${kitapTuru} Cevapları ${kitapEki} Sayfa ${no}`;
-const baslik = `${sinif.ad} ${ders.ad} ${kitapTuru} Sayfa ${no} Cevapları ${kitap.egitimYili}${kitap.no ? ` (${kitap.no}. Kitap)` : ''}`;
+const baslik = `${sinif.ad} ${ders.ad} ${kitapTuru} Sayfa ${no} Cevapları ${kitap.egitimYili}${kitap.no ? ` (${kitap.no}. Kitap)` : ''}${maarif ? ' · Maarif Modeli' : ''}`;
 const soruSayisi = sayfa.etkinlikler.reduce((t, e) => t + e.sorular.length, 0);
-const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} sayfa ${no} cevapları (${kitapEki}, ${kitap.egitimYili}): ${sayfa.konu}. ${soruSayisi} sorunun cevabı ve açıklaması.`;
+const aciklama = `${sinif.ad} ${ders.ad} ${kitapTuru.toLowerCase()} sayfa ${no} cevapları (${maarif ? 'Maarif Modeli, ' : ''}${kitapEki}, ${kitap.egitimYili}): ${sayfa.konu}. ${soruSayisi} sorunun etkinlik cevabı ve açıklaması.`;
 const url = sayfaYolu(sinif, ders, kitap, sayfa);
 const tarihTR = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 const ortaReklamSonrasi = Math.floor((sayfa.etkinlikler.length - 1) / 2);
@@ -38,6 +39,15 @@ const sema = {
   inLanguage: 'tr-TR',
   learningResourceType: 'Cevap anahtarı',
   educationalLevel: sinif.ad,
+  ...(maarif ? {
+    educationalAlignment: {
+      '@type': 'AlignmentObject',
+      alignmentType: 'educationalFramework',
+      targetName: 'Türkiye Yüzyılı Maarif Modeli',
+      targetUrl: 'https://tymm.meb.gov.tr',
+    },
+    keywords: `Türkiye Yüzyılı Maarif Modeli, Maarif Modeli, yeni müfredat, ${sinif.ad} ${ders.ad} sayfa ${no} cevapları, ${tema.ad}`,
+  } : {}),
   about: { '@type': 'Thing', name: `${ders.ad}: ${sayfa.konu}` },
   isBasedOn: { '@type': 'Book', name: `${sinif.ad} ${ders.ad} ${kitapTuru}${kitap.no ? ` ${kitap.no}. Kitap` : ''}`, ...(kitap.kapak ? { image: new URL(kitap.kapak, Astro.site).href } : {}), publisher: { '@type': 'Organization', name: kitap.yayinevi }, url: kitap.resmiSayfa },
   dateModified: sayfa.guncelleme,
@@ -59,7 +69,7 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
       <div>
         <h1>{h1}</h1>
     <p class="kunye">
-      <span>{tema.no}. Tema: {tema.ad}</span> · <span>{kitap.egitimYili}</span> · <span>Güncelleme: {tarihTR(sayfa.guncelleme)}</span>
+      <span>{tema.no}. Tema: {tema.ad}</span> · {maarif && <><span>Maarif Modeli</span> · </>}<span>{kitap.egitimYili}</span> · <span>Güncelleme: {tarihTR(sayfa.guncelleme)}</span>
     </p>
       </div>
     </div>

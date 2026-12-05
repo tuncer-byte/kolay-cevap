@@ -4,7 +4,7 @@ import Kirinti from '../../components/Kirinti.astro';
 import KitapKarti from '../../components/KitapKarti.astro';
 import YakindaKarti from '../../components/YakindaKarti.astro';
 import Reklam from '../../components/Reklam.astro';
-import { siniflar, mebKitaplari, sinifDersleri, icerikKitabi } from '../../data/katalog';
+import { siniflar, mebKitaplari, sinifDersleri, icerikKitabi, maarifSinifiMi } from '../../data/katalog';
 import type { Sinif } from '../../data/types';
 
 /** Kataloğunda kitap olan her sınıfın sayfası üretilir; cevabı olmayan sınıflar noindex kalır. */
@@ -13,19 +13,20 @@ export function getStaticPaths() {
 }
 const { sinif } = Astro.props as { sinif: Sinif };
 const yil = '2026-2027';
-const h1 = `${sinif.ad} Ders Kitabı Cevapları ${yil} (MEB)`;
+const maarif = maarifSinifiMi(sinif.no);
+const h1 = `${sinif.ad} Ders Kitabı Cevapları ${yil}${maarif ? ' (MEB Maarif Modeli)' : ' (MEB)'}`;
 const dersler = sinifDersleri(sinif.no).map((d) => ({ ...d, kitaplar: mebKitaplari(sinif.no).filter((k) => k.dersSlug === d.slug) }));
 const hazirVar = sinif.dersler.length > 0;
 const hazirDersler = sinif.dersler.map((d) => d.ad);
 const aciklama = hazirVar
-  ? `${yil} ${sinif.ad} MEB ders kitabı cevapları: ${hazirDersler.join(', ')} kitaplarının sayfa sayfa cevapları ve açıklamaları.`
-  : `${yil} ${sinif.ad} MEB ders kitapları: ${dersler.map((d) => d.ad).join(', ')}. Cevaplar yakında.`;
+  ? `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli ' : ''}MEB ders kitabı cevapları: ${hazirDersler.join(', ')} kitaplarının sayfa sayfa etkinlik çözümleri ve açıklamaları.`
+  : `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}MEB ders kitapları: ${dersler.map((d) => d.ad).join(', ')}. Cevaplar yakında.`;
 ---
 <Taban baslik={h1} aciklama={aciklama} menu="kitap" aktifSinif={sinif.no} noindex={!hazirVar}>
   <article class="icerik">
     <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Ders Kitapları', url: '/siniflar/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }]} />
     <h1>{h1}</h1>
-    <p class="giris">{yil} eğitim öğretim yılında okutulan {sinif.ad} MEB ders kitapları. {hazirVar
+    <p class="giris">{yil} eğitim öğretim yılında {maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) kapsamında ' : ''}okutulan {sinif.ad} MEB ders ve çalışma kitapları. {hazirVar
       ? 'Cevapları hazır olan kitaba dokun, sayfa numaranı seç.'
       : 'Bu sınıfın cevaplarını hazırlıyoruz; kitaplar eklendikçe burada açılacak.'}</p>
     <nav class="atla" aria-label="Dersler">{dersler.map((d) => <a href={`#${d.slug}`}>{d.ad}</a>)}</nav>

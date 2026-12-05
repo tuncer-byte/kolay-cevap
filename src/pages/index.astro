@@ -14,20 +14,20 @@ const kitapAdi = (k: (typeof son)[number]) => `${k.kitap.yayinevi} ${k.ders.ad} 
 const kitaplar = aktifSiniflar().flatMap((s) => s.dersler.flatMap((d) => d.kitaplar.map((k) => ({ s, d, k }))));
 const sss = [
   { s: 'Ders kitabı cevaplarına nasıl ulaşırım?', c: 'Hızlı Cevap Bul kutusundan sınıfını, dersini ve kitabını seçip sayfa numarasını yaz. Üstteki arama kutusuna "7. sınıf matematik sayfa 45" gibi yazarak da doğrudan sayfaya gidebilirsin.' },
-  { s: 'Cevaplar hangi kitaplara göre hazırlanıyor?', c: 'Okullarda okutulan güncel MEB ders kitaplarına göre hazırlıyoruz. Her sayfada kitabın eğitim yılı ve son güncelleme tarihi yazar.' },
-  { s: 'Sayfa numaraları kitabımla aynı mı?', c: 'Evet. Cevaplar kitabın sayfa numaralarına göre sıralanmıştır; her kitap sayfasının cevabı ayrı bir sayfadadır.' },
-  { s: 'Cevaplar ücretsiz mi?', c: 'Evet, sitedeki tüm cevaplar ücretsizdir ve üyelik gerekmez.' },
+  { s: 'Cevaplar Türkiye Yüzyılı Maarif Modeli (yeni müfredat) kitaplarına göre mi hazırlanıyor?', c: 'Evet. 2026-2027 eğitim öğretim yılında 1, 2, 3, 5, 6 ve 7. sınıflarda uygulanan Türkiye Yüzyılı Maarif Modeli (tymm.meb.gov.tr) kitapları ve tüm sınıflardaki güncel MEB ders kitapları esas alınır. Tema bazlı etkinlikler ve açık uçlu sorular sayfa sayfa çözülür.' },
+  { s: 'Sayfa numaraları kitabımla aynı mı?', c: 'Evet. Cevaplar yeni müfredat kitabının sayfa numaralarına göre sıralanmıştır; her kitap sayfasının etkinlik ve değerlendirme çözümleri ayrı bir sayfadadır.' },
+  { s: 'Cevaplar ücretsiz mi?', c: 'Evet, sitedeki tüm ders ve çalışma kitabı cevapları ücretsizdir ve üyelik gerekmez.' },
   { s: 'Bir cevap hatalıysa ne yapmalıyım?', c: 'Cevap sayfasının altındaki "Bize yaz" bağlantısından bildirebilirsin. Düzelttiğimiz hataları düzeltme kaydında listeliyoruz.' },
 ];
 const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
 ---
-<Taban baslik={`MEB Ders Kitabı Cevapları 2026-2027: Sayfa Sayfa (1-8. Sınıf) | ${SITE_ADI}`} aciklama="1-8. sınıf MEB ders kitabı cevapları 2026-2027. Sınıfını, dersini ve sayfa numarasını seç; ders kitabı sayfa cevaplarına hemen ulaş." menu="anasayfa" sema={[sssSema]} serit={false}>
+<Taban baslik={`MEB Ders Kitabı Cevapları 2026-2027: Maarif Modeli (1-8. Sınıf) | ${SITE_ADI}`} aciklama="2026-2027 Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve MEB ders kitabı cevapları. 1-8. sınıf sayfa sayfa etkinlik çözümleri ve açıklamaları." menu="anasayfa" sema={[sssSema]} serit={false}>
   <section slot="ust" class="hero">
     <div class="kap hero-ic">
       <div class="hero-metin">
-        <span class="ust-etiket">MEB ders kitabı cevapları · 2026-2027</span>
+        <span class="ust-etiket">Türkiye Yüzyılı Maarif Modeli · 2026-2027 Yeni Müfredat</span>
         <h1>Ders kitabı cevapları, <span>sayfa sayfa</span></h1>
-        <p>Sınıfını ve dersini seç, kitabındaki sayfa numarasını yaz; o sayfanın bütün cevapları açılsın.</p>
+        <p>Sınıfını ve dersini seç, MEB yeni müfredat kitabındaki sayfa numarasını yaz; o sayfanın bütün etkinlik cevapları açılsın.</p>
         <form class="hero-ara" action="/ara/" method="get" role="search">
           <Ikon ad="ara" boyut={20} />
           <label class="gizli-etiket" for="hero-q">Kitap veya sayfa ara</label>
@@ -124,7 +124,7 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     <div>
       <span class="ust-etiket sari">{SITE_ADI} hakkında</span>
       <h2>Ödevini yaptıktan sonra cevaplarını buradan kontrol et</h2>
-      <p>Cevaplar okullarda okutulan güncel MEB ders kitaplarına göre, kitabın sayfa numaraları esas alınarak hazırlanır. Her soruda kısa bir açıklama da bulursun.</p>
+      <p>Cevaplar <strong>Türkiye Yüzyılı Maarif Modeli (yeni müfredat)</strong> ve okullarda okutulan güncel MEB ders kitaplarına göre sayfa numarası esas alınarak hazırlanır. Beceri temelli etkinliklerde ve açık uçlu sorularda adım adım açıklamalar bulursun.</p>
     </div>
     <div class="sss">
       <h2>Sık sorulan sorular</h2>
