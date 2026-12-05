@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Ikon from '../components/Ikon.astro';
+import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { SITE_ADI, siniflar, aktifSiniflar, DERSLER } from '../data/katalog';
 
@@ -146,6 +147,7 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
         <p>© {yil} {SITE_ADI}</p>
       </div>
     </footer>
+    <Analytics />
     <SpeedInsights />
   </body>
 </html>
