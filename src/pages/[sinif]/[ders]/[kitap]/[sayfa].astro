@@ -45,7 +45,7 @@ const sema = {
 const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s), no: sayfaAraligi(s) } : undefined);
 ---
 <Taban baslik={baslik} aciklama={aciklama} sema={[sema]} ogTur="article" menu="kitap" aktifSinif={sinif.no}>
-  <article class="icerik cevap-sayfasi" id="cevaplar">
+  <article class="icerik cevap-sayfasi">
     <Kirinti yollar={[
       { ad: 'Ana Sayfa', url: '/' },
       { ad: `${sinif.ad}`, url: `/${sinif.slug}/` },
@@ -61,11 +61,7 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
 
     <p class="giris">{sayfa.giris}</p>
 
-    <div class="arac-cubugu">
-      <span class="soru-sayisi"><b>{soruSayisi}</b> soru · {sayfa.etkinlikler.length} etkinlik</span>
-      <button type="button" class="dugme ikincil" id="dene-dugme" aria-pressed="false">Önce kendim çözeceğim: cevapları gizle</button>
-    </div>
-    <p class="dene-bilgi" hidden>Cevaplar gizli. Soruyu çözdükten sonra <b>Cevabı göster</b> düğmesiyle kontrol et.</p>
+    <p class="soru-sayisi">Bu sayfada <b>{soruSayisi} sorunun</b> cevabı var.</p>
 
     {sayfa.etkinlikler.length > 1 && (
       <nav class="atla" aria-label="Bu sayfadaki etkinlikler">
@@ -75,7 +71,7 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
 
     {sayfa.konuOzeti && (
       <aside class="ozet">
-        <strong>Bu sayfada ne öğreniyoruz?</strong>
+        <strong>Konu özeti</strong>
         <ul>{sayfa.konuOzeti.map((m) => <li>{m}</li>)}</ul>
       </aside>
     )}
@@ -90,13 +86,12 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
           {e.sorular.map((s) => (
             <div class="soru">
               <p class="soru-metin">{s.no !== '-' && <span class="soru-no">{s.no}</span>}<span>{s.soru}</span></p>
-              <button type="button" class="goster" hidden>Cevabı göster</button>
               <div class="cevap-govde">
                 <b class="cevap-etiket">Cevap</b>
                 <div class="cevap" set:html={s.cevap} />
                 {s.cizim && <SayiDogrusu cizim={s.cizim} />}
-                {s.aciklama && <div class="aciklama"><b>Neden böyle? </b><span set:html={s.aciklama} /></div>}
-                {s.ornekCevap && <div class="not">Açık uçlu soru: burada örnek bir cevap var. Senin kendi örneklerin de doğru olabilir.</div>}
+                {s.aciklama && <div class="aciklama"><b>Açıklama: </b><span set:html={s.aciklama} /></div>}
+                {s.ornekCevap && <div class="not">Açık uçlu soru: örnek cevap verilmiştir; farklı cevaplar da doğru olabilir.</div>}
               </div>
             </div>
           ))}
@@ -126,29 +121,3 @@ const yol = (s?: typeof onceki) => (s ? { url: sayfaYolu(sinif, ders, kitap, s),
   <KitapKenar slot="kenar" sinif={sinif} ders={ders} kitap={kitap} aktif={sayfa.slug} />
 </Taban>
 
-<script is:inline>
-  (() => {
-    const kok = document.getElementById('cevaplar');
-    const dugme = document.getElementById('dene-dugme');
-    const bilgi = document.querySelector('.dene-bilgi');
-    const ayarla = (gizli) => {
-      kok.classList.toggle('dene-modu', gizli);
-      kok.querySelectorAll('.soru').forEach((s) => s.classList.remove('acik'));
-      kok.querySelectorAll('.goster').forEach((b) => (b.hidden = !gizli));
-      bilgi.hidden = !gizli;
-      dugme.setAttribute('aria-pressed', String(gizli));
-      dugme.textContent = gizli ? 'Tüm cevapları göster' : 'Önce kendim çözeceğim: cevapları gizle';
-      try { localStorage.setItem('deneModu', gizli ? '1' : '0'); } catch {}
-    };
-    dugme.addEventListener('click', () => ayarla(!kok.classList.contains('dene-modu')));
-    kok.addEventListener('click', (e) => {
-      const b = e.target.closest('.goster');
-      if (!b) return;
-      b.closest('.soru').classList.add('acik');
-      b.hidden = true;
-    });
-    let kayitli = null;
-    try { kayitli = localStorage.getItem('deneModu'); } catch {}
-    if (kayitli === '1') ayarla(true);
-  })();
-</script>

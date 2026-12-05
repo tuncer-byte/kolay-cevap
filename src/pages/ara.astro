@@ -1,0 +1,60 @@
+---
+import Taban from '../layouts/Taban.astro';
+---
+<Taban baslik="Ders kitabı cevabı ara" aciklama="Sınıf, ders ve sayfa numarasıyla ders kitabı cevabı arayın." noindex>
+  <article class="icerik">
+    <h1>Ders kitabı cevabı ara</h1>
+    <form class="hero-ara acik" action="/ara/" method="get" role="search">
+      <label class="gizli-etiket" for="ara-q">Kitap, ders veya sayfa ara</label>
+      <input id="ara-q" name="q" type="search" placeholder="Ör. 7. sınıf matematik sayfa 45" />
+      <button class="dugme" type="submit">ARA</button>
+    </form>
+    <p class="kirinti" id="ara-durum" role="status">Sınıf, ders ve sayfa numarasını yazın.</p>
+    <ul class="liste" id="ara-sonuc"></ul>
+  </article>
+</Taban>
+
+<script is:inline>
+  (async () => {
+    const q = new URLSearchParams(location.search).get('q') || '';
+    const kutu = document.getElementById('ara-q');
+    kutu.value = q;
+    if (!q.trim()) return;
+    const durum = document.getElementById('ara-durum');
+    const liste = document.getElementById('ara-sonuc');
+    const norm = (s) => s.toLocaleLowerCase('tr-TR').replace(/[ıİ]/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, ' ').trim();
+    const kelimeler = norm(q).split(' ');
+    let sinif = null, sayfa = null, kitapNo = null; const sozler = [];
+    kelimeler.forEach((k, i) => {
+      const sonraki = kelimeler[i + 1] || '';
+      if (/^\d+$/.test(k)) {
+        if (/^sinif/.test(sonraki) && +k >= 1 && +k <= 8) sinif = +k;
+        else if (/^kitap/.test(sonraki) && +k <= 3) kitapNo = +k;
+        else if (/^(sayfa|s)$/.test(kelimeler[i - 1] || '') || sayfa === null) sayfa = +k;
+      } else if (!/^(sinif|sayfa|s|cevap|cevaplari|cevaplar|ders|kitabi|kitap|meb|yayinlari|sinifi)$/.test(k)) sozler.push(k);
+    });
+    // "7 matematik 45" gibi: ilk sayı 1-8 ise ve başka sayı da varsa sınıf kabul et
+    const sayilar = kelimeler.filter((k) => /^\d+$/.test(k)).map(Number);
+    if (sinif === null && sayilar.length >= 2 && sayilar[0] <= 8) { sinif = sayilar[0]; sayfa = sayilar[sayilar.length - 1]; }
+    const kitaplar = await (await fetch('/arama.json')).json();
+    const uyan = kitaplar.filter((k) => (sinif === null || k.sinif === sinif) && (kitapNo === null || k.no === kitapNo) &&
+      sozler.every((s) => norm(`${k.ad} ${k.yayinevi}`).includes(s.slice(0, 4))));
+    const satir = (url, metin, sag) => `<li><a href="${url}"><span>${metin}</span>${sag ? `<span class="sag">${sag}</span>` : ''}</a></li>`;
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    if (sayfa !== null) {
+      const bulunan = uyan.filter((k) => k.sayfalar[sayfa]);
+      if (bulunan.length === 1) { location.replace(bulunan[0].sayfalar[sayfa][0]); return; }
+      if (bulunan.length > 1) {
+        durum.textContent = `Sayfa ${sayfa} için ${bulunan.length} kitap bulundu:`;
+        liste.innerHTML = bulunan.map((k) => satir(k.sayfalar[sayfa][0], `${esc(k.ad)} Sayfa ${sayfa}`, esc(k.sayfalar[sayfa][1]))).join('');
+        return;
+      }
+    }
+    if (uyan.length) {
+      durum.textContent = sayfa !== null ? `Sayfa ${sayfa} için henüz cevap yok. Hazır kitaplar:` : `${uyan.length} kitap bulundu:`;
+      liste.innerHTML = uyan.map((k) => satir(k.url, esc(k.ad), `${Object.keys(k.sayfalar).length} sayfa`)).join('');
+    } else {
+      durum.innerHTML = 'Bu aramaya uygun kitap henüz eklenmedi. <a href="/siniflar/">Tüm ders kitaplarına bak</a>.';
+    }
+  })();
+</script>

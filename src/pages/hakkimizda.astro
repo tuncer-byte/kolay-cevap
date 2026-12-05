@@ -2,7 +2,7 @@
 import Taban from '../layouts/Taban.astro';
 import { SITE_ADI } from '../data/katalog';
 ---
-<Taban baslik="Hakkımızda" aciklama={`${SITE_ADI} nedir, cevapları nasıl hazırlıyoruz ve nasıl kontrol ediyoruz?`} menu="hakkimizda">
+<Taban baslik="Hakkımızda" aciklama={`${SITE_ADI} nedir, cevapları nasıl hazırlıyoruz ve nasıl kontrol ediyoruz?`}>
   <article class="icerik">
   <h1>Hakkımızda</h1>
   <p>{SITE_ADI}, 1-8. sınıf öğrencilerinin ve velilerin ders kitabındaki sorulara sayfa numarasıyla hızlıca ulaşması için hazırlanan bağımsız bir eğitim sitesidir.</p>
@@ -14,7 +14,7 @@ import { SITE_ADI } from '../data/katalog';
     <li>Bir sayfa öğretmen kontrolünden geçtiğinde, sayfanın altında öğretmenin adı ve kontrol tarihi yazar. Henüz kontrol edilmemiş sayfalarda bu açıkça belirtilir.</li>
   </ul>
   <h2>Amacımız</h2>
-  <p>Ödevi kopyalatmak değil, takıldığın yerde doğru yolu göstermek. Bu yüzden her cevabın yanında nasıl bulunduğunu anlatıyoruz. İstersen cevap sayfasındaki "Cevapları gizle" düğmesiyle önce kendin çözüp sonra kontrol edebilirsin. Ayrıntılar için <a href="/nasil-kullanilir/">Nasıl kullanılır?</a> sayfasına bak.</p>
+  <p>Ders kitabındaki bir sayfanın cevabını arayan herkesin, sınıf, ders ve sayfa numarasıyla doğru cevaba tek tıkla ulaşmasını sağlamak. Her kitap sayfasının cevapları ayrı bir sayfada, kısa açıklamalarıyla birlikte yer alır.</p>
   <p class="uyari">{SITE_ADI}, Millî Eğitim Bakanlığı ile bağlantılı değildir. Ders kitaplarının telif hakları sahiplerine aittir.</p>
 </article>
 </Taban>

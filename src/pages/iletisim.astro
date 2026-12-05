@@ -3,7 +3,7 @@ import Taban from '../layouts/Taban.astro';
 /** Vercel'de PUBLIC_ILETISIM_EPOSTA tanımlanmazsa sahte adres yerine "yakında" notu gösterilir. */
 const eposta = import.meta.env.PUBLIC_ILETISIM_EPOSTA;
 ---
-<Taban baslik="İletişim ve hata bildirimi" aciklama="Bir cevapta hata mı buldunuz? Bize bildirin.">
+<Taban baslik="İletişim ve hata bildirimi" aciklama="Bir cevapta hata mı buldunuz? Bize bildirin." menu="iletisim">
   <article class="icerik">
   <h1>İletişim ve hata bildirimi</h1>
   <p>Bir cevapta hata bulduysan ya da kitabının farklı bir baskısında sayfa numaraları uyuşmuyorsa bize yaz. Hangi sınıf, ders, kitap ve sayfa olduğunu belirtirsen hemen bakarız.</p>

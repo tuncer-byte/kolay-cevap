@@ -1,7 +1,8 @@
 ---
 import Taban from '../../layouts/Taban.astro';
 import Kirinti from '../../components/Kirinti.astro';
-import { aktifSiniflar, kitapYolu, kitapSayfalari, kitapTuru, kitapEki } from '../../data/katalog';
+import KitapKarti from '../../components/KitapKarti.astro';
+import { aktifSiniflar, DERSLER } from '../../data/katalog';
 import type { Sinif } from '../../data/types';
 
 export function getStaticPaths() {
@@ -9,27 +10,20 @@ export function getStaticPaths() {
 }
 const { sinif } = Astro.props as { sinif: Sinif };
 const yil = sinif.dersler[0]?.kitaplar[0]?.egitimYili ?? '';
-const h1 = `${sinif.ad} Ders ve Çalışma Kitabı Cevapları ${yil}`;
-const yakinda = ['Türkçe', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce', 'Din Kültürü ve Ahlak Bilgisi'].filter((d) => !sinif.dersler.some((x) => x.ad === d));
+const h1 = `${sinif.ad} Ders Kitabı Cevapları ${yil} (MEB)`;
+const yakinda = DERSLER.filter((d) => !sinif.dersler.some((x) => x.ad === d.ad)).map((d) => d.ad);
 ---
-<Taban baslik={h1} aciklama={`${yil} ${sinif.ad} ders ve çalışma kitabı cevapları. ${sinif.dersler.map((d) => d.ad).join(', ')} kitaplarının sayfa sayfa açıklamalı cevapları.`} menu="kitap" aktifSinif={sinif.no}>
+<Taban baslik={h1} aciklama={`${yil} ${sinif.ad} MEB ders kitabı ve çalışma kitabı cevapları. ${sinif.dersler.map((d) => d.ad).join(', ')} kitaplarının sayfa sayfa cevapları.`} menu="kitap" aktifSinif={sinif.no}>
   <article class="icerik">
+    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Ders Kitapları', url: '/siniflar/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }]} />
     <h1>{h1}</h1>
-    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Ders Kitabı Cevapları', url: '/siniflar/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }]} />
-    <p class="giris">
-      {yil} eğitim öğretim yılında {sinif.ad.toLowerCase()} öğrencileri için ders ve çalışma kitabı cevaplarını tek sayfada topladık.
-      Her kitabın cevapları sayfa sayfa hazırlandı ve her cevabın altında kısa bir açıklama var. Aşağıdan istediğin kitabın bağlantısına tıkla.
-    </p>
+    <p class="giris">{yil} eğitim öğretim yılında okutulan {sinif.ad} MEB ders kitaplarının cevapları sayfa sayfa. Kitabını seç, sayfa numarasına dokun.</p>
     {sinif.dersler.map((d) => (
       <section>
-        <h2>{sinif.ad} {d.ad} Kitap Cevapları</h2>
-        <ul class="liste">
-          {d.kitaplar.map((k) => (
-            <li><a href={kitapYolu(sinif, d, k)}><span>{sinif.ad} {d.ad} {kitapTuru(k)} Cevapları {kitapEki(k)} {k.egitimYili}</span><span class="sag">{kitapSayfalari(k).length} sayfa</span></a></li>
-          ))}
-        </ul>
+        <h2>{sinif.ad} {d.ad} Ders Kitabı Cevapları</h2>
+        <div class="kitap-izgara">{d.kitaplar.map((k) => <KitapKarti sinif={sinif} ders={d} kitap={k} hizli={5} />)}</div>
       </section>
     ))}
-    {yakinda.length > 0 && <p class="kirinti" style="margin-top:18px">Yakında: {yakinda.join(', ')}.</p>}
+    {yakinda.length > 0 && <p class="kirinti" style="margin-top:18px">Yakında: {yakinda.map((d) => `${sinif.ad} ${d}`).join(', ')}.</p>}
   </article>
 </Taban>

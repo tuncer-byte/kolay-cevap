@@ -12,6 +12,17 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
   dersler: no === 7 ? [{ slug: 'matematik', ad: 'Matematik', kitaplar: [matematik7Kitap1] }] : [],
 }));
 
+/** Sitede listelenen dersler (içeriği olmayanlar "yakında" görünür). */
+export const DERSLER = [
+  { ad: 'Matematik', slug: 'matematik', ikon: '🔢' },
+  { ad: 'Türkçe', slug: 'turkce', ikon: '📖' },
+  { ad: 'Fen Bilimleri', slug: 'fen-bilimleri', ikon: '🔬' },
+  { ad: 'Sosyal Bilgiler', slug: 'sosyal-bilgiler', ikon: '🌍' },
+  { ad: 'İngilizce', slug: 'ingilizce', ikon: '💬' },
+  { ad: 'Din Kültürü', slug: 'din-kulturu', ikon: '🕌' },
+];
+export const dersIkonu = (ad: string) => DERSLER.find((d) => d.ad === ad || d.slug === ad)?.ikon ?? '📘';
+
 export const aktifSiniflar = () => siniflar.filter((s) => s.dersler.length > 0);
 
 export interface SayfaKonumu {
