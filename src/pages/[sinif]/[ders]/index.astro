@@ -3,6 +3,7 @@ import Taban from '../../../layouts/Taban.astro';
 import Kirinti from '../../../components/Kirinti.astro';
 import KitapKarti from '../../../components/KitapKarti.astro';
 import YakindaKarti from '../../../components/YakindaKarti.astro';
+import Reklam from '../../../components/Reklam.astro';
 import { siniflar, mebKitaplari, icerikKitabi } from '../../../data/katalog';
 import type { Sinif, Ders } from '../../../data/types';
 
@@ -20,5 +21,6 @@ const yakinda = mebKitaplari(sinif.no).filter((m) => m.dersSlug === ders.slug &&
     <h1>{h1}</h1>
     <p class="giris">{sinif.ad} {ders.ad} MEB kitaplarının cevapları aşağıda. Kitabını seç, ardından sayfanı bul.</p>
     <div class="kitap-izgara">{ders.kitaplar.map((k) => <KitapKarti sinif={sinif} ders={ders} kitap={k} hizli={5} />)}{yakinda.map((m) => <YakindaKarti kitap={m} />)}</div>
+    <Reklam yer="alt" />
   </article>
 </Taban>

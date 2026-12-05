@@ -1,6 +1,7 @@
 ---
 import { kitapSayfalari, sayfaYolu, kitapYolu, aktifSiniflar, sayfaHaritasi } from '../data/katalog';
 import type { Sinif, Ders, Kitap } from '../data/types';
+import Reklam from './Reklam.astro';
 interface Props { sinif: Sinif; ders: Ders; kitap: Kitap; aktif?: string }
 const { sinif, ders, kitap, aktif } = Astro.props;
 const sayfalar = kitapSayfalari(kitap).map(({ sayfa }) => ({ n: sayfa.sayfalar[0], url: sayfaYolu(sinif, ders, kitap, sayfa), slug: sayfa.slug }));
@@ -30,6 +31,7 @@ const formId = `kb-${Math.random().toString(36).slice(2, 8)}`;
     </div>
   </div>
 </section>
+<Reklam yer="kenar" />
 <section class="kutu">
   <h2>Sınıflar</h2>
   <div class="ic">

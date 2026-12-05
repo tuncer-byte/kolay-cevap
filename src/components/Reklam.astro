@@ -3,13 +3,14 @@
  * AdSense reklam alanı. PUBLIC_ADSENSE_CLIENT ve ilgili slot değişkeni tanımlı değilse hiçbir şey basmaz
  * (geliştirmede ve AdSense onayından önce sayfada boş kutu görünmez).
  */
-interface Props { yer: 'ust' | 'orta' | 'alt' }
+interface Props { yer: 'ust' | 'orta' | 'alt' | 'kenar' }
 const { yer } = Astro.props;
-const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-2804095767042499';
 const slotlar = {
   ust: import.meta.env.PUBLIC_ADSENSE_SLOT_UST,
   orta: import.meta.env.PUBLIC_ADSENSE_SLOT_ORTA,
   alt: import.meta.env.PUBLIC_ADSENSE_SLOT_ALT,
+  kenar: import.meta.env.PUBLIC_ADSENSE_SLOT_KENAR,
 };
 const slot = slotlar[yer];
 ---

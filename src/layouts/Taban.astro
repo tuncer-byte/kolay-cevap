@@ -22,7 +22,7 @@ const { baslik, aciklama, sema = [], noindex = false, ogTur = 'website', gorsel,
 const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
 const ogGorsel = new URL(gorsel ?? '/og.png', Astro.site).href;
-const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-2804095767042499';
 // Arama konsolu doğrulama kodları (Vercel ortam değişkeni; tanımlı değilse etiket basılmaz).
 const dogrulama = [
   ['google-site-verification', import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION],

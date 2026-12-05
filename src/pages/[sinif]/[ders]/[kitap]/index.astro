@@ -2,6 +2,7 @@
 import Taban from '../../../../layouts/Taban.astro';
 import Kirinti from '../../../../components/Kirinti.astro';
 import KitapKenar from '../../../../components/KitapKenar.astro';
+import Reklam from '../../../../components/Reklam.astro';
 import { siniflar, sayfaAraligi, sayfaYolu, kitapYolu, kitapSayfalari, kitapTuru as turAd, kitapEki as ekAd } from '../../../../data/katalog';
 import type { Sinif, Ders, Kitap } from '../../../../data/types';
 
@@ -37,6 +38,8 @@ const konuAdi = (k: string) => k.replace(/\s*\(.*?\)\s*$/, '');
       Şu an <b>{tumSayfalar.length} sayfada {soruSayisi} sorunun</b> cevabı ve açıklaması hazır. Sayfa numarana dokun, o sayfanın bütün cevapları açılsın.
     </p>
 
+    <Reklam yer="ust" />
+
     <h2>Sayfa numarasına dokun</h2>
     <div class="sayi-izgara buyuk">
       {tumSayfalar.map(({ sayfa }) => <a href={sayfaYolu(sinif, ders, kitap, sayfa)} title={sayfa.konu}>{sayfaAraligi(sayfa)}</a>)}
@@ -52,6 +55,7 @@ const konuAdi = (k: string) => k.replace(/\s*\(.*?\)\s*$/, '');
         </ul>
       </section>
     ))}
+    <Reklam yer="alt" />
     <p class="uyari" style="margin-top:20px">Yeni sayfalar düzenli olarak ekleniyor. Kitabın resmî PDF'i: <a href={kitap.resmiSayfa} rel="noopener">tymm.meb.gov.tr</a></p>
   </article>
   <KitapKenar slot="kenar" sinif={sinif} ders={ders} kitap={kitap} />
