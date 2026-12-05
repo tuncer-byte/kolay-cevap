@@ -50,7 +50,7 @@ h1, h2, h3 { color: var(--murekkep); font-weight: 800; letter-spacing: -.01em; }
 header.ust { background: #fff; border-bottom: 1px solid var(--cizgi); position: sticky; top: 0; z-index: 10; }
 .ust-ic { display: flex; align-items: center; gap: 28px; min-height: 72px; }
 .logo { line-height: 0; flex: none; }
-.logo img { width: 150px; height: auto; }
+.logo img { width: 178px; height: auto; }
 nav.ana-menu { display: flex; gap: 6px; flex: 1; }
 nav.ana-menu a { color: var(--murekkep); text-decoration: none; font-weight: 800; font-size: .98rem; padding: 8px 12px; border-radius: 10px; }
 nav.ana-menu a:hover { background: var(--bg); }
@@ -307,7 +307,7 @@ footer.alt .alt-not a { text-decoration: underline; }
   .duyuru { font-size: .78rem; }
   .duyuru .ayrac, .duyuru-ek { display: none; }
   header.ust { position: static; }
-  .logo img { width: 118px; }
+  .logo img { width: 140px; }
   nav.ana-menu { width: 100%; order: 2; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
   nav.ana-menu a { white-space: nowrap; padding: 6px 10px; font-size: .9rem; }
   .hero h1 { font-size: 2.05rem; }

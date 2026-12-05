@@ -1,4 +1,4 @@
-# Sayfa Cevap (çalışma adı)
+# Kolay Cevap (kolaycevap.com.tr)
 
 1-8. sınıf ders kitabı cevaplarını sayfa numarasıyla ve açıklamalı sunan statik site (Astro).
 

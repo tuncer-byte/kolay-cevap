@@ -21,7 +21,7 @@ interface Props {
 const { baslik, aciklama, sema = [], noindex = false, ogTur = 'website', gorsel, menu, aktifSinif, serit = true } = Astro.props;
 const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
-const ogGorsel = new URL(gorsel ?? '/icon-512.png', Astro.site).href;
+const ogGorsel = new URL(gorsel ?? '/og.png', Astro.site).href;
 const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const yil = new Date().getFullYear();
 const kenarVar = Astro.slots.has('kenar');
@@ -34,6 +34,7 @@ const menuler = [
 ];
 const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_ADI, url: new URL('/', Astro.site).href, inLanguage: 'tr-TR',
   potentialAction: { '@type': 'SearchAction', target: new URL('/ara/', Astro.site).href + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } };
+const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_ADI, url: new URL('/', Astro.site).href, logo: new URL('/icon-512.png', Astro.site).href };
 ---
 <!doctype html>
 <html lang="tr">
@@ -47,7 +48,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#ffffff" />
@@ -62,7 +63,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     <meta name="twitter:title" content={tamBaslik} />
     <meta name="twitter:description" content={aciklama} />
     <meta name="twitter:image" content={ogGorsel} />
-    <script type="application/ld+json" set:html={JSON.stringify([siteSema, ...sema])} />
+    <script type="application/ld+json" set:html={JSON.stringify([siteSema, kurumSema, ...sema])} />
     {adsenseId && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossorigin="anonymous" />}
   </head>
   <body>
@@ -70,7 +71,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     <div class="duyuru"><div class="kap"><b>2026-2027 güncel MEB kitapları</b><span class="ayrac" aria-hidden="true">|</span><span class="duyuru-ek">Ders kitabı cevapları sayfa sayfa</span></div></div>
     <header class="ust">
       <div class="kap ust-ic">
-        <a class="logo" href="/" aria-label={`${SITE_ADI} ana sayfa`}><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="421" height="120" /></a>
+        <a class="logo" href="/" aria-label={`${SITE_ADI} ana sayfa`}><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="487" height="120" /></a>
         <nav class="ana-menu" aria-label="Ana menü">
           {menuler.map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined}>{m.ad}</a>)}
         </nav>
@@ -105,7 +106,7 @@ const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: S
     <footer class="alt">
       <div class="kap alt-izgara">
         <div class="alt-marka">
-          <a class="logo" href="/"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="421" height="120" loading="lazy" /></a>
+          <a class="logo" href="/"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="487" height="120" loading="lazy" /></a>
           <p>MEB ders kitabı cevapları, sayfa numarasına göre ve açıklamalı.</p>
         </div>
         <nav aria-label="Sınıflar">

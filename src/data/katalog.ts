@@ -2,7 +2,7 @@ import type { Sinif, Ders, Kitap, CevapSayfasi, Tema } from './types';
 import { matematik7Kitap1 } from './7-sinif/matematik-ders-kitabi-1';
 import mebKitaplarJson from './meb-kitaplar.json';
 
-export const SITE_ADI = 'Sayfa Cevap';
+export const SITE_ADI = 'Kolay Cevap';
 export const SITE_SLOGAN = 'Ders kitabı cevapları, sayfa sayfa ve açıklamalı';
 
 /** 1-8. sınıfların tamamı listelenir; içeriği olmayanlar "yakında" görünür. */

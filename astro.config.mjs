@@ -3,8 +3,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { tumCevapSayfalari, sayfaYolu, siniflar } from './src/data/katalog.ts';
 
-// Alan adı alınınca SITE_URL ortam değişkenini (Vercel > Settings > Environment Variables) ayarlayın.
-const site = process.env.SITE_URL || 'https://sayfacevap.vercel.app';
+// Alan adı: kolaycevap.com.tr. Önizleme ortamları için SITE_URL ortam değişkeniyle değiştirilebilir.
+const site = process.env.SITE_URL || 'https://kolaycevap.com.tr';
 
 // Cevap sayfalarının son güncelleme tarihi sitemap'e lastmod olarak yazılır.
 const guncellemeler = new Map(
