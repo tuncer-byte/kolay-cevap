@@ -1,4 +1,4 @@
-# Kolay Cevap (kolaycevap.com.tr)
+# Kolay Cevap (www.kolay-cevap.com)
 
 1-8. sınıf ders kitabı cevaplarını sayfa numarasıyla ve açıklamalı sunan statik site (Astro).
 
@@ -15,7 +15,8 @@ npm run build    # dist/ klasörüne statik site
 1. Bu klasörü GitHub'da bir depoya gönderin.
 2. Vercel'de "Add New Project" ile depoyu seçin. Framework otomatik "Astro" algılanır; ayar gerekmez.
 3. Alan adı alınınca Vercel > Settings > Environment Variables:
-   - `SITE_URL` = `https://alanadiniz.com` (kanonik adresler ve sitemap için)
+   - `SITE_URL` = `https://www.kolay-cevap.com` (isteğe bağlı; varsayılan zaten bu)
+   - `PUBLIC_GOOGLE_SITE_VERIFICATION`, `PUBLIC_BING_SITE_VERIFICATION`, `PUBLIC_YANDEX_VERIFICATION` (arama konsolu doğrulama kodları; meta etiketi olarak basılır)
    - `PUBLIC_ILETISIM_EPOSTA` = iletişim e-postası
    - AdSense onayından sonra: `PUBLIC_ADSENSE_CLIENT` (ca-pub-…), `PUBLIC_ADSENSE_SLOT_UST`, `PUBLIC_ADSENSE_SLOT_ORTA`, `PUBLIC_ADSENSE_SLOT_ALT`
 4. Google Search Console'a alan adını ekleyip `sitemap-index.xml` gönderin.

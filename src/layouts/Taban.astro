@@ -23,6 +23,12 @@ const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 const tamBaslik = baslik.includes(SITE_ADI) ? baslik : `${baslik} | ${SITE_ADI}`;
 const ogGorsel = new URL(gorsel ?? '/og.png', Astro.site).href;
 const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+// Arama konsolu doğrulama kodları (Vercel ortam değişkeni; tanımlı değilse etiket basılmaz).
+const dogrulama = [
+  ['google-site-verification', import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION],
+  ['msvalidate.01', import.meta.env.PUBLIC_BING_SITE_VERIFICATION],
+  ['yandex-verification', import.meta.env.PUBLIC_YANDEX_VERIFICATION],
+].filter(([, v]) => v);
 const yil = new Date().getFullYear();
 const kenarVar = Astro.slots.has('kenar');
 const ustVar = Astro.slots.has('ust');
@@ -51,6 +57,8 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {dogrulama.map(([ad, kod]) => <meta name={ad} content={kod} />)}
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content={ogTur} />
     <meta property="og:site_name" content={SITE_ADI} />
