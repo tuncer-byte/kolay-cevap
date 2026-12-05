@@ -1,5 +1,5 @@
 ---
-import { kitapSayfalari, sayfaYolu, aktifSiniflar, sayfaHaritasi } from '../data/katalog';
+import { kitapSayfalari, sayfaYolu, kitapYolu, aktifSiniflar, sayfaHaritasi } from '../data/katalog';
 import type { Sinif, Ders, Kitap } from '../data/types';
 interface Props { sinif: Sinif; ders: Ders; kitap: Kitap; aktif?: string }
 const { sinif, ders, kitap, aktif } = Astro.props;
@@ -8,10 +8,13 @@ const harita = sayfaHaritasi(sinif, ders, kitap);
 const formId = `kb-${Math.random().toString(36).slice(2, 8)}`;
 ---
 <section class={`kutu ${aktif ? 'mobil-gizle' : ''}`}>
-  <h2>Sayfa numarasıyla bul</h2>
+  <div class="kenar-kitap">
+    {kitap.kapak && <a href={kitapYolu(sinif, ders, kitap)}><img src={kitap.kapak} alt={`${sinif.ad} ${ders.ad} ${kitap.ad} kapağı`} width="150" height="214" loading="lazy" /></a>}
+    <div><h2>Sayfa numarasıyla bul</h2><small>{sinif.ad} {ders.ad} {kitap.ad}</small></div>
+  </div>
   <div class="ic bulucu">
     <form id={formId}>
-      <label>{sinif.ad} {ders.ad} {kitap.ad}
+      <label><span class="gizli-etiket">{sinif.ad} {ders.ad} {kitap.ad} sayfa numarası</span>
         <input type="number" inputmode="numeric" min="1" name="sayfa" placeholder="Sayfa no" required />
       </label>
       <button class="dugme" type="submit">Git</button>

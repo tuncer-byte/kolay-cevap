@@ -10,7 +10,7 @@ import Taban from '../layouts/Taban.astro';
       <button class="dugme" type="submit">ARA</button>
     </form>
     <p class="kirinti" id="ara-durum" role="status">Sınıf, ders ve sayfa numarasını yazın.</p>
-    <ul class="liste" id="ara-sonuc"></ul>
+    <ul class="liste sonuclar" id="ara-sonuc"></ul>
   </article>
 </Taban>
 
@@ -37,22 +37,23 @@ import Taban from '../layouts/Taban.astro';
     const sayilar = kelimeler.filter((k) => /^\d+$/.test(k)).map(Number);
     if (sinif === null && sayilar.length >= 2 && sayilar[0] <= 8) { sinif = sayilar[0]; sayfa = sayilar[sayilar.length - 1]; }
     const kitaplar = await (await fetch('/arama.json')).json();
-    const uyan = kitaplar.filter((k) => (sinif === null || k.sinif === sinif) && (kitapNo === null || k.no === kitapNo) &&
+    const hepsi = kitaplar;
+    const uyan = hepsi.filter((k) => (sinif === null || k.sinif === sinif) && (kitapNo === null || k.no === kitapNo) &&
       sozler.every((s) => norm(`${k.ad} ${k.yayinevi}`).includes(s.slice(0, 4))));
-    const satir = (url, metin, sag) => `<li><a href="${url}"><span>${metin}</span>${sag ? `<span class="sag">${sag}</span>` : ''}</a></li>`;
+    const satir = (url, metin, sag, kapak) => `<li><a href="${url}">${kapak ? `<img class="mini-kapak" src="${kapak}" alt="" width="150" height="214">` : ''}<span class="sonuc-metin">${metin}</span>${sag ? `<span class="sag">${sag}</span>` : ''}</a></li>`;
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     if (sayfa !== null) {
       const bulunan = uyan.filter((k) => k.sayfalar[sayfa]);
       if (bulunan.length === 1) { location.replace(bulunan[0].sayfalar[sayfa][0]); return; }
       if (bulunan.length > 1) {
         durum.textContent = `Sayfa ${sayfa} için ${bulunan.length} kitap bulundu:`;
-        liste.innerHTML = bulunan.map((k) => satir(k.sayfalar[sayfa][0], `${esc(k.ad)} Sayfa ${sayfa}`, esc(k.sayfalar[sayfa][1]))).join('');
+        liste.innerHTML = bulunan.map((k) => satir(k.sayfalar[sayfa][0], `${esc(k.ad)} Sayfa ${sayfa}`, esc(k.sayfalar[sayfa][1]), k.kapak)).join('');
         return;
       }
     }
     if (uyan.length) {
       durum.textContent = sayfa !== null ? `Sayfa ${sayfa} için henüz cevap yok. Hazır kitaplar:` : `${uyan.length} kitap bulundu:`;
-      liste.innerHTML = uyan.map((k) => satir(k.url, esc(k.ad), `${Object.keys(k.sayfalar).length} sayfa`)).join('');
+      liste.innerHTML = uyan.map((k) => satir(k.url, esc(k.ad), k.yakinda ? 'Cevaplar yakında' : `${Object.keys(k.sayfalar).length} sayfa`, k.kapak)).join('');
     } else {
       durum.innerHTML = 'Bu aramaya uygun kitap henüz eklenmedi. <a href="/siniflar/">Tüm ders kitaplarına bak</a>.';
     }

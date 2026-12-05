@@ -3,7 +3,7 @@ import Taban from '../layouts/Taban.astro';
 import KitapKarti from '../components/KitapKarti.astro';
 import Ikon from '../components/Ikon.astro';
 import {
-  siniflar, aktifSiniflar, sayfaBulucuVerisi, sonEklenenler, sayfaYolu, sayfaAraligi, SITE_ADI, mebKitaplari, sinifDersleri, dersIkonAdi,
+  siniflar, aktifSiniflar, sayfaBulucuVerisi, sonEklenenler, sayfaYolu, sayfaAraligi, SITE_ADI, mebKitaplari, sinifDersleri, dersIkonAdi, dersKapagi,
 } from '../data/katalog';
 const veri = sayfaBulucuVerisi();
 const son = sonEklenenler(8);
@@ -35,11 +35,14 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
         </form>
         <div class="populer-arama">
           <span>Yeni eklenen:</span>
-          {son.slice(0, 3).map((k) => <a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>{k.sinif.no}. sınıf {k.ders.ad.toLocaleLowerCase('tr-TR')} sayfa {sayfaAraligi(k.sayfa)}</a>)}
+          {son.slice(0, 3).map((k) => <a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>{k.kitap.kapak && <img src={k.kitap.kapak} alt="" width="150" height="214" />}{k.sinif.no}. sınıf {k.ders.ad.toLocaleLowerCase('tr-TR')} sayfa {sayfaAraligi(k.sayfa)}</a>)}
         </div>
       </div>
       <div class="hizli-kutu" id="hizli-cevap">
-        <h2>Hızlı Cevap Bul</h2>
+        <div class="hk-bas">
+          <img id="b-kapak" class="mini-kapak orta" src={veri[0]?.dersler[0]?.kitaplar[0]?.kapak} alt="" width="150" height="214" />
+          <div><h2>Hızlı Cevap Bul</h2><p id="b-kitapadi">{veri[0]?.dersler[0]?.kitaplar[0]?.tamAd}</p></div>
+        </div>
         <form id="bulucu-form">
           <label>Sınıf<select id="b-sinif"></select></label>
           <label>Ders<select id="b-ders"></select></label>
@@ -79,7 +82,7 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
             {sinifDersleri(s.no).map((d, i) => {
               const ders = s.dersler.find((x) => x.slug === d.slug);
               const url = ders ? `/${s.slug}/${d.slug}/` : `/${s.slug}/#${d.slug}`;
-              return <li><a href={url} class={ders ? '' : 'yakinda'}><span class={`ders-ikon ton-${(i % 8) + 1}`}><Ikon ad={dersIkonAdi(d.slug)} boyut={20} /></span><span class="ders-ad"><b>{s.ad} {d.ad}</b><small>{ders ? 'Ders kitabı cevapları hazır' : 'Kitaplar · cevaplar yakında'}</small></span><Ikon ad="sag" boyut={18} class="ok-ikon" /></a></li>;
+              return <li><a href={url} class={ders ? '' : 'yakinda'}>{dersKapagi(s.no, d.slug) ? <img class="mini-kapak" src={dersKapagi(s.no, d.slug)} alt={`${s.ad} ${d.ad} kitap kapağı`} width="150" height="214" loading="lazy" /> : <span class={`ders-ikon ton-${(i % 8) + 1}`}><Ikon ad={dersIkonAdi(d.slug)} boyut={20} /></span>}<span class="ders-ad"><b>{s.ad} {d.ad}</b><small>{ders ? 'Ders kitabı cevapları hazır' : 'Kitaplar · cevaplar yakında'}</small></span><Ikon ad="sag" boyut={18} class="ok-ikon" /></a></li>;
             })}
           </ul>
         </div>
@@ -93,6 +96,7 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     <ul class="son-liste">
       {son.map((k) => (
         <li><a href={sayfaYolu(k.sinif, k.ders, k.kitap, k.sayfa)}>
+          {k.kitap.kapak && <img class="mini-kapak" src={k.kitap.kapak} alt="" width="150" height="214" loading="lazy" />}
           <span class="sinif-etiket">{k.sinif.ad}</span>
           <span class="son-metin"><b>{k.ders.ad}: {k.sayfa.konu.replace(/\s*\(.*?\)\s*$/, '')}</b><small>{kitapAdi(k)}</small></span>
           <span class="son-sayfa">Sayfa {sayfaAraligi(k.sayfa)}</span>
@@ -139,7 +143,13 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     for (const n of nums.slice(1).concat(Infinity)) { if (n !== onc + 1) { out.push(bas === onc ? `${bas}` : `${bas}-${onc}`); bas = n; } onc = n; }
     return out.join(', ');
   };
+  const kapakYaz = () => {
+    const k = kitap(), img = $('b-kapak');
+    $('b-kitapadi').textContent = k.tamAd;
+    if (k.kapak) { img.src = k.kapak; img.hidden = false; } else img.hidden = true;
+  };
   const hazirYaz = () => {
+    kapakYaz();
     const nums = Object.keys(kitap().harita).map(Number).sort((a, b) => a - b);
     $('b-hazir').textContent = nums.length ? `Hazır sayfalar: ${araliklar(nums)}` : '';
     $('b-hata').textContent = '';

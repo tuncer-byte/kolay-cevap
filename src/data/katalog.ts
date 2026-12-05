@@ -83,7 +83,7 @@ export function sayfaBulucuVerisi() {
     sinif: sinif.ad,
     dersler: sinif.dersler.map((ders) => ({
       ad: ders.ad,
-      kitaplar: ders.kitaplar.map((kitap) => ({ ad: kitap.ad, hub: kitapYolu(sinif, ders, kitap), harita: sayfaHaritasi(sinif, ders, kitap) })),
+      kitaplar: ders.kitaplar.map((kitap) => ({ ad: kitap.ad, tamAd: `${sinif.ad} ${ders.ad} ${kitapTuru(kitap)}${kitap.no ? ` ${kitap.no}. Kitap` : ''}`, kapak: kitap.kapak ?? '', hub: kitapYolu(sinif, ders, kitap), harita: sayfaHaritasi(sinif, ders, kitap) })),
     })),
   }));
 }
@@ -118,3 +118,6 @@ export const dersIkonAdi = (slug: string) =>
   ({ matematik: 'matematik', turkce: 'turkce', 'fen-bilimleri': 'fen', 'sosyal-bilgiler': 'sosyal', 'hayat-bilgisi': 'sosyal',
      ingilizce: 'ingilizce', 'ingilizce-cydem': 'ingilizce', 'almanca-cydem': 'ingilizce', arapca: 'ingilizce',
      'din-kulturu-ve-ahlak-bilgisi': 'din', 'kuran-i-kerim': 'din', 'peygamberimizin-hayati': 'din' } as Record<string, string>)[slug] ?? 'kitap';
+
+/** Bir sınıf-dersin ilk kitabının resmî kapağı (dizinlerde ders simgesi yerine). */
+export const dersKapagi = (sinifNo: number, dersSlug: string) => mebKitaplar.find((k) => k.sinif === sinifNo && k.dersSlug === dersSlug)?.kapak;

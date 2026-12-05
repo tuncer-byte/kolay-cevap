@@ -2,7 +2,8 @@
 import Taban from '../../../layouts/Taban.astro';
 import Kirinti from '../../../components/Kirinti.astro';
 import KitapKarti from '../../../components/KitapKarti.astro';
-import { siniflar } from '../../../data/katalog';
+import YakindaKarti from '../../../components/YakindaKarti.astro';
+import { siniflar, mebKitaplari, icerikKitabi } from '../../../data/katalog';
 import type { Sinif, Ders } from '../../../data/types';
 
 export function getStaticPaths() {
@@ -11,12 +12,13 @@ export function getStaticPaths() {
 const { sinif, ders } = Astro.props as { sinif: Sinif; ders: Ders };
 const yil = ders.kitaplar[0]?.egitimYili ?? '';
 const h1 = `${sinif.ad} ${ders.ad} Ders Kitabı Cevapları ${yil}`;
+const yakinda = mebKitaplari(sinif.no).filter((m) => m.dersSlug === ders.slug && !icerikKitabi(m));
 ---
-<Taban baslik={h1} aciklama={`${sinif.ad} ${ders.ad.toLowerCase()} ders kitabı ve çalışma kitabı cevapları ${yil}. Kitabını seç, sayfa sayfa cevaplara ulaş.`} menu="kitap" aktifSinif={sinif.no}>
+<Taban baslik={h1} aciklama={`${sinif.ad} ${ders.ad.toLowerCase()} ders kitabı ve çalışma kitabı cevapları ${yil}. Kitabını seç, sayfa sayfa cevaplara ulaş.`} menu="kitap" aktifSinif={sinif.no} gorsel={ders.kitaplar[0]?.kapak}>
   <article class="icerik">
     <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: sinif.ad, url: `/${sinif.slug}/` }, { ad: ders.ad, url: `/${sinif.slug}/${ders.slug}/` }]} />
     <h1>{h1}</h1>
     <p class="giris">{sinif.ad} {ders.ad} MEB kitaplarının cevapları aşağıda. Kitabını seç, ardından sayfanı bul.</p>
-    <div class="kitap-izgara">{ders.kitaplar.map((k) => <KitapKarti sinif={sinif} ders={ders} kitap={k} hizli={5} />)}</div>
+    <div class="kitap-izgara">{ders.kitaplar.map((k) => <KitapKarti sinif={sinif} ders={ders} kitap={k} hizli={5} />)}{yakinda.map((m) => <YakindaKarti kitap={m} />)}</div>
   </article>
 </Taban>

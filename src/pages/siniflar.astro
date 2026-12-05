@@ -9,7 +9,7 @@ import { siniflar, mebKitaplari } from '../data/katalog';
   <h1>1-8. Sınıf Ders Kitabı Cevapları</h1>
   <p class="giris">İlkokul ve ortaokul ders kitaplarının cevaplarını sınıf sınıf ekliyoruz. Her sınıfın MEB kitaplarını kapaklarıyla görebilir, cevapları hazır olanları açabilirsin.</p>
   <div class="ders-izgara">
-    {siniflar.map((s) => <a href={`/${s.slug}/`}>{s.ad}<small>{s.dersler.length ? `Hazır: ${s.dersler.map((d) => d.ad).join(', ')}` : `${mebKitaplari(s.no).length} kitap · cevaplar yakında`}</small></a>)}
+    {siniflar.map((s) => <a href={`/${s.slug}/`}><span class="kapak-seridi">{mebKitaplari(s.no).filter((k, i, a) => a.findIndex((x) => x.dersSlug === k.dersSlug) === i).slice(0, 5).map((k) => <img src={k.kapak} alt={`${k.ad} kapağı`} width="150" height="214" loading="lazy" />)}</span>{s.ad}<small>{s.dersler.length ? `Hazır: ${s.dersler.map((d) => d.ad).join(', ')}` : `${mebKitaplari(s.no).length} kitap · cevaplar yakında`}</small></a>)}
   </div>
 </article>
 </Taban>

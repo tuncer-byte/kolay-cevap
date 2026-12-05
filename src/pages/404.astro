@@ -1,9 +1,14 @@
 ---
 import Taban from '../layouts/Taban.astro';
+import KitapKarti from '../components/KitapKarti.astro';
+import { aktifSiniflar } from '../data/katalog';
+const kitaplar = aktifSiniflar().flatMap((s) => s.dersler.flatMap((d) => d.kitaplar.map((k) => ({ s, d, k }))));
 ---
 <Taban baslik="Sayfa bulunamadı" aciklama="Aradığınız sayfa bulunamadı." noindex>
   <article class="icerik">
   <h1>Bu sayfa bulunamadı</h1>
   <p>Aradığın cevap henüz eklenmemiş olabilir. <a href="/">Ana sayfadaki sayfa bulucuyu</a> dene ya da <a href="/siniflar/">sınıfları</a> incele.</p>
+  <h2>Cevapları hazır kitaplar</h2>
+  <div class="kitap-izgara">{kitaplar.map(({ s, d, k }) => <KitapKarti sinif={s} ders={d} kitap={k} />)}</div>
 </article>
 </Taban>

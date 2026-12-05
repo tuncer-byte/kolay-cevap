@@ -349,3 +349,30 @@ footer.alt .alt-not a { text-decoration: underline; }
 .ders-bolum { scroll-margin-top: 90px; }
 .ders-satirlar a.yakinda .ders-ikon { opacity: .6; }
 .ders-satirlar a.yakinda b { color: #4b5470; }
+
+/* Kapak küçük resimleri (kullanıcı kitabını kapağından tanır) */
+.mini-kapak { width: 36px; height: 51px; flex: none; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 0 3px 8px rgba(28, 37, 65, .18); background: #eef0f4; }
+.mini-kapak.orta { width: 52px; height: 74px; }
+.hk-bas { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.hk-bas h2 { margin: 0; }
+.hk-bas p { margin: 2px 0 0; font-size: .88rem; color: var(--soluk); font-weight: 700; }
+.populer-arama a { display: inline-flex; align-items: center; gap: 6px; }
+.populer-arama a img { width: 16px; height: 23px; object-fit: cover; border-radius: 2px; }
+.son-liste a { grid-template-columns: auto auto minmax(0, 1fr) auto auto auto; }
+.ders-satirlar li > * .mini-kapak { width: 40px; height: 57px; }
+.ders-satirlar li > * { padding: 10px 16px 10px 12px; }
+.kenar-kitap { display: flex; gap: 14px; align-items: center; padding: 18px 20px 4px; }
+.kenar-kitap img { width: 56px; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: 0 4px 12px rgba(28, 37, 65, .18); }
+.kenar-kitap h2 { padding: 0; }
+.kenar-kitap small { color: var(--soluk); font-weight: 700; font-size: .85rem; }
+.kapak-seridi { display: flex; margin-bottom: 10px; }
+.kapak-seridi img { width: 38px; height: 54px; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 0 3px 8px rgba(28, 37, 65, .2); border: 2px solid #fff; }
+.kapak-seridi img + img { margin-left: -12px; }
+.sonuclar a { justify-content: flex-start; }
+.sonuclar .sonuc-metin { flex: 1; }
+@media (max-width: 960px) { .son-liste a { grid-template-columns: auto auto minmax(0, 1fr) auto; } }
+@media (max-width: 640px) {
+  .son-liste a { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .son-liste .sinif-etiket { display: none; }
+  .son-sayfa { font-size: .9rem; }
+}
