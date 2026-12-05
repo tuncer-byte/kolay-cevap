@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Ikon from '../components/Ikon.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
-import { SITE_ADI, siniflar, aktifSiniflar, DERSLER } from '../data/katalog';
+import { SITE_ADI, siniflar, aktifSiniflar, DERSLER, maarifSinifiMi } from '../data/katalog';
 
 interface Props {
   baslik: string;
@@ -88,7 +88,7 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
           <div class="acilir">
             <button type="button" class={aktifSinif ? 'acilir-dugme etkin' : 'acilir-dugme'} aria-expanded="false" aria-controls="sinif-menu"><Ikon ad="kep" boyut={20} />Sınıflar<Ikon ad="asagi" boyut={16} class="acilir-ok" /></button>
             <ul class="acilir-panel" id="sinif-menu">
-              {siniflar.map((s) => <li><a href={`/${s.slug}/`} aria-current={aktifSinif === s.no ? 'page' : undefined}><i class={`nokta ton-${s.no}`}></i>{s.ad} Kitap Cevapları</a></li>)}
+              {siniflar.map((s) => <li><a href={`/${s.slug}/`} aria-current={aktifSinif === s.no ? 'page' : undefined}><i class={`nokta ton-${s.no}`}></i>{s.ad} {maarifSinifiMi(s.no) ? 'Maarif Cevapları' : 'Kitap Cevapları'}</a></li>)}
             </ul>
           </div>
           {menuler.slice(1).map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined}><Ikon ad={m.ikon} boyut={20} />{m.ad}</a>)}
