@@ -4,7 +4,7 @@ import { ingilizce8DersTema2 } from './i8d-s45-58';
 import { ingilizce8DersTema3 } from './i8d-s62-74';
 import { ingilizce8DersTema4 } from './i8d-s78-90';
 import { ingilizce8DersTema5 } from './i8d-s94-106';
-import { ingilizce8DersTema6 } from './i8d-s109-122';
+import { ingilizce8DersTema6 } from './i8d-s108-122';
 import { ingilizce8DersTema7 } from './i8d-s126-138';
 import { ingilizce8DersTema8 } from './i8d-s140-154';
 

@@ -4,6 +4,19 @@ const G = '2026-12-05';
 
 const veriler = [
   {
+    sayfa: 124,
+    konu: 'Life in Nature & Global Problems: Tema girişi',
+    ozet: 'Dijital hikâyenin ana konusunu belirleme.',
+    cevap: 'a) nature and global issues.',
+  },
+  {
+    sayfa: 125,
+    konu: 'Life in Nature & Global Problems: Tema görselleri',
+    ozet: 'Teknoloji ve çevre sorunlarını tema görsellerinden yorumlama.',
+    cevap: '<strong>Örnek:</strong> Görsellerde yapay zekâ, robotlar, dijital ağlar ve akıllı şehirlerin yanı sıra hava kirliliği, kuraklık, atık ve ormansızlaşma gibi sorunlar görülür. Temiz ve sürdürülebilir çevre ile kirlenmiş sanayi ortamı karşılaştırılır.',
+    ornek: true,
+  },
+  {
     sayfa: 126,
     konu: 'Life in Nature & Global Problems: Teknoloji ve çevre',
     ozet: 'Dijital hikâyedeki kelimeleri belirleme, görsellerle eşleştirme ve konuları sınıflandırma.',
@@ -86,7 +99,7 @@ const veriler = [
     sayfa: 138,
     konu: 'Life in Nature & Global Problems: Tüketim alışkanlıkları',
     ozet: 'Hızlı modanın etkileriyle ilgili diyalog ve doğru-yanlış soruları.',
-    cevap: '<strong>1.</strong> Kişisel yanıttır. <strong>2.</strong> a-beneficial, b-pollute, c-consumerism, d-waste, e-environmentally, f-impact. <strong>3.</strong> T, F (hızlı moda çok su ve enerji kullanır), F (ihtiyaçtan fazlasını almaya teşvik eder), T, F (Emma eski kıyafetlerini bağışlar veya geri dönüştürür). <strong>4.</strong> Metne göre üç soru-cevap yazma etkinliği kişisel yanıttır.',
+    cevap: '<strong>1.</strong> Kişisel yanıttır. <strong>2.</strong> a-beneficial, b-pollute, c-consumerism, d-waste, e-environmentally, f-impact. <strong>3.</strong> T, F (hızlı moda çok su ve enerji kullanır), F (ihtiyaçtan fazlasını almaya teşvik eder), T, F (Emma eski kıyafetlerini bağışlar veya geri dönüştürür). <strong>4.</strong> Metne göre üç soru-cevap yazma etkinliği kişisel yanıttır. <strong>Consolidation:</strong> Boşluklar: 1-beneficial, 2-privacy, 3-waste, 4-environmentally, 5-consumption (medical fazla). Çoktan seçmeli cevaplar: A, B, C, C, D, B, D. Görüşme soruları kişisel yanıttır.',
     ornek: true,
   },
 ].map((v): CevapSayfasi => ({
