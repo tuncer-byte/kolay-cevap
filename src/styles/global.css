@@ -19,9 +19,11 @@
   --vurgu: #e2674a;
   --vurgu-koyu: #c9553a;
   --vurgu-acik: #fdf0ec;
+  /* Beyaz zeminde okunur (WCAG AA) vurgu yazı rengi */
+  --vurgu-metin: #b8482f;
   --mavi: var(--murekkep);
   --mavi-acik: #eef4fa;
-  --yesil: #2f8a5b;
+  --yesil: #27774d;
   --yesil-acik: #edf7f1;
   --sari: #f2c14e;
   --sari-acik: #fff8e6;
@@ -769,7 +771,7 @@ a.sinif-kart:hover {
 }
 
 .son-sayfa {
-  color: var(--vurgu);
+  color: var(--vurgu-metin);
   font-weight: 900;
   white-space: nowrap;
 }
@@ -856,7 +858,7 @@ a.sinif-kart:hover {
   font-weight: 900;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--vurgu);
+  color: var(--vurgu-metin);
 }
 
 .kitap-govde h3 {
@@ -1138,7 +1140,7 @@ h2 {
 .etkinlik-bas {
   display: inline-block;
   background: var(--vurgu-acik);
-  color: var(--vurgu-koyu);
+  color: #a8432a;
   font-weight: 900;
   font-size: .78rem;
   letter-spacing: .08em;
@@ -2090,7 +2092,9 @@ footer.alt .alt-not a {
    ========================================================== */
 :root {
   --turuncu: #f7791e;
-  --turuncu-koyu: #e8650a;
+  --turuncu-koyu: #d9580a;
+  /* Beyaz yazılı turuncu düğme zemini (büyük yazıda 3:1 üstü) */
+  --turuncu-dugme: #e8650a;
   --turuncu-acik: #fde3cc;
   --lacivert: #1b2a55;
   --gok-acik: #e3edfb;
@@ -2485,7 +2489,7 @@ body.ana-sayfa {
 }
 .hero .hizli-kutu .dugme {
   margin-top: 4px;
-  background: var(--turuncu);
+  background: var(--turuncu-dugme);
   border-radius: 16px;
   padding: 16px;
   font-size: 1.2rem;
@@ -2983,8 +2987,8 @@ nav.ana-menu .acilir-panel a[aria-current="page"] {
   background-position: right 10px center;
 }
 .hero .hizli-kutu .dugme {
-  padding: 12px;
-  font-size: 1.02rem;
+  padding: 11px;
+  font-size: 1.17rem;
   border-radius: 12px;
   gap: 8px;
 }
@@ -3038,133 +3042,13 @@ nav.ana-menu .acilir-panel a[aria-current="page"] {
   top: 300px;
 }
 
-/* Ana sayfa: hafif animasyonlar (hareket azaltma tercihinde kapalı) */
+/* Ana sayfa: sınıf dairelerinde hafif hover (hareket azaltma tercihinde kapalı) */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes yukari-gel {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes kay-gel {
-    from { transform: translateY(14px); }
-    to { transform: none; }
-  }
-  @keyframes sagdan-gel {
-    from { opacity: 0; transform: translateX(28px) scale(.98); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes zipla-gel {
-    0% { opacity: 0; transform: scale(.4); }
-    70% { opacity: 1; transform: scale(1.08); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-  @keyframes suzul {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes parilda {
-    0%, 100% { opacity: .55; transform: scale(.85) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
-  }
-  @keyframes kipir {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-8deg) translateX(-2px); }
-  }
-  @keyframes nabiz {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.18); }
-  }
-  @keyframes isilti {
-    0% { left: -40%; }
-    60%, 100% { left: 130%; }
-  }
-
-  /* Giriş: öğeler sırayla belirir (başlık yalnızca kayar, LCP gecikmesin) */
-  .hero-metin > .hero-rozet,
-  .hero-metin > .hero-slogan,
-  .hero-metin > .hero-aciklama,
-  .hero-metin > .hero-ara,
-  .hero-metin > .yeni-eklenen {
-    animation: yukari-gel .6s cubic-bezier(.2, .7, .3, 1) both;
-  }
-  .hero h1 {
-    animation: kay-gel .6s cubic-bezier(.2, .7, .3, 1) both;
-  }
-  .hero-metin > .hero-rozet { animation-delay: 0s; }
-  .hero h1 { animation-delay: .06s; }
-  .hero-metin > .hero-slogan { animation-delay: .16s; }
-  .hero-metin > .hero-aciklama { animation-delay: .24s; }
-  .hero-metin > .hero-ara { animation-delay: .32s; }
-  .hero-metin > .yeni-eklenen { animation-delay: .4s; }
-  .hero .hizli-kutu {
-    animation: sagdan-gel .7s cubic-bezier(.2, .7, .3, 1) .2s both;
-  }
-  .sinif-bant {
-    animation: yukari-gel .6s cubic-bezier(.2, .7, .3, 1) .35s both;
-  }
-  .sinif-daireler li {
-    animation: zipla-gel .5s cubic-bezier(.3, 1.4, .5, 1) both;
-  }
-  .sinif-daireler li:nth-child(1) { animation-delay: .5s; }
-  .sinif-daireler li:nth-child(2) { animation-delay: .56s; }
-  .sinif-daireler li:nth-child(3) { animation-delay: .62s; }
-  .sinif-daireler li:nth-child(4) { animation-delay: .68s; }
-  .sinif-daireler li:nth-child(5) { animation-delay: .74s; }
-  .sinif-daireler li:nth-child(6) { animation-delay: .8s; }
-  .sinif-daireler li:nth-child(7) { animation-delay: .86s; }
-  .sinif-daireler li:nth-child(8) { animation-delay: .92s; }
-
-  /* Sürekli, çok hafif hareketler */
-  .sus-yildiz.y1 { animation: parilda 3.2s ease-in-out infinite; }
-  .sus-yildiz.y3 { animation: parilda 4s ease-in-out 1s infinite; }
-  .sus-nokta { animation: suzul 7s ease-in-out infinite; }
-  .sus-nokta.sag { animation-delay: 2s; }
-  .hero-slogan i { animation: kipir 2.4s ease-in-out infinite; transform-origin: right center; }
-  .ye-baslik .simsek { animation: nabiz 1.8s ease-in-out infinite; }
-  .hero .hk-bas .mini-kapak { animation: suzul 5s ease-in-out 1.2s infinite; }
-
-  /* Etkileşim */
-  .hero .hizli-kutu .dugme {
-    position: relative;
-    overflow: hidden;
-    transition: transform .15s, box-shadow .15s, background .15s;
-  }
-  .hero .hizli-kutu .dugme::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -40%;
-    width: 30%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
-    transform: skewX(-20deg);
-    animation: isilti 4.5s ease-in-out 1.5s infinite;
-  }
-  .hero .hizli-kutu .dugme:hover,
-  .hero .hero-ara .dugme:hover {
-    transform: translateY(-2px);
-  }
-  .hero .dugme svg:last-child { transition: transform .2s; }
-  .hero .dugme:hover svg:last-child { transform: translateX(4px); }
-  .hero .hero-ara { transition: box-shadow .2s, border-color .2s; }
-  .hero .hero-ara:focus-within { box-shadow: 0 8px 28px rgba(27, 42, 85, .13); }
-  .ye-liste a,
-  .ye-ileri {
-    transition: transform .15s, border-color .15s, box-shadow .15s;
-  }
-  .ye-liste a:hover,
-  .ye-ileri:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(27, 42, 85, .08);
-  }
   .daire {
     transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s;
   }
   .daire:hover {
     transform: translateY(-6px) scale(1.07) rotate(-3deg);
-  }
-  nav.ana-menu a,
-  .acilir-dugme {
-    transition: background .15s, color .15s;
   }
 }
 

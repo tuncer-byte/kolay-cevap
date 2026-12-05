@@ -14,6 +14,22 @@ const araliklar = (nums: number[]) => {
   for (const n of nums.slice(1).concat(Infinity)) { if (n !== onc + 1) { out.push(bas === onc ? `${bas}` : `${bas}-${onc}`); bas = n; } onc = n; }
   return out.join(', ');
 };
+/** İstemciye giden sıkıştırılmış veri: her kitap için [slug, sayfa, sayfa...] listesi (tam URL tekrarlanmaz). */
+const istemciVeri = veri.map((s) => ({
+  sinif: s.sinif,
+  dersler: s.dersler.map((d) => ({
+    ad: d.ad,
+    kitaplar: d.kitaplar.map((k) => {
+      const gruplar = new Map<string, number[]>();
+      for (const [n, url] of Object.entries(k.harita)) {
+        const slug = url.slice(k.hub.length, -1);
+        if (!gruplar.has(slug)) gruplar.set(slug, []);
+        gruplar.get(slug)!.push(Number(n));
+      }
+      return { ad: k.ad, tamAd: k.tamAd, kapak: k.kapak, hub: k.hub, s: [...gruplar].map(([slug, n]) => [slug, ...n]) };
+    }),
+  })),
+}));
 const ilkSayfalar = ilkKitap ? Object.keys(ilkKitap.harita).map(Number).sort((a, b) => a - b) : [];
 const ilkHazir = ilkSayfalar.length ? `Hazır sayfalar: ${araliklar(ilkSayfalar)}` : '';
 const son = sonEklenenler(8);
@@ -30,7 +46,7 @@ const sss = [
 ];
 const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
 ---
-<Taban baslik={`Maarif Modeli Ders Kitabı Cevapları 2026-2027 (1-8. Sınıf) | ${SITE_ADI}`} aciklama="Güncel Maarif Modeli cevapları: 2026-2027 Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ve MEB ders kitabı cevapları. 1-8. sınıf sayfa sayfa etkinlik çözümleri ve açıklamaları." menu="anasayfa" sema={[sssSema]} serit={false} duyuru={false}>
+<Taban baslik={`Maarif Modeli Ders Kitabı Cevapları 2026-2027 | ${SITE_ADI}`} aciklama="Güncel Maarif Modeli cevapları: 1-8. sınıf MEB ders ve çalışma kitabı etkinlik çözümleri, 2026-2027 yeni müfredata göre sayfa sayfa ve açıklamalı." menu="anasayfa" sema={[sssSema]} serit={false} duyuru={false}>
   <section slot="ust" class="hero">
     <div class="hero-susler" aria-hidden="true">
       <span class="sus-nokta sol"></span><span class="sus-nokta sag"></span>
@@ -159,10 +175,14 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
 
 
 
-<script define:vars={{ veri }}>
+<script define:vars={{ veri: istemciVeri }}>
   const $ = (id) => document.getElementById(id);
   const sSel = $('b-sinif'), dSel = $('b-ders'), kSel = $('b-kitap');
   const doldur = (sel, liste, ad) => { sel.innerHTML = liste.map((x, i) => `<option value="${i}">${x[ad]}</option>`).join(''); };
+  for (const s of veri) for (const d of s.dersler) for (const k of d.kitaplar) {
+    k.harita = {};
+    for (const [slug, ...nums] of k.s) for (const n of nums) k.harita[n] = `${k.hub}${slug}/`;
+  }
   const sinif = () => veri[sSel.value], ders = () => sinif().dersler[dSel.value], kitap = () => ders().kitaplar[kSel.value];
   const araliklar = (nums) => {
     const out = []; let bas = nums[0], onc = nums[0];
