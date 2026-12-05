@@ -15,6 +15,7 @@ import { turkce7Kitap1 } from './7-sinif/turkce-ders-kitabi-1';
 import { turkce7Kitap2 } from './7-sinif/turkce-ders-kitabi-2';
 import { sosyalBilgiler7Kitap1 } from './7-sinif/sosyal-bilgiler-ders-kitabi-1';
 import { sosyalBilgiler7Kitap2 } from './7-sinif/sosyal-bilgiler-ders-kitabi-2';
+import { ingilizce8Ders } from './8-sinif/ingilizce-cydem-ders-kitabi';
 import { ingilizce8Calisma } from './8-sinif/ingilizce-cydem-calisma-kitabi';
 import mebKitaplarJson from './meb-kitaplar.json';
 
@@ -41,7 +42,7 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
       ]
     : no === 8
       ? [
-          { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce8Calisma] },
+          { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce8Ders, ingilizce8Calisma] },
         ]
       : [],
 }));
