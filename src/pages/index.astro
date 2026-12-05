@@ -4,7 +4,7 @@ import KitapKarti from '../components/KitapKarti.astro';
 import Ikon from '../components/Ikon.astro';
 import Reklam from '../components/Reklam.astro';
 import {
-  siniflar, aktifSiniflar, sayfaBulucuVerisi, sonEklenenler, sayfaYolu, sayfaAraligi, SITE_ADI, mebKitaplari, sinifDersleri, dersIkonAdi, dersKapagi,
+  siniflar, aktifSiniflar, sayfaBulucuVerisi, sonEklenenler, sayfaYolu, sayfaAraligi, SITE_ADI, sinifDersleri, dersIkonAdi, dersKapagi,
 } from '../data/katalog';
 const veri = sayfaBulucuVerisi();
 const son = sonEklenenler(8);
@@ -61,7 +61,7 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     <h2 class="gizli-etiket">Sınıflar</h2>
     <ul class="sinif-kartlar">
       {siniflar.map((s) => (
-        <li><a class="sinif-kart" href={`/${s.slug}/`}><span class={`rozet ton-${s.no}`}>{s.no}</span><b>{s.ad}</b><small>{s.dersler.length ? 'Cevaplar hazır' : `${mebKitaplari(s.no).length} kitap · yakında`} <Ikon ad="sag" boyut={14} /></small></a></li>
+        <li><a class="sinif-kart" href={`/${s.slug}/`} aria-label={s.ad} title={s.ad}><span class={`rozet ton-${s.no}`} aria-hidden="true"><span class="rozet-no">{s.no}</span><span class="rozet-sinif">SINIF</span></span></a></li>
       ))}
     </ul>
   </section>
