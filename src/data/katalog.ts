@@ -24,6 +24,8 @@ import { fen6Kitap2 } from './6-sinif/fen-bilimleri-ders-kitabi-2';
 import { ingilizce6Ders } from './6-sinif/ingilizce-ders-kitabi';
 import { matematik6Kitap1 } from './6-sinif/matematik-ders-kitabi-1';
 import { matematik6Kitap2 } from './6-sinif/matematik-ders-kitabi-2';
+import { sosyalBilgiler6Kitap1 } from './6-sinif/sosyal-bilgiler-ders-kitabi-1';
+import { sosyalBilgiler6Kitap2 } from './6-sinif/sosyal-bilgiler-ders-kitabi-2';
 import { turkce6Kitap1 } from './6-sinif/turkce-ders-kitabi-1';
 import { turkce6Kitap2 } from './6-sinif/turkce-ders-kitabi-2';
 import mebKitaplarJson from './meb-kitaplar.json';
@@ -40,6 +42,7 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
     ? [
         { slug: 'matematik', ad: 'Matematik', kitaplar: [matematik6Kitap1, matematik6Kitap2] },
         { slug: 'turkce', ad: 'Türkçe', kitaplar: [turkce6Kitap1, turkce6Kitap2] },
+        { slug: 'sosyal-bilgiler', ad: 'Sosyal Bilgiler', kitaplar: [sosyalBilgiler6Kitap1, sosyalBilgiler6Kitap2] },
         { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fen6Kitap1, fen6Kitap2] },
         { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce6Ders] },
       ]
