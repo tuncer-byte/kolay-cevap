@@ -1,0 +1,19 @@
+import type { CevapSayfasi } from '../types';
+
+const G = '2026-12-06';
+
+export const ingilizce6CydemCalismaTema7: CevapSayfasi[] = [
+  {
+    slug: 'sayfa-69-78', sayfalar: Array.from({ length: 10 }, (_, i) => i + 69), guncelleme: G,
+    konu: 'Life in Nature & Global Problems',
+    giris: 'Doğal afetler, insan ve doğa üzerindeki etkileri ve defining/non-defining relative clauses.',
+    etkinlikler: [{
+      tur: 'Workbook activities', baslik: 'Natural disasters and relative clauses', sayfa: 70,
+      sorular: [
+        { no: '1-6', soru: 'Afet kelimeleri, bulmaca, who/which/that ve relative clause cümleleri.', cevap: '<p><strong>1.</strong> Görsel sırası: drought, deforestation, hydroelectric, emergency services, tsunami, floodwater, a cyclone, eruption. Artan: <em>thunderstorm</em>.</p><p><strong>2.</strong> 1) lava 2) sustainable 3) tragedy 4) ecosystem 5) harmful 6) famine 7) survivor 8) destructive 9) avalanche 10) shield.</p><p><strong>3.</strong> a-which b-who c-which d-that e-that f-who g-which h-who i-that j-which.</p><p><strong>4.</strong> a) Wildfires that spread fast are dangerous for natural life. b) Farmers who lose crops in droughts struggle to feed their animals. c) Doctors who treat disaster victims work long hours to help. d) Scientists who study volcanoes try to predict eruptions to save lives. e) Droughts that last long dry up rivers and lakes. f) Cyclone survivors, who lose their homes, sometimes live in shelters for months. g) Firefighters, who risk their lives in wildfires, often save trapped animals. h) Droughts, which dry up rivers, force animals to search farther for water. i) The tsunami, which hit Japan in 2011, destroyed entire towns and farms. j) Climate change, which makes storms stronger, is bad for everyone.</p><p><strong>5.</strong> a) Some scientists who study earthquakes warn people before strong ones happen. b) A volcano that erupted ash yesterday hurt nearby birds. c) Deforestation, which means cutting down trees, makes landslides worse. d) An avalanche that blocked the roads left people stuck in snow. e) A light earthquake that shook the ground didn’t cause damage.</p><p><strong>6.</strong> Use <em>which/that</em> for things and <em>who</em> for people: a) Floods that/which destroy homes… b) bushfires, which burned… c) disaster that/which buries… d) ice, which is melting… e) workers, who help… f) blizzard that/which froze… g) volunteers, who help… h) wildfire that/which burned… i) firefighters, who save… j) wave that/which can flood…</p>' },
+        { no: '7-10', soru: 'Afet hazırlığı metnini anlama ve afet öncesi/sırası/sonrası davranışlar.', cevap: '<p><strong>7.</strong> a-T b-F (adımlar basit ve etkilidir) c-T d-F (yüksek yere çıkılır) e-T.</p><p><strong>8.</strong> a) Güçlü bir masanın altına saklanıp pencerelerden uzak dur. b) Elektrikli cihazlardan uzak dur. c) Cam şişeler güneşi odaklayıp yangın çıkarabilir. d) En yakın kapalı güvenli yere gir. e) Su, yiyecek, ilk yardım malzemeleri ve el feneri.</p><p><strong>9.</strong> a) Düşebilecek nesnelerden korunmak için. b) Ağaç yıldırım/kuvvetli rüzgârda tehlikelidir. c) Hazırlık ve doğru davranış riskleri azaltır.</p><p><strong>10.</strong> Örnek: Depremden önce güvenli noktaları belirle; sarsıntıda çök-kapan-tutun; sonra artçılara dikkat ederek güvenli alana çık. Selde yüksek yere git, fırtınada kapalı güvenli bir yere sığın, yangında acil talimatları izle.</p>', ornekCevap: true },
+        { no: '11-13', soru: 'Hayvanların afetlerden etkilenmesi ve defining/non-defining relative clause sınıflandırması.', cevap: '<p><strong>11.</strong> a) wild animals b) earthquakes c) floods d) habitats e) marine life f) pre-disaster precautions g) disaster kits h) protect i) campaign j) responsibility.</p><p><strong>12.</strong> Defining: b, d, f. Non-defining: a, c, e.</p><p><strong>13.</strong> 1-c (that) 2-b (which).</p>', ornekCevap: true },
+      ],
+    }],
+  },
+];

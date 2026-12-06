@@ -22,10 +22,16 @@ import { almanca8Calisma } from './8-sinif/almanca-cydem-calisma-kitabi';
 import { fen6Kitap1 } from './6-sinif/fen-bilimleri-ders-kitabi-1';
 import { fen6Kitap2 } from './6-sinif/fen-bilimleri-ders-kitabi-2';
 import { arapca6Ders } from './6-sinif/arapca-ders-kitabi';
+import { dinKulturu6Ders } from './6-sinif/din-kulturu6-ders-kitabi';
+import { ingilizce6CydemCalisma } from './6-sinif/ingilizce-cydem-calisma-kitabi';
+import { ingilizce6CydemDers } from './6-sinif/ingilizce-cydem-ders-kitabi';
 import { ingilizce6Calisma } from './6-sinif/ingilizce-calisma-kitabi';
 import { ingilizce6Ders } from './6-sinif/ingilizce-ders-kitabi';
+import { kuran6Ders } from './6-sinif/kuran-i-kerim6-ders-kitabi';
 import { matematik6Kitap1 } from './6-sinif/matematik-ders-kitabi-1';
 import { matematik6Kitap2 } from './6-sinif/matematik-ders-kitabi-2';
+import { muzik6Ders } from './6-sinif/muzik-ders-kitabi';
+import { peygamberimizinHayati6Ders } from './6-sinif/peygamberimizin-hayati-ders-kitabi';
 import { sosyalBilgiler6Kitap1 } from './6-sinif/sosyal-bilgiler-ders-kitabi-1';
 import { sosyalBilgiler6Kitap2 } from './6-sinif/sosyal-bilgiler-ders-kitabi-2';
 import { turkce6Kitap1 } from './6-sinif/turkce-ders-kitabi-1';
@@ -49,8 +55,13 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
         { slug: 'sosyal-bilgiler', ad: 'Sosyal Bilgiler', kitaplar: [sosyalBilgiler6Kitap1, sosyalBilgiler6Kitap2] },
         { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fen6Kitap1, fen6Kitap2] },
         { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce6Ders, ingilizce6Calisma] },
+        { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce6CydemDers, ingilizce6CydemCalisma] },
         { slug: 'almanca-cydem', ad: 'Almanca (ÇYDEM)', kitaplar: [almanca6Ders, almanca6Calisma] },
         { slug: 'arapca', ad: 'Arapça', kitaplar: [arapca6Ders] },
+        { slug: 'din-kulturu-ve-ahlak-bilgisi', ad: 'Din Kültürü ve Ahlak Bilgisi', kitaplar: [dinKulturu6Ders] },
+        { slug: 'kuran-i-kerim', ad: "Kur'an-ı Kerim", kitaplar: [kuran6Ders] },
+        { slug: 'peygamberimizin-hayati', ad: 'Peygamberimizin Hayatı', kitaplar: [peygamberimizinHayati6Ders] },
+        { slug: 'muzik', ad: 'Müzik', kitaplar: [muzik6Ders] },
       ]
     : no === 7
     ? [
@@ -85,6 +96,7 @@ export const DERSLER = [
   { ad: 'Din Kültürü ve Ahlak Bilgisi', slug: 'din-kulturu-ve-ahlak-bilgisi', ikon: 'din' },
   { ad: "Kur'an-ı Kerim", slug: 'kuran-i-kerim', ikon: 'din' },
   { ad: 'Peygamberimizin Hayatı', slug: 'peygamberimizin-hayati', ikon: 'din' },
+  { ad: 'Müzik', slug: 'muzik', ikon: 'kitap' },
 ];
 export const dersIkonu = (ad: string) => DERSLER.find((d) => d.ad === ad || d.slug === ad)?.ikon ?? 'kitap';
 
@@ -169,7 +181,7 @@ export function sinifDersleri(sinifNo: number) {
   for (const k of mebKitaplari(sinifNo)) if (!gorulen.has(k.dersSlug)) gorulen.set(k.dersSlug, k.ders);
   const oncelik = [
     'matematik', 'turkce', 'fen-bilimleri', 'sosyal-bilgiler', 'hayat-bilgisi',
-    'arapca', 'ingilizce', 'din-kulturu-ve-ahlak-bilgisi', 'kuran-i-kerim', 'peygamberimizin-hayati',
+    'arapca', 'ingilizce', 'din-kulturu-ve-ahlak-bilgisi', 'kuran-i-kerim', 'peygamberimizin-hayati', 'muzik',
   ];
   return [...gorulen].map(([slug, ad]) => ({ slug, ad }))
     .sort((a, b) => (oncelik.indexOf(a.slug) + 1 || 99) - (oncelik.indexOf(b.slug) + 1 || 99));
@@ -187,7 +199,7 @@ export function icerikKitabi(m: MebKitap) {
 export const dersIkonAdi = (slug: string) =>
   ({ matematik: 'matematik', turkce: 'turkce', 'fen-bilimleri': 'fen', 'sosyal-bilgiler': 'sosyal', 'hayat-bilgisi': 'sosyal',
      ingilizce: 'ingilizce', 'ingilizce-cydem': 'ingilizce', 'almanca-cydem': 'ingilizce', arapca: 'ingilizce',
-     'din-kulturu-ve-ahlak-bilgisi': 'din', 'kuran-i-kerim': 'din', 'peygamberimizin-hayati': 'din' } as Record<string, string>)[slug] ?? 'kitap';
+     'din-kulturu-ve-ahlak-bilgisi': 'din', 'kuran-i-kerim': 'din', 'peygamberimizin-hayati': 'din', muzik: 'kitap' } as Record<string, string>)[slug] ?? 'kitap';
 
 /** Bir sınıf-dersin ilk kitabının resmî kapağı (dizinlerde ders simgesi yerine). */
 export const dersKapagi = (sinifNo: number, dersSlug: string) => mebKitaplar.find((k) => k.sinif === sinifNo && k.dersSlug === dersSlug)?.kapak;
