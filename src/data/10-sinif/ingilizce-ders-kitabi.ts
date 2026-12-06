@@ -1,5 +1,16 @@
 import type { Kitap, Tema } from '../types';
-import { ingilizce10DersTemalari } from './i10d-cevaplari';
+import { sayfalar as i10dSayfalarU1 } from './i10d-u1';
+import { sayfalar as i10dSayfalarU2 } from './i10d-u2';
+import { sayfalar as i10dSayfalarU3 } from './i10d-u3';
+import { sayfalar as i10dSayfalarU4 } from './i10d-u4';
+import { sayfalar as i10dSayfalarU5 } from './i10d-u5';
+import { sayfalar as i10dSayfalarU6 } from './i10d-u6';
+import { sayfalar as i10dSayfalarU7 } from './i10d-u7';
+import { sayfalar as i10dSayfalarU8 } from './i10d-u8';
+import { sayfalar as i10dSayfalarU9 } from './i10d-u9';
+
+const ingilizce10DersTemalari = [i10dSayfalarU1, i10dSayfalarU2, i10dSayfalarU3, i10dSayfalarU4, i10dSayfalarU5, i10dSayfalarU6, i10dSayfalarU7, i10dSayfalarU8, i10dSayfalarU9];
+
 
 const temaAdlari = [
   'School Life & Education',

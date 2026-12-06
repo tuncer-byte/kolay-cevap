@@ -1,5 +1,9 @@
 import type { Kitap, Tema } from '../types';
-import { biyoloji11Temalari } from './i11b-cevaplari';
+import { sayfalar as i11bSayfalarU1 } from './i11b-u1';
+import { sayfalar as i11bSayfalarU2 } from './i11b-u2';
+
+const biyoloji11Temalari = [i11bSayfalarU1, i11bSayfalarU2];
+
 
 const temaAdlari = ['Tepki', 'Homeostazi'];
 

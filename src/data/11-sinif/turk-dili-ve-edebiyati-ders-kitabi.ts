@@ -1,5 +1,11 @@
 import type { Kitap, Tema } from '../types';
-import { turkDiliEdebiyati11Temalari } from './i11tde-cevaplari';
+import { sayfalar as i11tdeSayfalarU1 } from './i11tde-u1';
+import { sayfalar as i11tdeSayfalarU2 } from './i11tde-u2';
+import { sayfalar as i11tdeSayfalarU3 } from './i11tde-u3';
+import { sayfalar as i11tdeSayfalarU4 } from './i11tde-u4';
+
+const turkDiliEdebiyati11Temalari = [i11tdeSayfalarU1, i11tdeSayfalarU2, i11tdeSayfalarU3, i11tdeSayfalarU4];
+
 
 const temaAdlari = [
   'Bir Diyeceğim Var!',

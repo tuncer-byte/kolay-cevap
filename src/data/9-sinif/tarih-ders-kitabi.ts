@@ -1,5 +1,10 @@
 import type { Kitap, Tema } from '../types';
-import { tarih9Temalari } from './i9tar-cevaplari';
+import { sayfalar as i9tarSayfalarU1 } from './i9tar-u1';
+import { sayfalar as i9tarSayfalarU2 } from './i9tar-u2';
+import { sayfalar as i9tarSayfalarU3 } from './i9tar-u3';
+
+const tarih9Temalari = [i9tarSayfalarU1, i9tarSayfalarU2, i9tarSayfalarU3];
+
 
 export const tarih9Ders: Kitap = {
   slug: 'tarih-ders-kitabi',

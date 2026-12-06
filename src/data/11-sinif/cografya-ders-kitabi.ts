@@ -1,5 +1,14 @@
 import type { Kitap, Tema } from '../types';
-import { cografya11Temalari } from './i11cog-cevaplari';
+import { sayfalar as i11cogSayfalarU1 } from './i11cog-u1';
+import { sayfalar as i11cogSayfalarU2 } from './i11cog-u2';
+import { sayfalar as i11cogSayfalarU3 } from './i11cog-u3';
+import { sayfalar as i11cogSayfalarU4 } from './i11cog-u4';
+import { sayfalar as i11cogSayfalarU5 } from './i11cog-u5';
+import { sayfalar as i11cogSayfalarU6 } from './i11cog-u6';
+import { sayfalar as i11cogSayfalarU7 } from './i11cog-u7';
+
+const cografya11Temalari = [i11cogSayfalarU1, i11cogSayfalarU2, i11cogSayfalarU3, i11cogSayfalarU4, i11cogSayfalarU5, i11cogSayfalarU6, i11cogSayfalarU7];
+
 
 const temaAdlari = [
   'Coğrafyanın Doğası',

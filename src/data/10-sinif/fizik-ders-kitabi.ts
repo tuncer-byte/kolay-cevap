@@ -1,5 +1,11 @@
 import type { Kitap, Tema } from '../types';
-import { fizik10Temalari } from './i10f-cevaplari';
+import { sayfalar as i10fSayfalarU1 } from './i10f-u1';
+import { sayfalar as i10fSayfalarU2 } from './i10f-u2';
+import { sayfalar as i10fSayfalarU3 } from './i10f-u3';
+import { sayfalar as i10fSayfalarU4 } from './i10f-u4';
+
+const fizik10Temalari = [i10fSayfalarU1, i10fSayfalarU2, i10fSayfalarU3, i10fSayfalarU4];
+
 
 const temaAdlari = ['Kuvvet ve Hareket', 'Enerji', 'Elektrik', 'Dalgalar'];
 

@@ -1,5 +1,10 @@
 import type { Kitap, Tema } from '../types';
-import { kimya11Temalari } from './i11k-cevaplari';
+import { sayfalar as i11kSayfalarU1 } from './i11k-u1';
+import { sayfalar as i11kSayfalarU2 } from './i11k-u2';
+import { sayfalar as i11kSayfalarU3 } from './i11k-u3';
+
+const kimya11Temalari = [i11kSayfalarU1, i11kSayfalarU2, i11kSayfalarU3];
+
 
 const temaAdlari = ['Etkileşim', 'Çeşitlilik', 'Sürdürülebilirlik'];
 

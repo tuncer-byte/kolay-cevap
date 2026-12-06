@@ -1,5 +1,11 @@
 import type { Kitap, Tema } from '../types';
-import { fizik9Temalari } from './i9f-cevaplari';
+import { sayfalar as i9fSayfalarU1 } from './i9f-u1';
+import { sayfalar as i9fSayfalarU2 } from './i9f-u2';
+import { sayfalar as i9fSayfalarU3 } from './i9f-u3';
+import { sayfalar as i9fSayfalarU4 } from './i9f-u4';
+
+const fizik9Temalari = [i9fSayfalarU1, i9fSayfalarU2, i9fSayfalarU3, i9fSayfalarU4];
+
 
 const temaAdlari = [
   'Fizik Bilimi ve Kariyer Keşfi',

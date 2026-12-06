@@ -1,5 +1,9 @@
 import type { Kitap, Tema } from '../types';
-import { biyoloji10Temalari } from './i10b-cevaplari';
+import { sayfalar as i10bSayfalarU1 } from './i10b-u1';
+import { sayfalar as i10bSayfalarU2 } from './i10b-u2';
+
+const biyoloji10Temalari = [i10bSayfalarU1, i10bSayfalarU2];
+
 
 const temaAdlari = ['Enerji', 'Ekoloji'];
 

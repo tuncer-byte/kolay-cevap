@@ -1,5 +1,15 @@
 import type { Kitap, Tema } from '../types';
-import { ingilizce9WaymarkCalismaTemalari } from './i9w-waymark-cevaplari';
+import { sayfalar as i9wwaymarkSayfalarU1 } from './i9w-waymark-u1';
+import { sayfalar as i9wwaymarkSayfalarU2 } from './i9w-waymark-u2';
+import { sayfalar as i9wwaymarkSayfalarU3 } from './i9w-waymark-u3';
+import { sayfalar as i9wwaymarkSayfalarU4 } from './i9w-waymark-u4';
+import { sayfalar as i9wwaymarkSayfalarU5 } from './i9w-waymark-u5';
+import { sayfalar as i9wwaymarkSayfalarU6 } from './i9w-waymark-u6';
+import { sayfalar as i9wwaymarkSayfalarU7 } from './i9w-waymark-u7';
+import { sayfalar as i9wwaymarkSayfalarU8 } from './i9w-waymark-u8';
+
+const ingilizce9WaymarkCalismaTemalari = [i9wwaymarkSayfalarU1, i9wwaymarkSayfalarU2, i9wwaymarkSayfalarU3, i9wwaymarkSayfalarU4, i9wwaymarkSayfalarU5, i9wwaymarkSayfalarU6, i9wwaymarkSayfalarU7, i9wwaymarkSayfalarU8];
+
 
 const temaAdlari = [
   'School Life',

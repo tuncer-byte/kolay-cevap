@@ -1,5 +1,15 @@
 import type { Kitap, Tema } from '../types';
-import { ingilizce9CalismaTemalari } from './i9w-cevaplari';
+import { sayfalar as i9wSayfalarU1 } from './i9w-u1';
+import { sayfalar as i9wSayfalarU2 } from './i9w-u2';
+import { sayfalar as i9wSayfalarU3 } from './i9w-u3';
+import { sayfalar as i9wSayfalarU4 } from './i9w-u4';
+import { sayfalar as i9wSayfalarU5 } from './i9w-u5';
+import { sayfalar as i9wSayfalarU6 } from './i9w-u6';
+import { sayfalar as i9wSayfalarU7 } from './i9w-u7';
+import { sayfalar as i9wSayfalarU8 } from './i9w-u8';
+
+const ingilizce9CalismaTemalari = [i9wSayfalarU1, i9wSayfalarU2, i9wSayfalarU3, i9wSayfalarU4, i9wSayfalarU5, i9wSayfalarU6, i9wSayfalarU7, i9wSayfalarU8];
+
 
 const temaAdlari = [
   'School Life & Education',

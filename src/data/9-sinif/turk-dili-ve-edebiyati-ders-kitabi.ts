@@ -1,5 +1,11 @@
 import type { Kitap, Tema } from '../types';
-import { turkDiliEdebiyati9Temalari } from './i9tde-cevaplari';
+import { sayfalar as i9tdeSayfalarU1 } from './i9tde-u1';
+import { sayfalar as i9tdeSayfalarU2 } from './i9tde-u2';
+import { sayfalar as i9tdeSayfalarU3 } from './i9tde-u3';
+import { sayfalar as i9tdeSayfalarU4 } from './i9tde-u4';
+
+const turkDiliEdebiyati9Temalari = [i9tdeSayfalarU1, i9tdeSayfalarU2, i9tdeSayfalarU3, i9tdeSayfalarU4];
+
 
 const temaAdlari = [
   'Sözün İnceliği',

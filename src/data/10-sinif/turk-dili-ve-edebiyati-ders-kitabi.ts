@@ -1,5 +1,11 @@
 import type { Kitap, Tema } from '../types';
-import { turkDiliEdebiyati10Temalari } from './i10tde-cevaplari';
+import { sayfalar as i10tdeSayfalarU1 } from './i10tde-u1';
+import { sayfalar as i10tdeSayfalarU2 } from './i10tde-u2';
+import { sayfalar as i10tdeSayfalarU3 } from './i10tde-u3';
+import { sayfalar as i10tdeSayfalarU4 } from './i10tde-u4';
+
+const turkDiliEdebiyati10Temalari = [i10tdeSayfalarU1, i10tdeSayfalarU2, i10tdeSayfalarU3, i10tdeSayfalarU4];
+
 
 const temaAdlari = [
   'Sözün Ezgisi',

@@ -1,15 +1,24 @@
 import type { Kitap, Tema } from '../types';
-import {
-  ingilizce9DersTekrar1,
-  ingilizce9DersTema1,
-  ingilizce9DersTema2,
-  ingilizce9DersTema3,
-  ingilizce9DersTema4,
-  ingilizce9DersTema5,
-  ingilizce9DersTema6,
-  ingilizce9DersTema7,
-  ingilizce9DersTema8,
-} from './i9d-cevaplari';
+import { sayfalar as i9dSayfalarU1 } from './i9d-u1';
+import { sayfalar as i9dSayfalarU2 } from './i9d-u2';
+import { sayfalar as i9dSayfalarU3 } from './i9d-u3';
+import { sayfalar as i9dSayfalarU4 } from './i9d-u4';
+import { sayfalar as i9dSayfalarU5 } from './i9d-u5';
+import { sayfalar as i9dSayfalarU6 } from './i9d-u6';
+import { sayfalar as i9dSayfalarU7 } from './i9d-u7';
+import { sayfalar as i9dSayfalarU8 } from './i9d-u8';
+import { sayfalar as i9dSayfalarU9 } from './i9d-u9';
+
+const ingilizce9DersTekrar1 = i9dSayfalarU1;
+const ingilizce9DersTema1 = i9dSayfalarU2;
+const ingilizce9DersTema2 = i9dSayfalarU3;
+const ingilizce9DersTema3 = i9dSayfalarU4;
+const ingilizce9DersTema4 = i9dSayfalarU5;
+const ingilizce9DersTema5 = i9dSayfalarU6;
+const ingilizce9DersTema6 = i9dSayfalarU7;
+const ingilizce9DersTema7 = i9dSayfalarU8;
+const ingilizce9DersTema8 = i9dSayfalarU9;
+
 
 const temaAdlari = [
   'Revision 1–2 & School Life & Education',

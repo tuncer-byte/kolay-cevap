@@ -1,5 +1,9 @@
 import type { Kitap, Tema } from '../types';
-import { biyoloji9Temalari } from './i9b-cevaplari';
+import { sayfalar as i9bSayfalarU1 } from './i9b-u1';
+import { sayfalar as i9bSayfalarU2 } from './i9b-u2';
+
+const biyoloji9Temalari = [i9bSayfalarU1, i9bSayfalarU2];
+
 
 export const biyoloji9Ders: Kitap = {
   slug: 'biyoloji-ders-kitabi',

@@ -1,5 +1,10 @@
 import type { Kitap, Tema } from '../types';
-import { tarih11Temalari } from './i11tar-cevaplari';
+import { sayfalar as i11tarSayfalarU1 } from './i11tar-u1';
+import { sayfalar as i11tarSayfalarU2 } from './i11tar-u2';
+import { sayfalar as i11tarSayfalarU3 } from './i11tar-u3';
+
+const tarih11Temalari = [i11tarSayfalarU1, i11tarSayfalarU2, i11tarSayfalarU3];
+
 
 const temaAdlari = [
   'Değişen Dünyada Osmanlı (1683-1789)',

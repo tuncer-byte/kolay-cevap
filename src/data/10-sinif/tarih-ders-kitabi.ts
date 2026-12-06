@@ -1,5 +1,10 @@
 import type { Kitap, Tema } from '../types';
-import { tarih10Temalari } from './i10tar-cevaplari';
+import { sayfalar as i10tarSayfalarU1 } from './i10tar-u1';
+import { sayfalar as i10tarSayfalarU2 } from './i10tar-u2';
+import { sayfalar as i10tarSayfalarU3 } from './i10tar-u3';
+
+const tarih10Temalari = [i10tarSayfalarU1, i10tarSayfalarU2, i10tarSayfalarU3];
+
 
 const temaAdlari = [
   'Türkistan’dan Türkiye’ye (1040-1299)',

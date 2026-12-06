@@ -40,6 +40,7 @@ import { biyoloji11Ders } from './11-sinif/biyoloji-ders-kitabi';
 import { tarih11Ders } from './11-sinif/tarih-ders-kitabi';
 import { cografya11Ders } from './11-sinif/cografya-ders-kitabi';
 import { kimya11Ders } from './11-sinif/kimya-ders-kitabi';
+import { fizik11Ders } from './11-sinif/fizik-ders-kitabi';
 import { almanca8Ders } from './8-sinif/almanca-cydem-ders-kitabi';
 import { almanca8Calisma } from './8-sinif/almanca-cydem-calisma-kitabi';
 import { fen6Kitap1 } from './6-sinif/fen-bilimleri-ders-kitabi-1';
@@ -167,6 +168,7 @@ export const siniflar: Sinif[] = Array.from({ length: 12 }, (_, i) => i + 1).map
             { slug: 'tarih', ad: 'Tarih', kitaplar: [tarih11Ders] },
             { slug: 'cografya', ad: 'Coğrafya', kitaplar: [cografya11Ders] },
             { slug: 'kimya', ad: 'Kimya', kitaplar: [kimya11Ders] },
+            { slug: 'fizik', ad: 'Fizik', kitaplar: [fizik11Ders] },
           ]
       : [],
 }));
