@@ -38,6 +38,7 @@ import { turkce6Kitap1 } from './6-sinif/turkce-ders-kitabi-1';
 import { turkce6Kitap2 } from './6-sinif/turkce-ders-kitabi-2';
 import { almanca6Ders } from './6-sinif/almanca-cydem-ders-kitabi';
 import { almanca6Calisma } from './6-sinif/almanca-cydem-calisma-kitabi';
+import { matematik5Kitap1 } from './5-sinif/matematik-ders-kitabi-1';
 import mebKitaplarJson from './meb-kitaplar.json';
 
 export const SITE_ADI = 'Kolay Cevap';
@@ -48,7 +49,11 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
   no,
   slug: `${no}-sinif`,
   ad: `${no}. Sınıf`,
-  dersler: no === 6
+  dersler: no === 5
+    ? [
+        { slug: 'matematik', ad: 'Matematik', kitaplar: [matematik5Kitap1] },
+      ]
+    : no === 6
     ? [
         { slug: 'matematik', ad: 'Matematik', kitaplar: [matematik6Kitap1, matematik6Kitap2] },
         { slug: 'turkce', ad: 'Türkçe', kitaplar: [turkce6Kitap1, turkce6Kitap2] },
