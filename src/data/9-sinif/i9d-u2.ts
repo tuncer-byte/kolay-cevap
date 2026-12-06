@@ -24,7 +24,7 @@ export const sayfalar: CevapSayfasi[] = [
     [37],
     'Theme 1: Tonlama',
     '<strong>1a.</strong> Olumlu ve olumsuz bildirim cümleleri genellikle düşen; evet-hayır soruları genellikle yükselen tonla okunur. Emin olunan tag question düşebilir; gerçek onay bekleniyorsa yükselebilir. ' +
-      '<strong>2–3.</strong> Ses kaydındaki tonlamaya göre işaretlenmelidir. <strong>4.</strong> 1-c (evet-hayır sorusu), 2-b (tag question), 3-b (bildirim cümlesi). ' +
+      '<strong>2a.</strong> Kurala göre: 1-falling, 2-falling, 3-falling, 4-rising, 5-falling, 6-falling (onay bekleyen tag question), 7-falling; Audio 1.1 ile kontrol edilir. <strong>3.</strong> 1-falling, 2-falling, 3-rising, 4-falling (tag question). <strong>4.</strong> 1-c (evet-hayır sorusu), 2-b (tag question), 3-b (bildirim cümlesi). ' +
       '<strong>Örnek:</strong> <em>Our school has a festival. (falling) / Do you enjoy it? (rising)</em>',
     true,
   ),
@@ -32,7 +32,7 @@ export const sayfalar: CevapSayfasi[] = [
     'sayfa-38',
     [38],
     'Theme 1: Eğitim kelimeleri',
-    '<strong>1a.</strong> Kelime seçimi Scene 3 ses kaydına bağlıdır. <strong>2.</strong> 1-e, 2-d, 3-c, 4-b, 5-a, 6-f. ' +
+    '<strong>1a.</strong> Scene 3’te geçenler: 1-curriculum, 2-global citizenship, 4-schedule, 5-award ceremony, 7-compulsory, 8-collaborative, 10-diverse. Geçmeyenler: educational excursion, comprehensive, school badge, individual learning, intense. <strong>2.</strong> 1-e, 2-d, 3-c, 4-b, 5-a, 6-f. ' +
       '<strong>3.</strong> 1-schedule, 2-curriculum, 3-compulsory, 4-intense, 5-collaborative, 6-diverse (flexible fazla).',
   ),
   olustur(
@@ -56,7 +56,7 @@ export const sayfalar: CevapSayfasi[] = [
     [41],
     'Theme 1: Artikeller ve istek bildirme',
     '<strong>5.</strong> 1-the, 2-the, 3-an, 4-the, 5-–, 6-one, 7-one. Kural sırası: a/an, the, – (zero article), one. ' +
-      '<strong>Modals.</strong> Gereklilik: must; zorunlu olmama: don’t have to; izin/olasılık: can; doğrulama: question tags.',
+      '<strong>Modals 1–3.</strong> Gereklilik: must; zorunlu olmama: don’t have to; izin/olasılık: can; söyleneni kontrol etmek ve onaylatmak için: question tags (don’t you?, do we?).',
   ),
   olustur(
     'sayfa-42',
@@ -71,7 +71,7 @@ export const sayfalar: CevapSayfasi[] = [
     'sayfa-43',
     [43],
     'Theme 1: Okul el kitabı ve karşılaştırma bağlaçları',
-    '<strong>1.</strong> b (School Traditions and Events). <strong>2b.</strong> 1-c, 3-a, 4-b (2 fazla). ' +
+    '<strong>1a.</strong> b (School Traditions and Events). <strong>1c.</strong> 1-appropriately, 2-primarily, 3-efficiently (generally fazla). <strong>2b.</strong> 1-c, 3-a, 4-b (2. cümle eşleşmez). ' +
       '<strong>Örnek FAQ cevabı:</strong> <em>Students should arrive on time and listen respectfully during assemblies. Mobile phones must be kept away during lessons.</em>',
     true,
   ),
@@ -88,9 +88,12 @@ export const sayfalar: CevapSayfasi[] = [
     'sayfa-45-46',
     [45, 46],
     'Theme 1: School Life & Education',
-    '<strong>45. sayfa, 2.</strong> 1-a, 2-b, 3-c, 4-d. ' +
-      '<strong>46. sayfa, fiil biçimleri.</strong> a) starts / is beginning; b) am joining / take; c) study / are preparing. ' +
-      '<strong>46. sayfa, uygun modal örnekleri.</strong> a) must; b) May; c) should. ' +
+    '<strong>45. sayfa, 2.</strong> 1-c, 2-b, 3-a, 4-d. (Emre “Yeah, we usually perform folk dances.” der; Jack “Can I try the folk dance too?” diye sorar; 1 ve 4’teki iki slogan Audio 1.3 ile kontrol edilir.) ' +
+      '<strong>45. sayfa, 3–4.</strong> Hikâyeyi anlatma ve okul geleneği sunumu kişiseldir. ' +
+      '<strong>46. sayfa, Performance Assignment.</strong> Grup projesi; sayfa 171’deki rubrik kullanılır. ' +
+      '<strong>46. sayfa, Self Evaluation 1.</strong> a) curriculum, b) extracurricular, c) compulsory, d) award ceremony (volunteer fazla). ' +
+      '<strong>46. sayfa, 2.</strong> a) starts / is beginning; b) am joining / take; c) study / are preparing. ' +
+      '<strong>46. sayfa, 3.</strong> a) must / have to; b) Can / May; c) should. ' +
       '<strong>Örnek sunum:</strong> <em>At my school, we celebrate Republic Day with a ceremony. Students usually prepare songs and folk dances. This year, we are also organising a photo exhibition. Everyone can take part, and students must respect each other during the event.</em>',
     true,
   ),

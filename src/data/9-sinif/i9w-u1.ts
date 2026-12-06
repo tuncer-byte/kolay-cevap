@@ -5,7 +5,7 @@ export const sayfalar: CevapSayfasi[] = [
     cevapSayfasi(
       1,
       'Theme 1: School Life & Education',
-      '<strong>9. sayfa.</strong> Alıntılar: 1-d, 2-c, 3-a, 4-e. Dinleme yanıtları ses kaydına bağlıdır. ' +
+      '<strong>9. sayfa.</strong> Alıntılar: 1-d, 2-c, 3-a, 4-e. Audio 1.1–1.2 dinleme yanıtları ses kaydına bağlıdır. Pronunciation (Audio 1.3): 1-rising (shall we?), 2-falling (wh- sorusu), 3-rising (evet-hayır sorusu), 4-falling, 5-rising (are you ready?), 6-falling. ' +
         '<strong>10. sayfa.</strong> 1a) 1-T, 2-H. 1b) Örnek: <em>I usually read before bed.</em> / <em>I am studying for a test right now.</em> ' +
         '2) 1-organises, 2-takes, 3-are travelling, 4-decorates, 5-prepares, 6-are helping, 7-enjoy, 8-is checking, 9-are collecting, 10-seems. ' +
         '3) Örnekler: often, never, sometimes, seldom, seldom. 4) isn’t she, don’t you, don’t they, is it, aren’t we. ' +

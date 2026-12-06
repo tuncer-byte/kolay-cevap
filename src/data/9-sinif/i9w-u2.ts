@@ -5,7 +5,7 @@ export const sayfalar: CevapSayfasi[] = [
     cevapSayfasi(
       2,
       'Theme 2: Classroom Life & Learning',
-      '<strong>15. sayfa.</strong> İlk etkinlik ve dinleme soruları ses kaydına bağlıdır. ' +
+      '<strong>15. sayfa.</strong> Dinleme soruları Audio 2.1–2.3 kaydına bağlıdır. Pronunciation 1a (Audio 2.4): 1-rising (evet-hayır sorusu), 2-falling, 3-falling, 4-falling (wh- sorusu), 5-falling (konuşmacı emin; emin değilse rising). ' +
         '<strong>16. sayfa.</strong> 1) The opening speech starts at 10:30. The first workshop begins at 11:00. The sculpture show starts at 13:00. The closing ceremony takes place at 16:00. ' +
         '2) Rosa is working on poster designs after dinner. She is practising her speech with Amira online tonight. She is printing the posters tomorrow morning. ' +
         '3) Renan is always speaking loudly; Edith is always leaving her palette messy; Saad is always spilling water. ' +

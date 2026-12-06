@@ -7,7 +7,7 @@ export const sayfalar: CevapSayfasi[] = [
     [106],
     'Theme 6: Kültürler arası arkadaşlık ve etkinlikler',
     '<strong>1a.</strong> 1-a, 2-e, 3-b, 4-d (c fazla). <strong>2.</strong> 1-c, 2-f, 3-b, 4-d, 5-a (e fazla). ' +
-      '<strong>3.</strong> d, b, a, e, c, f. <strong>4.</strong> T, T, F, T, F, T. ' +
+      '<strong>3.</strong> Doğru sıra: d, b, a, e, c, f (a-3, b-2, c-5, d-1, e-4, f-6). <strong>4.</strong> 1-T, 2-F (Diego insanların nane çayı sattığını görür), 3-F (hızlı doğruyor), 4-T, 5-F, 6-T. ' +
       '<strong>5–6.</strong> Yanıtlar kişiseldir.',
     true,
   ),
@@ -15,14 +15,14 @@ export const sayfalar: CevapSayfasi[] = [
     'sayfa-107',
     [107],
     'Theme 6: Telaffuz',
-    '<strong>1–4.</strong> Telaffuz ve dinleme çalışmaları ilgili ses kayıtlarıyla yapılır; 2b ve 3a yanıtları kayıttan doğrulanmalıdır.',
+    '<strong>1–4.</strong> Telaffuz ve dinleme çalışmaları ilgili ses kayıtlarıyla yapılır. 2b’de sessiz harf grupları: calm (walk gibi l okunmaz), autumn (solemn gibi n okunmaz), psychologist (receipt gibi p okunmaz); slow, coach/global/moment ile aynı /əʊ/ sesini taşır. 3a’da örnekler: box (shot), limn (solemn), psychologist (receipt), coach (coach), talk (walk). Kalan eşleştirmeler Audio 6.2–6.3 ile kontrol edilir.',
   ),
   olustur(
     'sayfa-108',
     [108],
     'Theme 6: Yemek ve kültür kelimeleri',
-    '<strong>1a.</strong> leaflet, civilisation(s), protein, parade, flavour, portion, spice, combination, consumption. <strong>1c.</strong> Food: protein, flavour, portion, spice, combination, consumption. Cultural diversity/events: opponent, leaflet, civilisation, legend, parade, applicant, representative, fame. Globalisation: conservation. ' +
-      '<strong>2a.</strong> 1-adjectives, 2-examples, 3-contrast, 4-examples, 5-examples. <strong>2b.</strong> 1-balanced, 2-inherited, 3-affordable, 4-organic (beneficial fazla).',
+    '<strong>1a.</strong> leaflet, civilisation(s), protein, parade, flavour, portion, spice, combination, consumption. <strong>1c.</strong> Food: protein, flavour, portion, spice, combination, consumption. Cultural diversity/events: opponent, leaflet, civilisation, legend, myth, parade, applicant, representative, fame. Globalisation: conservation. ' +
+      '<strong>2a.</strong> organic: adjectives (completely natural, without harmful substances); balanced: examples (protein, fresh herbs, local spices); affordable: cause-effect (you can eat well without spending much); inherited: examples (from generation to generation); dairy: examples (milk and yoghurt). <strong>2b.</strong> 1-balanced, 2-inherited, 3-affordable, 4-organic (dairy fazla).',
     true,
   ),
   olustur(
@@ -37,7 +37,7 @@ export const sayfalar: CevapSayfasi[] = [
     'sayfa-110-111',
     [110, 111],
     'Theme 6: Olasılık, zorunluluk, izin ve tavsiye',
-    '<strong>110, 1.</strong> 1-probability, 2-lack of probability, 3-speculation, 4-deduction. <strong>2.</strong> 1a-can’t, 1b-could; 2a-may, 2b-must. ' +
+    '<strong>110, 1b.</strong> 1 ve 4 (must be, might win) olasılık/çıkarım; 2 (might be) tahmin; 3 (can’t be) olasılık dışı. <strong>Tool Box.</strong> 1-probability, 2-lack of probability, 3-speculation, 4-deduction. <strong>2.</strong> 1a-can’t, 1b-could; 2a-may, 2b-must. ' +
       '<strong>Tool Box.</strong> obligation & necessity; past obligation; lack of obligation. <strong>4.</strong> Obligation & necessity-2; lack of obligation-1; past obligation-3. ' +
       '<strong>111, 5.</strong> 1-prohibition, 2-permission/lack of prohibition. <strong>Tool Box.</strong> prohibition; lack of prohibition/permission. <strong>7.</strong> 1-advice, 2-present or future ability. ' +
       '<strong>8.</strong> had better; be able to; could; had better.',
@@ -62,8 +62,9 @@ export const sayfalar: CevapSayfasi[] = [
     'sayfa-115-116',
     [115, 116],
     'Theme 6: Life in the World & Culture',
-    '<strong>115. sayfa, 2.</strong> 1-a, 2-c, 3-b, 4-d. ' +
-      '<strong>116. sayfa, modals.</strong> a) might; b) don’t have to; c) need to; d) can’t. ' +
+    '<strong>115. sayfa, 2.</strong> 1-d, 2-c, 3-b, 4-a. (Lyra çalma listesi için “Your playlist travels more than we do.” der; wasabi sorusuna “Be brave… in appropriate portions!”; “Global life, huh?” sorusuna “We’re all connected more than we think.”; dünya haberleri gelince “That must be globalisation in one day.”) ' +
+      '<strong>116. sayfa, kelimeler.</strong> a) flavour; b) parade; c) tradition (globalisation fazla). ' +
+      '<strong>116. sayfa, modals.</strong> a) might; b) don’t have to; c) need to (should de olabilir); d) can’t. ' +
       '<strong>Örnek kültür portfolyosu:</strong> <em>Türkiye connects with the world through food, music and sport. People enjoy dishes such as kebabs and baklava, while Turkish athletes and artists meet international audiences. Globalisation makes cultural exchange easier, but traditions should also be respected.</em>',
     true,
   ),
