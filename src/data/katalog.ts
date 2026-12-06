@@ -19,6 +19,7 @@ import { ingilizce8Ders } from './8-sinif/ingilizce-cydem-ders-kitabi';
 import { ingilizce8Calisma } from './8-sinif/ingilizce-cydem-calisma-kitabi';
 import { ingilizce9Ders } from './9-sinif/ingilizce-ders-kitabi';
 import { ingilizce9Calisma } from './9-sinif/ingilizce-calisma-kitabi';
+import { ingilizce9WaymarkDers } from './9-sinif/ingilizce-waymark-ders-kitabi';
 import { ingilizce9WaymarkCalisma } from './9-sinif/ingilizce-waymark-calisma-kitabi';
 import { almanca8Ders } from './8-sinif/almanca-cydem-ders-kitabi';
 import { almanca8Calisma } from './8-sinif/almanca-cydem-calisma-kitabi';
@@ -122,7 +123,7 @@ export const siniflar: Sinif[] = Array.from({ length: 12 }, (_, i) => i + 1).map
         ]
       : no === 9
         ? [
-            { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce9Ders, ingilizce9Calisma, ingilizce9WaymarkCalisma] },
+            { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce9Ders, ingilizce9Calisma, ingilizce9WaymarkDers, ingilizce9WaymarkCalisma] },
           ]
       : [],
 }));
