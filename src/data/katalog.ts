@@ -30,6 +30,8 @@ import { sosyalBilgiler6Kitap1 } from './6-sinif/sosyal-bilgiler-ders-kitabi-1';
 import { sosyalBilgiler6Kitap2 } from './6-sinif/sosyal-bilgiler-ders-kitabi-2';
 import { turkce6Kitap1 } from './6-sinif/turkce-ders-kitabi-1';
 import { turkce6Kitap2 } from './6-sinif/turkce-ders-kitabi-2';
+import { almanca6Ders } from './6-sinif/almanca-cydem-ders-kitabi';
+import { almanca6Calisma } from './6-sinif/almanca-cydem-calisma-kitabi';
 import mebKitaplarJson from './meb-kitaplar.json';
 
 export const SITE_ADI = 'Kolay Cevap';
@@ -47,6 +49,7 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
         { slug: 'sosyal-bilgiler', ad: 'Sosyal Bilgiler', kitaplar: [sosyalBilgiler6Kitap1, sosyalBilgiler6Kitap2] },
         { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fen6Kitap1, fen6Kitap2] },
         { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce6Ders, ingilizce6Calisma] },
+        { slug: 'almanca-cydem', ad: 'Almanca (ÇYDEM)', kitaplar: [almanca6Ders, almanca6Calisma] },
         { slug: 'arapca', ad: 'Arapça', kitaplar: [arapca6Ders] },
       ]
     : no === 7
