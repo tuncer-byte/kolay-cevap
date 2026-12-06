@@ -28,14 +28,14 @@ import Taban from '../layouts/Taban.astro';
     kelimeler.forEach((k, i) => {
       const sonraki = kelimeler[i + 1] || '';
       if (/^\d+$/.test(k)) {
-        if (/^sinif/.test(sonraki) && +k >= 1 && +k <= 8) sinif = +k;
+        if (/^sinif/.test(sonraki) && +k >= 1 && +k <= 12) sinif = +k;
         else if (/^kitap/.test(sonraki) && +k <= 3) kitapNo = +k;
         else if (/^(sayfa|s)$/.test(kelimeler[i - 1] || '') || sayfa === null) sayfa = +k;
       } else if (!/^(sinif|sayfa|s|cevap|cevaplari|cevaplar|ders|kitabi|kitap|meb|yayinlari|sinifi)$/.test(k)) sozler.push(k);
     });
-    // "7 matematik 45" gibi: ilk sayı 1-8 ise ve başka sayı da varsa sınıf kabul et
+    // "9 ingilizce 45" gibi: ilk sayı sınıf, son sayı sayfa kabul edilir
     const sayilar = kelimeler.filter((k) => /^\d+$/.test(k)).map(Number);
-    if (sinif === null && sayilar.length >= 2 && sayilar[0] <= 8) { sinif = sayilar[0]; sayfa = sayilar[sayilar.length - 1]; }
+    if (sinif === null && sayilar.length >= 2 && sayilar[0] <= 12) { sinif = sayilar[0]; sayfa = sayilar[sayilar.length - 1]; }
     const kitaplar = await (await fetch('/arama.json')).json();
     const hepsi = kitaplar;
     const uyan = hepsi.filter((k) => (sinif === null || k.sinif === sinif) && (kitapNo === null || k.no === kitapNo) &&

@@ -39,14 +39,14 @@ const kitapAdi = (k: (typeof son)[number]) => `${k.kitap.yayinevi} ${k.ders.ad} 
 const kitaplar = aktifSiniflar().flatMap((s) => s.dersler.flatMap((d) => d.kitaplar.map((k) => ({ s, d, k }))));
 const sss = [
   { s: 'Ders kitabı cevaplarına nasıl ulaşırım?', c: 'Hızlı Cevap Bul kutusundan sınıfını, dersini ve kitabını seçip sayfa numarasını yaz. Üstteki arama kutusuna "7. sınıf matematik sayfa 45" gibi yazarak da doğrudan sayfaya gidebilirsin.' },
-  { s: 'Cevaplar Türkiye Yüzyılı Maarif Modeli (yeni müfredat) kitaplarına göre mi hazırlanıyor?', c: 'Evet. 2026-2027 eğitim öğretim yılında 1, 2, 3, 5, 6 ve 7. sınıflarda uygulanan Türkiye Yüzyılı Maarif Modeli (tymm.meb.gov.tr) kitapları ve tüm sınıflardaki güncel MEB ders kitapları esas alınır. Tema bazlı etkinlikler ve açık uçlu sorular sayfa sayfa çözülür.' },
+  { s: 'Cevaplar Türkiye Yüzyılı Maarif Modeli (yeni müfredat) kitaplarına göre mi hazırlanıyor?', c: 'Evet. 2026-2027 eğitim öğretim yılında uygulanan Türkiye Yüzyılı Maarif Modeli kitapları ve tüm sınıflardaki güncel MEB ders kitapları esas alınır. Tema bazlı etkinlikler ve açık uçlu sorular sayfa sayfa çözülür.' },
   { s: 'Sayfa numaraları kitabımla aynı mı?', c: 'Evet. Cevaplar yeni müfredat kitabının sayfa numaralarına göre sıralanmıştır; her kitap sayfasının etkinlik ve değerlendirme çözümleri ayrı bir sayfadadır.' },
   { s: 'Cevaplar ücretsiz mi?', c: 'Evet, sitedeki tüm ders ve çalışma kitabı cevapları ücretsizdir ve üyelik gerekmez.' },
   { s: 'Bir cevap hatalıysa ne yapmalıyım?', c: 'Cevap sayfasının altındaki "Bize yaz" bağlantısından bildirebilirsin. Düzelttiğimiz hataları düzeltme kaydında listeliyoruz.' },
 ];
 const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })) };
 ---
-<Taban baslik={`Maarif Modeli Ders Kitabı Cevapları 2026-2027 | ${SITE_ADI}`} aciklama="Güncel Maarif Modeli cevapları: 1-8. sınıf MEB ders ve çalışma kitabı etkinlik çözümleri, 2026-2027 yeni müfredata göre sayfa sayfa ve açıklamalı." menu="anasayfa" sema={[sssSema]} serit={false}>
+<Taban baslik={`MEB Ders Kitabı Cevapları 2026-2027 | ${SITE_ADI}`} aciklama="1-12. sınıf MEB ders ve çalışma kitabı cevapları; yeni müfredat ve lise kitapları için güncel, sayfa sayfa çözümler." menu="anasayfa" sema={[sssSema]} serit={false}>
   <section slot="ust" class="hero">
     <div class="hero-susler" aria-hidden="true">
       <span class="sus-nokta sol"></span><span class="sus-nokta sag"></span>
@@ -57,9 +57,9 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     <div class="kap hero-ic">
       <div class="hero-metin">
         <svg aria-hidden="true" class="sus-kitap" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M80 24C64 12 38 8 12 12v80c26-4 52 0 68 12 16-12 42-16 68-12V12c-26-4-52 0-68 12Z"/><path d="M80 24v80"/><path d="M26 32c14-2 28 0 40 6M26 46c14-2 28 0 40 6M26 60c14-2 28 0 40 6M26 74c14-2 28 0 40 6M94 38c12-6 26-8 40-6M94 52c12-6 26-8 40-6M94 66c12-6 26-8 40-6M94 80c12-6 26-8 40-6"/></svg>
-        <span class="hero-rozet"><Ikon ad="takvim" boyut={20} />2026–2027 Maarif Modeli · Güncel Cevaplar</span>
-        <h1>Maarif Modeli Ders Kitabı <span>Cevapları</span></h1>
-        <p class="hero-aciklama">1-8. sınıf Türkiye Yüzyılı Maarif Modeli ve güncel MEB ders kitaplarının etkinlik cevapları, sayfa sayfa. Sınıfını, dersini ve sayfa numarasını seç; cevaplar hemen açılsın.</p>
+        <span class="hero-rozet"><Ikon ad="takvim" boyut={20} />2026–2027 MEB · İlkokuldan Liseye</span>
+        <h1>MEB Ders Kitabı <span>Cevapları</span></h1>
+        <p class="hero-aciklama">1-12. sınıf güncel MEB ders ve çalışma kitaplarının cevapları, sayfa sayfa. Lise içeriklerine 9. sınıf İngilizce ile başlıyoruz.</p>
         <form class="hero-ara" action="/ara/" method="get" role="search">
           <Ikon ad="ara" boyut={22} />
           <label class="gizli-etiket" for="hero-q">Kitap veya sayfa ara</label>
@@ -94,7 +94,7 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
       <nav class="sinif-bant" aria-labelledby="sinif-bant-baslik">
         <div class="sb-sol">
           <h2 id="sinif-bant-baslik"><Ikon ad="kep" boyut={26} />Ders Seçin</h2>
-          <p>Güncel Maarif cevaplarına ulaşmak için sınıfınızı seçin.</p>
+          <p>İlkokul, ortaokul veya lise sınıfınızı seçin.</p>
         </div>
         <ul class="sinif-daireler">
           {siniflar.map((s) => (
@@ -118,13 +118,15 @@ const sssSema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
       {siniflar.map((s) => (
         <div class="panel" data-panel={s.no} hidden={s.no !== varsayilan}>
           <div class="panel-bas"><h3>{s.ad} ders kitabı cevapları</h3><a href={`/${s.slug}/`}>Tümünü listele</a></div>
-          <ul class="ders-satirlar">
-            {sinifDersleri(s.no).map((d, i) => {
-              const ders = s.dersler.find((x) => x.slug === d.slug);
-              const url = ders ? `/${s.slug}/${d.slug}/` : `/${s.slug}/#${d.slug}`;
-              return <li><a href={url} class={ders ? '' : 'yakinda'}>{dersKapagi(s.no, d.slug) ? <img class="mini-kapak" src={dersKapagi(s.no, d.slug)} alt={`${s.ad} ${d.ad} kitap kapağı`} width="150" height="214" loading="lazy" /> : <span class={`ders-ikon ton-${(i % 8) + 1}`}><Ikon ad={dersIkonAdi(d.slug)} boyut={20} /></span>}<span class="ders-ad"><b>{s.ad} {d.ad}</b><small>{ders ? 'Ders kitabı cevapları hazır' : 'Kitaplar · cevaplar yakında'}</small></span><Ikon ad="sag" boyut={18} class="ok-ikon" /></a></li>;
-            })}
-          </ul>
+          {sinifDersleri(s.no).length ? (
+            <ul class="ders-satirlar">
+              {sinifDersleri(s.no).map((d, i) => {
+                const ders = s.dersler.find((x) => x.slug === d.slug);
+                const url = ders ? `/${s.slug}/${d.slug}/` : `/${s.slug}/#${d.slug}`;
+                return <li><a href={url} class={ders ? '' : 'yakinda'}>{dersKapagi(s.no, d.slug) ? <img class="mini-kapak" src={dersKapagi(s.no, d.slug)} alt={`${s.ad} ${d.ad} kitap kapağı`} width="150" height="214" loading="lazy" /> : <span class={`ders-ikon ton-${(i % 8) + 1}`}><Ikon ad={dersIkonAdi(d.slug)} boyut={20} /></span>}<span class="ders-ad"><b>{s.ad} {d.ad}</b><small>{ders ? 'Ders kitabı cevapları hazır' : 'Kitaplar · cevaplar yakında'}</small></span><Ikon ad="sag" boyut={18} class="ok-ikon" /></a></li>;
+              })}
+            </ul>
+          ) : <p class="panel-bos">Bu sınıfın lise ders kitapları sırayla eklenecek. İlk olarak İngilizce cevapları hazırlanıyor.</p>}
         </div>
       ))}
     </div>

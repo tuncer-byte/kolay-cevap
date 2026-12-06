@@ -64,8 +64,8 @@ import mebKitaplarJson from './meb-kitaplar.json';
 export const SITE_ADI = 'Kolay Cevap';
 export const SITE_SLOGAN = 'Ders kitabı cevapları, sayfa sayfa ve açıklamalı';
 
-/** 1-8. sınıfların tamamı listelenir; içeriği olmayanlar "yakında" görünür. */
-export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
+/** 1-12. sınıflar listelenir; kitaplar ve cevaplar eklendikçe sınıf sayfaları açılır. */
+export const siniflar: Sinif[] = Array.from({ length: 12 }, (_, i) => i + 1).map((no) => ({
   no,
   slug: `${no}-sinif`,
   ad: `${no}. Sınıf`,
@@ -139,7 +139,7 @@ export const dersIkonu = (ad: string) => DERSLER.find((d) => d.ad === ad || d.sl
 export const aktifSiniflar = () => siniflar.filter((s) => s.dersler.length > 0);
 
 /** 2026-2027 eğitim yılında Türkiye Yüzyılı Maarif Modeli (yeni müfredat) uygulanan sınıflar. */
-export const maarifSinifiMi = (sinifNo: number) => [1, 2, 3, 5, 6, 7].includes(sinifNo);
+export const maarifSinifiMi = (sinifNo: number) => [1, 2, 3, 5, 6, 7, 9, 10, 11].includes(sinifNo);
 
 export interface SayfaKonumu {
   sinif: Sinif;
@@ -203,7 +203,7 @@ export function sayfaBulucuVerisi() {
   }));
 }
 
-/** tymm.meb.gov.tr'deki 1-8. sınıf ders ve çalışma kitapları (kapaklar public/kapak/ altında). */
+/** tymm.meb.gov.tr'deki ders ve çalışma kitapları (kapaklar public/kapak/ altında). */
 export interface MebKitap {
   id: number; sinif: number; ders: string; dersSlug: string; tur: string; turAd: string;
   no: number | null; ad: string; kapak: string; resmiSayfa: string;

@@ -16,7 +16,7 @@ const gunAdi = (t: string) => new Date(t + 'T12:00:00').toLocaleDateString('tr-T
 const kitapAdi = (k: (typeof liste)[number]) => `${k.kitap.yayinevi} ${k.ders.ad} ${k.kitap.ad}`;
 const sonTarih = liste[0]?.sayfa.guncelleme;
 const baslik = 'Son Eklenen Ders Kitabı Cevapları (Maarif Modeli 2026-2027)';
-const aciklama = `${SITE_ADI}'a en son eklenen Maarif Modeli ve MEB ders kitabı cevapları. 1-8. sınıf yeni çözülen sayfalar, en yeniden eskiye.`;
+const aciklama = `${SITE_ADI}'a en son eklenen Maarif Modeli ve MEB ders kitabı cevapları. 1-12. sınıf yeni çözülen sayfalar, en yeniden eskiye.`;
 const site = Astro.site!;
 const sema = {
   '@context': 'https://schema.org',

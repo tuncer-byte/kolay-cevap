@@ -1150,5 +1150,29 @@
   "ad": "8. Sınıf İngilizce (ÇYDEM) Ders Kitabı",
   "kapak": "/kapak/8-sinif-ingilizce-cydem-ders-kitabi.webp",
   "resmiSayfa": "https://tymm.meb.gov.tr/kitap/302/coklu-yabanci-dil-egitim-modeli-ingilizce-8sinif-ders-kitabi"
+ },
+ {
+  "id": 408,
+  "sinif": 9,
+  "ders": "İngilizce",
+  "dersSlug": "ingilizce",
+  "tur": "ders",
+  "turAd": "Ders Kitabı",
+  "no": null,
+  "ad": "9. Sınıf İngilizce Ders Kitabı",
+  "kapak": "/kapak/9-sinif-ingilizce-ders-kitabi.webp",
+  "resmiSayfa": "https://tymm.meb.gov.tr/kitap/408/ingilizce-dersi-9sinif-ders-kitabi"
+ },
+ {
+  "id": 409,
+  "sinif": 9,
+  "ders": "İngilizce",
+  "dersSlug": "ingilizce",
+  "tur": "calisma",
+  "turAd": "Çalışma Kitabı",
+  "no": null,
+  "ad": "9. Sınıf İngilizce Çalışma Kitabı",
+  "kapak": "/kapak/9-sinif-ingilizce-calisma-kitabi.webp",
+  "resmiSayfa": "https://tymm.meb.gov.tr/kitap/409/ingilizce-dersi-9sinif-calisma-kitabi"
  }
 ]

@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
   const satirlar: string[] = [
     `# ${SITE_ADI}`,
     '',
-    `> ${SITE_SLOGAN}. 1-8. sınıf MEB ders kitabı ve çalışma kitabı cevapları (Türkiye Yüzyılı Maarif Modeli, 2026-2027). Her kitap sayfasının cevabı ayrı bir adreste, kısa "neden" açıklamasıyla.`,
+    `> ${SITE_SLOGAN}. 1-12. sınıf MEB ders kitabı ve çalışma kitabı cevapları (Türkiye Yüzyılı Maarif Modeli, 2026-2027). Lise içerikleri en çok talep gören derslerden başlayarak eklenir.`,
     '',
     'Bu site Millî Eğitim Bakanlığı ile bağlantılı değildir. Cevaplar ve açıklamalar ekibimiz tarafından yazılır; kitap metni veya görseli yayımlanmaz. Alıntılarken ilgili sayfaya bağlantı verin.',
     '',

@@ -37,6 +37,10 @@
   --t6: #c4677f;
   --t7: #4b8f86;
   --t8: #5b6fb3;
+  --t9: #b66b3d;
+  --t10: #3f829a;
+  --t11: #855b9e;
+  --t12: #65756a;
 }
 
 .ton-1 {
@@ -69,6 +73,22 @@
 
 .ton-8 {
   --ton: var(--t8);
+}
+
+.ton-9 {
+  --ton: var(--t9);
+}
+
+.ton-10 {
+  --ton: var(--t10);
+}
+
+.ton-11 {
+  --ton: var(--t11);
+}
+
+.ton-12 {
+  --ton: var(--t12);
 }
 
 html {
@@ -2088,7 +2108,7 @@ footer.alt .alt-not a {
 
 /* ==========================================================
    Yeni tasarım (Aralık 2026): yuvarlak üst çubuk, ana sayfa hero,
-   Hızlı Cevap Bul kartı ve 1-8. sınıf daireleri.
+   Hızlı Cevap Bul kartı ve 1-12. sınıf daireleri.
    ========================================================== */
 :root {
   --turuncu: #f7791e;
@@ -2605,6 +2625,10 @@ body.ana-sayfa {
 .d-6 { --c1: #f2799b; --c2: #e0507a; }
 .d-7 { --c1: #3cbfa6; --c2: #1f9f8a; }
 .d-8 { --c1: #7f84e6; --c2: #5a5fcf; }
+.d-9 { --c1: #d98b59; --c2: #b66b3d; }
+.d-10 { --c1: #5fa1b8; --c2: #3f829a; }
+.d-11 { --c1: #a17ab7; --c2: #855b9e; }
+.d-12 { --c1: #829286; --c2: #65756a; }
 
 .ana-sayfa main {
   padding-top: 24px;

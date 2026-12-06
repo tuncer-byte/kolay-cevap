@@ -18,9 +18,9 @@ import {
 } from '../../data/katalog';
 import type { Sinif } from '../../data/types';
 
-/** Kataloğunda kitap olan her sınıfın sayfası üretilir; cevabı olmayan sınıflar noindex kalır. */
+/** 1-12. sınıflar listelenir; cevabı olmayan sınıflar noindex kalır. */
 export function getStaticPaths() {
-  return siniflar.filter((s) => mebKitaplari(s.no).length > 0).map((sinif) => ({ params: { sinif: sinif.slug }, props: { sinif } }));
+  return siniflar.map((sinif) => ({ params: { sinif: sinif.slug }, props: { sinif } }));
 }
 
 const { sinif } = Astro.props as { sinif: Sinif };
@@ -50,7 +50,9 @@ const ilkKapak = sinif.dersler[0]?.kitaplar[0]?.kapak ?? mebKitaplari(sinif.no)[
 
 const aciklama = hazirVar
   ? `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli ' : ''}MEB ders ve çalışma kitabı cevapları: ${hazirDersAdlari.join(', ')} kitaplarının sayfa sayfa çözümleri (${toplamSayfa} sayfa, ${toplamSoru} soru).`
-  : `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}MEB ders ve çalışma kitapları: ${tumDersAdlari.join(', ')}. Cevaplar yakında.`;
+  : tumDersAdlari.length
+    ? `${yil} ${sinif.ad} ${maarif ? 'Türkiye Yüzyılı Maarif Modeli (yeni müfredat) ' : ''}MEB ders ve çalışma kitapları: ${tumDersAdlari.join(', ')}. Cevaplar yakında.`
+    : `${yil} ${sinif.ad} MEB ders kitabı cevapları hazırlanıyor. Bu sınıfın ders ve kitap kataloğu yakında eklenecek.`;
 
 const sss = [
   {
@@ -63,7 +65,9 @@ const sss = [
     s: `${sinif.ad} hangi derslerin kitap cevapları sitede yer alıyor?`,
     c: hazirVar
       ? `Şu anda ${hazirDersAdlari.join(', ')} derslerine ait ${hazirKitaplar.length} kitapta toplam ${toplamSayfa} sayfa ve ${toplamSoru} sorunun çözümleri yayındadır. Katalogdaki ${tumDersAdlari.join(', ')} kitapları da düzenli olarak eklenmektedir.`
-      : `${sinif.ad} kataloğunda ${tumDersAdlari.join(', ')} derslerine ait ${mebKitaplari(sinif.no).length} kitap listelenmektedir; çözümler hazırlanıp yayınlandıkça bu sayfada açılacaktır.`,
+      : tumDersAdlari.length
+        ? `${sinif.ad} kataloğunda ${tumDersAdlari.join(', ')} derslerine ait ${mebKitaplari(sinif.no).length} kitap listelenmektedir; çözümler hazırlanıp yayınlandıkça bu sayfada açılacaktır.`
+        : `${sinif.ad} kitap kataloğu hazırlanıyor. Cevapları en çok talep gören derslerden başlayarak ekleyeceğiz.`,
   },
   {
     s: `Kitabımdaki sayfa numarasıyla sitedeki cevapları nasıl eşleştiririm?`,
@@ -121,6 +125,7 @@ const sssSema = {
         ? <> Şu anda <b>{hazirKitaplar.length} kitapta {toplamSayfa} sayfa ve {toplamSoru} sorunun</b> sayfa sayfa çözümü hazır; kitabına dokunup sayfa numaranı seç.</>
         : ' Bu sınıfın cevaplarını hazırlıyoruz; kitaplar eklendikçe burada açılacak.'}
     </p>
+    {dersler.length === 0 && <p class="uyari">Bu sınıfın kitap kataloğu hazırlanıyor. Lise düzeyinde içerikleri öncelikle İngilizce gibi daha çok aranan derslerden başlayarak ekleyeceğiz.</p>}
 
     <nav class="atla" aria-label="Sayfa içi hızlı geçiş">
       {dersler.map((d) => <a href={`#${d.slug}`}>{d.ad}</a>)}
