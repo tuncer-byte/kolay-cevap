@@ -87,7 +87,7 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
       <div class="kap ust-ic">
         <a class="logo" href="/" aria-label={`${SITE_ADI} ana sayfa`}><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" alt={SITE_ADI} width="487" height="120" /></a>
         <nav class="ana-menu" aria-label="Ana menü">
-          {menuler.slice(0, 1).map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined} class={menu === 'anasayfa' ? 'secili' : undefined}><Ikon ad={m.ikon} boyut={20} />{m.ad}</a>)}
+          {menuler.slice(0, 1).map((m) => <a href={m.url} aria-current={menu === m.id ? 'page' : undefined} class={menu === m.id ? 'secili' : undefined}><Ikon ad={m.ikon} boyut={20} />{m.ad}</a>)}
           <div class="acilir">
             <button type="button" class={aktifSinif ? 'acilir-dugme etkin' : 'acilir-dugme'} aria-expanded="false" aria-controls="sinif-menu"><Ikon ad="kep" boyut={20} />Sınıflar<Ikon ad="asagi" boyut={16} class="acilir-ok" /></button>
             <ul class="acilir-panel" id="sinif-menu">
