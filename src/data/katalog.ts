@@ -28,6 +28,7 @@ import { cografya9Ders } from './9-sinif/cografya-ders-kitabi';
 import { ingilizce10Calisma } from './10-sinif/ingilizce-calisma-kitabi';
 import { ingilizce10Ders } from './10-sinif/ingilizce-ders-kitabi';
 import { biyoloji10Ders } from './10-sinif/biyoloji-ders-kitabi';
+import { tarih10Ders } from './10-sinif/tarih-ders-kitabi';
 import { turkDiliVeEdebiyati10Ders } from './10-sinif/turk-dili-ve-edebiyati-ders-kitabi';
 import { almanca8Ders } from './8-sinif/almanca-cydem-ders-kitabi';
 import { almanca8Calisma } from './8-sinif/almanca-cydem-calisma-kitabi';
@@ -142,6 +143,7 @@ export const siniflar: Sinif[] = Array.from({ length: 12 }, (_, i) => i + 1).map
             { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce10Ders, ingilizce10Calisma] },
             { slug: 'turk-dili-ve-edebiyati', ad: 'Türk Dili ve Edebiyatı', kitaplar: [turkDiliVeEdebiyati10Ders] },
             { slug: 'biyoloji', ad: 'Biyoloji', kitaplar: [biyoloji10Ders] },
+            { slug: 'tarih', ad: 'Tarih', kitaplar: [tarih10Ders] },
           ]
       : [],
 }));
