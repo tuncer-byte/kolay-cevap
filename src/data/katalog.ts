@@ -21,6 +21,7 @@ import { ingilizce9Ders } from './9-sinif/ingilizce-ders-kitabi';
 import { ingilizce9Calisma } from './9-sinif/ingilizce-calisma-kitabi';
 import { ingilizce9WaymarkDers } from './9-sinif/ingilizce-waymark-ders-kitabi';
 import { ingilizce9WaymarkCalisma } from './9-sinif/ingilizce-waymark-calisma-kitabi';
+import { turkDiliVeEdebiyati9Ders } from './9-sinif/turk-dili-ve-edebiyati-ders-kitabi';
 import { almanca8Ders } from './8-sinif/almanca-cydem-ders-kitabi';
 import { almanca8Calisma } from './8-sinif/almanca-cydem-calisma-kitabi';
 import { fen6Kitap1 } from './6-sinif/fen-bilimleri-ders-kitabi-1';
@@ -124,6 +125,7 @@ export const siniflar: Sinif[] = Array.from({ length: 12 }, (_, i) => i + 1).map
       : no === 9
         ? [
             { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce9Ders, ingilizce9Calisma, ingilizce9WaymarkDers, ingilizce9WaymarkCalisma] },
+            { slug: 'turk-dili-ve-edebiyati', ad: 'Türk Dili ve Edebiyatı', kitaplar: [turkDiliVeEdebiyati9Ders] },
           ]
       : [],
 }));
@@ -132,6 +134,7 @@ export const siniflar: Sinif[] = Array.from({ length: 12 }, (_, i) => i + 1).map
 export const DERSLER = [
   { ad: 'Matematik', slug: 'matematik', ikon: 'matematik' },
   { ad: 'Türkçe', slug: 'turkce', ikon: 'turkce' },
+  { ad: 'Türk Dili ve Edebiyatı', slug: 'turk-dili-ve-edebiyati', ikon: 'turkce' },
   { ad: 'Fen Bilimleri', slug: 'fen-bilimleri', ikon: 'fen' },
   { ad: 'Sosyal Bilgiler', slug: 'sosyal-bilgiler', ikon: 'sosyal' },
   { ad: 'İngilizce', slug: 'ingilizce', ikon: 'ingilizce' },
