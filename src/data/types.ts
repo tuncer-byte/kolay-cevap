@@ -83,6 +83,7 @@ export interface Tema {
 export interface Kitap {
   slug: string; // "ders-kitabi-1"
   ad: string; // "Ders Kitabı 1. Kitap"
+  mebKitapId?: number;
   /** Kitabın cilt numarası (1. kitap, 2. kitap); tek ciltse boş bırakılır. */
   no?: number;
   tur: 'ders' | 'calisma';

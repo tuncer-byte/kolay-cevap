@@ -36,6 +36,7 @@ const sayfalar = [
 export const ingilizce9Ders: Kitap = {
   slug: 'ders-kitabi',
   ad: 'Ders Kitabı',
+  mebKitapId: 408,
   tur: 'ders',
   yayinevi: 'MEB Yayınları',
   egitimYili: '2026-2027',

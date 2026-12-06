@@ -15,6 +15,7 @@ const temaAdlari = [
 export const ingilizce9Calisma: Kitap = {
   slug: 'calisma-kitabi',
   ad: 'Çalışma Kitabı',
+  mebKitapId: 409,
   tur: 'calisma',
   yayinevi: 'MEB Yayınları',
   egitimYili: '2026-2027',
