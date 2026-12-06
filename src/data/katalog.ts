@@ -25,6 +25,7 @@ import { turkDiliVeEdebiyati9Ders } from './9-sinif/turk-dili-ve-edebiyati-ders-
 import { biyoloji9Ders } from './9-sinif/biyoloji-ders-kitabi';
 import { tarih9Ders } from './9-sinif/tarih-ders-kitabi';
 import { cografya9Ders } from './9-sinif/cografya-ders-kitabi';
+import { kimya9Ders } from './9-sinif/kimya-ders-kitabi';
 import { ingilizce10Calisma } from './10-sinif/ingilizce-calisma-kitabi';
 import { ingilizce10Ders } from './10-sinif/ingilizce-ders-kitabi';
 import { biyoloji10Ders } from './10-sinif/biyoloji-ders-kitabi';
@@ -142,6 +143,7 @@ export const siniflar: Sinif[] = Array.from({ length: 12 }, (_, i) => i + 1).map
             { slug: 'biyoloji', ad: 'Biyoloji', kitaplar: [biyoloji9Ders] },
             { slug: 'tarih', ad: 'Tarih', kitaplar: [tarih9Ders] },
             { slug: 'cografya', ad: 'Coğrafya', kitaplar: [cografya9Ders] },
+            { slug: 'kimya', ad: 'Kimya', kitaplar: [kimya9Ders] },
           ]
       : no === 10
         ? [
@@ -167,6 +169,7 @@ export const DERSLER = [
   { ad: 'Türkçe', slug: 'turkce', ikon: 'turkce' },
   { ad: 'Türk Dili ve Edebiyatı', slug: 'turk-dili-ve-edebiyati', ikon: 'turkce' },
   { ad: 'Biyoloji', slug: 'biyoloji', ikon: 'fen' },
+  { ad: 'Kimya', slug: 'kimya', ikon: 'fen' },
   { ad: 'Tarih', slug: 'tarih', ikon: 'kitap' },
   { ad: 'Coğrafya', slug: 'cografya', ikon: 'kitap' },
   { ad: 'Fen Bilimleri', slug: 'fen-bilimleri', ikon: 'fen' },
