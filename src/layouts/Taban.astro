@@ -4,6 +4,7 @@ import Ikon from '../components/Ikon.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { SITE_ADI, siniflar, aktifSiniflar, DERSLER, maarifSinifiMi } from '../data/katalog';
+import { rehberler, rehberYolu } from '../data/rehberler';
 
 interface Props {
   baslik: string;
@@ -142,6 +143,13 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
             const hedef = s?.dersler.find((y) => y.slug === d.slug || (d.slug === 'ingilizce' && y.slug === 'ingilizce-cydem'));
             return <li>{s && hedef ? <a href={`/${s.slug}/${hedef.slug}/`}>{d.ad}</a> : <span>{d.ad} (yakında)</span>}</li>;
           })}</ul>
+        </nav>
+        <nav aria-label="Rehberler">
+          <h2>Rehberler</h2>
+          <ul>
+            {rehberler.map((r) => <li><a href={rehberYolu(r)}>{r.seoBaslik.match(/^[^?:]*\??/)![0].trim()}</a></li>)}
+            <li><a href="/rehberler/">Tüm rehberler</a></li>
+          </ul>
         </nav>
         <nav aria-label="Kurumsal">
           <h2>{SITE_ADI}</h2>

@@ -1,0 +1,43 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Kirinti from '../../components/Kirinti.astro';
+import { SITE_ADI } from '../../data/katalog';
+import { rehberler, rehberYolu } from '../../data/rehberler';
+
+const baslik = 'Rehberler: Maarif Modeli, Yeni Müfredat, LGS ve Okul Takvimi';
+const aciklama = 'Türkiye Yüzyılı Maarif Modeli, yeni müfredatın uygulandığı sınıflar, LGS 2027, 2026-2027 okul takvimi ve MEB ders kitabı PDF\'leri hakkında güncel rehberler.';
+const sema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Rehberler',
+    description: aciklama,
+    url: new URL('/rehberler/', Astro.site).href,
+    inLanguage: 'tr-TR',
+    isPartOf: { '@type': 'WebSite', name: SITE_ADI, url: new URL('/', Astro.site).href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    numberOfItems: rehberler.length,
+    itemListElement: rehberler.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.baslik, url: new URL(rehberYolu(r), Astro.site).href })),
+  },
+];
+---
+<Taban baslik={baslik} aciklama={aciklama} sema={sema}>
+  <article class="icerik">
+    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Rehberler', url: '/rehberler/' }]} />
+    <h1>Rehberler</h1>
+    <p class="giris">Yeni müfredat, sınavlar ve okul takvimi hakkında sık aranan soruların kısa ve güncel cevapları. Ders kitabındaki sayfaların cevapları için <a href="/siniflar/">tüm sınıflar</a> sayfasına git.</p>
+    <ul class="rehber-liste">
+      {rehberler.map((r) => (
+        <li>
+          <a href={rehberYolu(r)}>
+            <b>{r.baslik}</b>
+            <span>{r.kisa}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Taban>

@@ -1530,7 +1530,7 @@ footer.alt {
 
 .alt-izgara {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr 1fr;
   gap: 32px;
 }
 
@@ -3150,3 +3150,24 @@ nav.ana-menu .acilir-panel a[aria-current="page"] {
   font-weight: 700;
   color: var(--soluk);
 }
+
+/* Rehber yazıları */
+.rehber-govde h3 { margin: 18px 0 6px; font-size: 1.08rem; }
+.rehber-govde ol,
+.rehber-govde ul { padding-left: 22px; margin: 6px 0; }
+.rehber-govde ol { list-style: decimal; }
+.rehber-govde ul { list-style: disc; }
+.rehber-govde li { margin: 4px 0; }
+.tablo-sar { overflow-x: auto; margin: 12px 0; }
+.tablo-sar table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tablo-sar th,
+.tablo-sar td { border: 1px solid var(--cizgi); padding: 8px 12px; text-align: left; vertical-align: top; }
+.tablo-sar th { background: var(--mavi-acik); font-weight: 800; }
+.rehber-ilgili h3 { margin: 14px 0 4px; font-size: 1rem; }
+.rehber-kenar ul { list-style: none; padding: 0; margin: 8px 0 12px; }
+.rehber-kenar li { padding: 8px 0; border-bottom: 1px solid var(--cizgi); font-size: .93rem; }
+.rehber-liste { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.rehber-liste a { display: block; padding: 16px 18px; border: 1px solid var(--cizgi); border-radius: 16px; color: var(--metin); text-decoration: none; }
+.rehber-liste a:hover { border-color: var(--vurgu); }
+.rehber-liste b { display: block; font-size: 1.05rem; }
+.rehber-liste span { display: block; margin-top: 4px; color: var(--soluk); font-size: .93rem; }

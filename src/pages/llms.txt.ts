@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE_ADI, SITE_SLOGAN, aktifSiniflar, kitapYolu, kitapTuru, kitapSayfalari } from '../data/katalog';
+import { rehberler, rehberYolu } from '../data/rehberler';
 
 /**
  * llms.txt: yapay zekâ asistanlarının siteyi hızlıca anlaması için düz metin özet (https://llmstxt.org).
@@ -21,6 +22,10 @@ export const GET: APIRoute = ({ site }) => {
     `- [Tüm ders kitapları](${u('/siniflar/')}): Sınıf ve derse göre kitap listesi`,
     `- [Hakkımızda](${u('/hakkimizda/')}): Cevapları nasıl hazırladığımız`,
     `- [Düzeltme kaydı](${u('/duzeltmeler/')}): Düzeltilen cevaplar`,
+    '',
+    '## Rehberler',
+    `- [Tüm rehberler](${u('/rehberler/')}): Maarif Modeli, yeni müfredat, LGS ve okul takvimi`,
+    ...rehberler.map((r) => `- [${r.baslik}](${u(rehberYolu(r))}): ${r.ozet[0]}`),
   ];
   for (const sinif of aktifSiniflar()) {
     satirlar.push('', `## ${sinif.ad}`);

@@ -1,0 +1,99 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Kirinti from '../../components/Kirinti.astro';
+import Reklam from '../../components/Reklam.astro';
+import { SITE_ADI, aktifSiniflar } from '../../data/katalog';
+import { rehberler, rehberYolu, type Rehber } from '../../data/rehberler';
+
+export function getStaticPaths() {
+  return rehberler.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+
+const { r } = Astro.props as { r: Rehber };
+const url = new URL(rehberYolu(r), Astro.site).href;
+const tarihTR = (t: string) => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const digerleri = rehberler.filter((x) => x.slug !== r.slug);
+const makaleSema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: r.baslik,
+  description: r.aciklama,
+  url,
+  mainEntityOfPage: url,
+  inLanguage: 'tr-TR',
+  datePublished: r.yayin,
+  dateModified: r.guncelleme,
+  image: new URL('/og.png', Astro.site).href,
+  author: { '@type': 'Organization', name: SITE_ADI, url: new URL('/hakkimizda/', Astro.site).href },
+  publisher: { '@type': 'Organization', name: SITE_ADI, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href } },
+  isPartOf: { '@type': 'CollectionPage', name: 'Rehberler', url: new URL('/rehberler/', Astro.site).href },
+};
+const sssSema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: r.sss.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.c } })),
+};
+---
+<Taban baslik={r.seoBaslik} aciklama={r.aciklama} sema={[makaleSema, sssSema]} ogTur="article">
+  <article class="icerik rehber">
+    <Kirinti yollar={[{ ad: 'Ana Sayfa', url: '/' }, { ad: 'Rehberler', url: '/rehberler/' }, { ad: r.baslik, url: rehberYolu(r) }]} />
+    <h1>{r.baslik}</h1>
+    <p class="kunye"><span>{SITE_ADI} Rehberleri</span> · <span>Güncelleme: <time datetime={r.guncelleme}>{tarihTR(r.guncelleme)}</time></span></p>
+
+    <aside class="ozet hizli-bakis" aria-label="Kısaca">
+      <strong>Kısaca</strong>
+      <ul>{r.ozet.map((o) => <li>{o}</li>)}</ul>
+    </aside>
+
+    {r.bolumler.length > 2 && (
+      <nav class="atla" aria-label="Bu yazıda">
+        {r.bolumler.map((b) => <a href={`#${b.id}`}>{b.baslik}</a>)}
+        <a href="#sss">Sık sorulan sorular</a>
+      </nav>
+    )}
+
+    {r.bolumler.map((b, i) => (
+      <>
+        <section id={b.id} class="rehber-govde">
+          <h2>{b.baslik}</h2>
+          <Fragment set:html={b.html} />
+        </section>
+        {i === 0 && <Reklam yer="ust" />}
+      </>
+    ))}
+
+    <section id="sss" class="rehber-bolum">
+      <h2>Sık sorulan sorular</h2>
+      <div class="sss">
+        {r.sss.map((x) => (
+          <details>
+            <summary>{x.s}</summary>
+            <p>{x.c}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <Reklam yer="alt" />
+
+    <section class="rehber-ilgili">
+      <h2>İlgili sayfalar</h2>
+      <div class="atla">
+        {r.baglantilar.map((b) => <a href={b.url}>{b.ad}</a>)}
+      </div>
+      <h3>Sınıfa göre kitap cevapları</h3>
+      <div class="atla">
+        {aktifSiniflar().map((s) => <a href={`/${s.slug}/`}>{s.ad} Kitap Cevapları</a>)}
+      </div>
+    </section>
+
+    <p class="kirinti">Kaynaklar: {r.kaynaklar.map((k, i) => <>{i > 0 && ' · '}<a href={k.url} rel="noopener">{k.ad}</a></>)}</p>
+    <p class="uyari">{SITE_ADI}, Millî Eğitim Bakanlığı ile bağlantılı değildir. Tarih ve sayılar resmî duyurulara göre yazılmıştır; değişiklik olursa bu sayfayı güncelliyoruz.</p>
+  </article>
+
+  <aside slot="kenar" class="kutu rehber-kenar">
+    <h2>Diğer rehberler</h2>
+    <ul>{digerleri.map((x) => <li><a href={rehberYolu(x)}>{x.baslik}</a></li>)}</ul>
+    <a class="bagla-kucuk" href="/rehberler/">Tüm rehberler</a>
+  </aside>
+</Taban>
