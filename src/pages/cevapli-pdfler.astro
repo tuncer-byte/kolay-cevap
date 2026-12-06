@@ -1,0 +1,94 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Ikon from '../components/Ikon.astro';
+import { SITE_ADI } from '../data/katalog';
+
+const baslik = 'Cevaplı PDFler: MEB Ders Kitabı Cevapları PDF (Yakında)';
+const aciklama = `MEB ders kitaplarının cevaplı PDF sürümleri çok yakında ${SITE_ADI}'da. Üye olmadan satın al, indirme bağlantısı e-postana gelsin.`;
+const sema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Cevaplı PDFler',
+    description: aciklama,
+    url: new URL('/cevapli-pdfler/', Astro.site).href,
+    inLanguage: 'tr-TR',
+    isPartOf: { '@type': 'WebSite', name: SITE_ADI, url: new URL('/', Astro.site).href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Cevaplı PDFler', item: new URL('/cevapli-pdfler/', Astro.site).href },
+    ],
+  },
+];
+---
+<Taban baslik={baslik} aciklama={aciklama} sema={sema} menu="pdf">
+  <article class="icerik pdf-sayfa">
+    <span class="pdf-rozet"><Ikon ad="saat" boyut={16} />Yakında</span>
+    <h1>Cevaplı PDFler</h1>
+    <p class="pdf-giris">MEB ders kitaplarının <strong>cevapları işlenmiş PDF sürümlerini</strong> hazırlıyoruz. Kitabı sayfa sayfa, cevaplarıyla birlikte bilgisayarına veya tabletine indirip çevrim dışı kullanabileceksin.</p>
+
+    <h2>Nasıl çalışacak?</h2>
+    <ul class="pdf-adimlar">
+      <li><Ikon ad="kitap" boyut={22} /><div><b>Kitabını seç</b><span>Sınıf ve derse göre cevaplı PDF'ini bul.</span></div></li>
+      <li><Ikon ad="simsek" boyut={22} /><div><b>Üye olmadan satın al</b><span>Hesap açman gerekmez; ödemeyi yap, o kadar.</span></div></li>
+      <li><Ikon ad="posta" boyut={22} /><div><b>Bağlantı e-postana gelsin</b><span>İndirme bağlantısı yazdığın e-posta adresine gönderilir.</span></div></li>
+      <li><Ikon ad="indir" boyut={22} /><div><b>İndir ve kullan</b><span>Her PDF, satın alana özel filigranla hazırlanır.</span></div></li>
+    </ul>
+
+    <p class="uyari">Cevaplı PDFler henüz satışta değil. Hazır olduğunda bu sayfadan duyuracağız. O zamana kadar tüm cevaplara <a href="/siniflar/">ders kitabı cevapları</a> sayfalarından ücretsiz ulaşabilirsin.</p>
+  </article>
+</Taban>
+
+<style>
+  .pdf-rozet {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fdece7;
+    color: #e2674a;
+    font-weight: 800;
+    font-size: .88rem;
+  }
+  .pdf-sayfa h1 {
+    margin-top: 12px;
+  }
+  .pdf-giris {
+    font-size: 1.08rem;
+  }
+  .pdf-adimlar {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .pdf-adimlar li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 16px;
+    background: #f7f8fb;
+    color: #1c2541;
+  }
+  .pdf-adimlar li :global(svg) {
+    flex: none;
+    color: #e2674a;
+    margin-top: 2px;
+  }
+  .pdf-adimlar b {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .pdf-adimlar span {
+    font-size: .93rem;
+    opacity: .8;
+  }
+</style>

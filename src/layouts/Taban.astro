@@ -14,7 +14,7 @@ interface Props {
   /** Paylaşım görseli (ör. kitap kapağı); yoksa site ikonu. */
   gorsel?: string;
   /** Ana menüde vurgulanacak bölüm. */
-  menu?: 'anasayfa' | 'kitap' | 'son' | 'iletisim';
+  menu?: 'anasayfa' | 'kitap' | 'son' | 'pdf' | 'iletisim';
   /** Etkin sınıf (sınıf şeridinde vurgu). */
   aktifSinif?: number;
   /** Sınıf şeridi gösterilsin mi (ana sayfa kendi sınıf kartlarını çizer). */
@@ -41,6 +41,7 @@ const ustVar = Astro.slots.has('ust');
 const menuler = [
   { id: 'kitap', ad: 'Ders Kitabı Cevapları', url: '/siniflar/', ikon: 'ev' },
   { id: 'son', ad: 'Son Eklenenler', url: '/son-eklenenler/', ikon: 'sayfa' },
+  { id: 'pdf', ad: 'Cevaplı PDFler', url: '/cevapli-pdfler/', ikon: 'indir' },
 ];
 const siteSema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_ADI, url: new URL('/', Astro.site).href, inLanguage: 'tr-TR',
   potentialAction: { '@type': 'SearchAction', target: new URL('/ara/', Astro.site).href + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } };
@@ -147,6 +148,7 @@ const kurumSema = { '@context': 'https://schema.org', '@type': 'Organization', n
           <ul>
             <li><a href="/siniflar/">Tüm ders kitapları</a></li>
             <li><a href="/hakkimizda/">Hakkımızda</a></li>
+            <li><a href="/cevapli-pdfler/">Cevaplı PDFler</a></li>
             <li><a href="/duzeltmeler/">Düzeltme kaydı</a></li>
             <li><a href="/iletisim/">İletişim</a></li>
             <li><a href="/gizlilik/">Gizlilik ve çerezler</a></li>
