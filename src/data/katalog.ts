@@ -50,6 +50,7 @@ import { ingilizce5Ders } from './5-sinif/ingilizce-ders-kitabi';
 import { ingilizce5Calisma } from './5-sinif/ingilizce-calisma-kitabi';
 import { ingilizce5CydemDers1 } from './5-sinif/ingilizce-cydem-ders-kitabi-1';
 import { ingilizce5CydemDers2 } from './5-sinif/ingilizce-cydem-ders-kitabi-2';
+import { ingilizce5CydemCalisma1 } from './5-sinif/ingilizce-cydem-calisma-kitabi-1';
 import mebKitaplarJson from './meb-kitaplar.json';
 
 export const SITE_ADI = 'Kolay Cevap';
@@ -67,7 +68,7 @@ export const siniflar: Sinif[] = [1, 2, 3, 4, 5, 6, 7, 8].map((no) => ({
         { slug: 'sosyal-bilgiler', ad: 'Sosyal Bilgiler', kitaplar: [sosyalBilgiler5Kitap1, sosyalBilgiler5Kitap2] },
         { slug: 'fen-bilimleri', ad: 'Fen Bilimleri', kitaplar: [fen5Kitap1, fen5Kitap2] },
         { slug: 'ingilizce', ad: 'İngilizce', kitaplar: [ingilizce5Ders, ingilizce5Calisma] },
-        { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce5CydemDers1, ingilizce5CydemDers2] },
+        { slug: 'ingilizce-cydem', ad: 'İngilizce (ÇYDEM)', kitaplar: [ingilizce5CydemDers1, ingilizce5CydemDers2, ingilizce5CydemCalisma1] },
       ]
     : no === 6
     ? [
